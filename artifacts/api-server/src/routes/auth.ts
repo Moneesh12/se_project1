@@ -20,17 +20,19 @@ const router: IRouter = Router();
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
 
+// The `{ error: ... }` on each z.string() is the message for a missing field. Without it,
+// users saw zod's internal text ("Invalid input: expected string, received undefined").
 const signupSchema = z.object({
-  name: z.string().min(1, "Name is required").max(50),
-  email: z.string().regex(EMAIL_REGEX, "Invalid email format"),
-  password: z.string()
+  name: z.string({ error: "Name is required" }).trim().min(1, "Name is required").max(50, "Name must be 50 characters or fewer"),
+  email: z.string({ error: "Email is required" }).regex(EMAIL_REGEX, "Invalid email format"),
+  password: z.string({ error: "Password is required" })
     .min(8, "Password must be at least 8 characters")
     .regex(PASSWORD_REGEX, "Password must contain uppercase, lowercase, number, and special character"),
 });
 
 const loginSchema = z.object({
-  email: z.string().regex(EMAIL_REGEX, "Invalid email format"),
-  password: z.string().min(1, "Password is required"),
+  email: z.string({ error: "Email is required" }).regex(EMAIL_REGEX, "Invalid email format"),
+  password: z.string({ error: "Password is required" }).min(1, "Password is required"),
 });
 
 const favoriteSchema = z.object({
