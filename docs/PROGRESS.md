@@ -1,6 +1,6 @@
 # VitalSub improvement checklist
 
-Tracks the phased plan from `CLAUDE.md`. Each phase is one branch / PR. A phase is only
+Tracks the phased improvement plan. Each phase is one branch / PR. A phase is only
 ticked off after typecheck (and, from Phase 6 on, tests) pass and the owner has approved it.
 
 Legend: `[x]` done · `[ ]` to do · `[~]` waiting on a decision from the owner
