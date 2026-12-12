@@ -46,6 +46,12 @@ Legend: `[x]` done · `[ ]` to do · `[~]` waiting on a decision from the owner
 - Render has no health check path set; set it to `/api/healthz` once Phase 2 makes `/healthz` check the DB.
 - Render builds `main` with `pnpm install --frozen-lockfile; pnpm run build`, so lockfile changes must be committed with the package.json change.
 
+## Fixes between phases
+
+- [x] `fix/auth-ux-toasts`: mount sonner `Toaster` (no message was ever shown), surface failed saves, friendly signup/login errors. Search stays login-only (owner decision). Tested locally; not yet tested against a real DB.
+- [ ] Remove unused `artifacts/api-server/src/lib/auth.ts` (mock login with a hard-coded admin password; nothing imports it) — waiting for OK
+- Found while testing the live API, for Phase 1 gold set: eggs → turtle/cockle, vegetable oil → olive oil alias, butter/oil → lard, salt → soy sauce, white rice → no result, recipe totals ignore quantities (1 tsp salt counted as 100 g).
+
 ## Phase 1 — Evaluation harness
 - [ ] `eval/gold.jsonl` (~60 ingredients, all roles, labels independent of `substitutionsTable`, `needs_review: true`)
 - [ ] Owner reviews gold labels
