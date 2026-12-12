@@ -20,7 +20,7 @@ let flavordbPath: string;
 const cwdPath = path.resolve(
   process.cwd(),
   "substitution_dataset",
-  "archive (4)",
+  "flavordb",
   "ingredient_to_flavordb.json"
 );
 
@@ -29,7 +29,7 @@ const subcwdPath = path.resolve(
   process.cwd(),
   "..", "..",
   "substitution_dataset",
-  "archive (4)",
+  "flavordb",
   "ingredient_to_flavordb.json"
 );
 
@@ -40,19 +40,19 @@ try {
   productionPath = path.resolve(
     path.dirname(fileURLToPath(import.meta.url)),
     "..", "..", "..",
-    "substitution_dataset", "archive (4)", "ingredient_to_flavordb.json"
+    "substitution_dataset", "flavordb", "ingredient_to_flavordb.json"
   );
 } catch {
   // CommonJS fallback
   productionPath = path.resolve(
     __dirname,
     "..", "..", "..",
-    "substitution_dataset", "archive (4)", "ingredient_to_flavordb.json"
+    "substitution_dataset", "flavordb", "ingredient_to_flavordb.json"
   );
 }
 
 // 4. Ultimate absolute path fallback for Render container environment
-const renderPath = "/opt/render/project/src/substitution_dataset/archive (4)/ingredient_to_flavordb.json";
+const renderPath = "/opt/render/project/src/substitution_dataset/flavordb/ingredient_to_flavordb.json";
 
 if (existsSync(cwdPath)) {
   flavordbPath = cwdPath;

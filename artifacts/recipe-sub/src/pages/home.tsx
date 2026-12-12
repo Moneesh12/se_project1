@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ChefHat, Sparkles, ArrowRight, ArrowDown,
@@ -30,6 +30,7 @@ import { cn } from "@/lib/utils";
 export default function Home() {
   const [recipeText, setRecipeText] = useState("");
   const { user, logout } = useAuth();
+  const [, setLocation] = useLocation();
 
   const { mutate: analyze, data: results, isPending, error, reset } = useAnalyzeRecipe();
 
@@ -37,7 +38,11 @@ export default function Home() {
     e.preventDefault();
     if (!recipeText.trim()) return;
     if (!user) {
-      toast.error("Please login or create an account to continue");
+      toast.error("Please log in to analyze a recipe", {
+        description: "Searching is for signed-in users. It's free to create an account.",
+        action: { label: "Log in", onClick: () => setLocation("/login") },
+        duration: 8000, // longer than the 4 s default, so there's time to click "Log in"
+      });
       return;
     }
     analyze(
@@ -483,12 +488,16 @@ function AlternativeSubstitutes({ substitutes, ingredientName, user }: { substit
       try {
         await authApi.removeFavoriteSubstitute(ingredientName, substitute);
         setAltFavorites((prev) => { const next = new Set(prev); next.delete(key); return next; });
-      } catch {}
+      } catch {
+        toast.error("Failed to remove favorite");
+      }
     } else {
       try {
         await authApi.saveFavoriteSubstitute(ingredientName, substitute);
         setAltFavorites((prev) => { const next = new Set(prev); next.add(key); return next; });
-      } catch {}
+      } catch {
+        toast.error("Failed to save favorite");
+      }
     }
   };
 

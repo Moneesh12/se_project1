@@ -7,7 +7,7 @@ const repoRoot = fs.existsSync(path.join(process.cwd(), "substitution_dataset"))
   ? process.cwd()
   : path.resolve(process.cwd(), "../../");
 
-const CSV_FILE = path.join(repoRoot, "substitution_dataset/archive (4)/original_to_processed_mapping.csv");
+const CSV_FILE = path.join(repoRoot, "substitution_dataset/flavordb/original_to_processed_mapping.csv");
 
 async function parseCSV<T>(filename: string, onRow: (row: any) => void): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -30,6 +30,11 @@ function sanitize(str: string): string {
 
 async function run() {
   console.log("🌱 Starting Ingredient Aliases Import...");
+
+  if (!db) {
+    console.error("Database unavailable. Set DATABASE_URL in the repo-root .env.");
+    process.exit(1);
+  }
 
   if (!fs.existsSync(CSV_FILE)) {
     console.error(`File not found: ${CSV_FILE}`);

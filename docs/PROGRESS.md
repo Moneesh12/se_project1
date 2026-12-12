@@ -1,0 +1,105 @@
+# VitalSub improvement checklist
+
+Tracks the phased improvement plan. Each phase is one branch / PR. A phase is only
+ticked off after typecheck (and, from Phase 6 on, tests) pass and the owner has approved it.
+
+Legend: `[x]` done · `[ ]` to do · `[~]` waiting on a decision from the owner
+
+---
+
+## Phase 0 — Hygiene and a real README  (branch `phase-0-hygiene`)
+
+- [x] Pre-check: local folder matches `origin/main` (same commit `c5d85c6`, clean tree, no `.env` files tracked)
+- [x] Remove `lib/db/check-subs.mjs` and `lib/db/check-tables.mjs` (they held a hard-coded Railway URL; that DB has been deleted, so the leaked credential is dead — approved by owner)
+- [x] Add `.env.example` files (names only): repo root, `artifacts/api-server`, `artifacts/recipe-sub`
+- [x] Make `predev` cross-platform (`scripts/ensure-port-free.mjs`: checks `.env` exists and the port is free; tested free + busy + missing-`.env` cases)
+- [x] Write `README.md` (pitch, Mermaid architecture, how ranking works, stack, API table, local setup, credits, disclaimer, engineering notes from `PROJECT_SUMMARY.md`)
+- [x] Visible "not medical advice" footer on every page of the UI (rule 8)
+- [x] Fix `replit.md` drift (accurate parts moved into README, then the file was deleted)
+- [x] Page `<title>` renamed from "Disease-Aware Recipe Substitution" to VitalSub
+- [x] Cleanup list approved by owner and done (table below)
+- [x] Live demo links in README: Vercel `se-project1-recipe-sub.vercel.app`, Render `se-project1-9tp3.onrender.com` (both checked live)
+- [x] `pnpm run typecheck` passes (after `pnpm install --frozen-lockfile`: local `node_modules` was older than the committed lockfile)
+- [x] `pnpm run build` passes
+- [x] App runs locally: API dev server starts (via the new predev), `/api/healthz` returns ok directly and through the Vite proxy, UI loads and shows the footer. Not tested: DB-backed routes (no dev `DATABASE_URL` available here)
+
+### Cleanup (approved and done)
+
+| Path | Done | Notes |
+|---|---|---|
+| `attached_assets/` | deleted | Also removed the unused `@assets` alias in `artifacts/recipe-sub/vite.config.ts`. |
+| `.replit`, `.replitignore`, `artifacts/*/.replit-artifact/` | deleted | Replit hosting config. |
+| `replit.md` | deleted | Accurate parts are in the README. |
+| `scripts/post-merge.sh` | deleted | Only used by Replit. |
+| Replit Vite plugins | removed | From `recipe-sub/package.json`, the `pnpm-workspace.yaml` catalog, `vite.config.ts` and the lockfile. |
+| `artifacts/mockup-sandbox/` | deleted | Nothing imported it. |
+| `lib/integrations/*` workspace entry | removed | Folder did not exist. |
+| `clear.ts`, `trial.code-workspace` | deleted | |
+| `scripts/src/hello.ts` + `hello` script | deleted | `scripts/tsconfig.json` now typechecks `importers/` instead (found and fixed 2 `db` null checks). |
+| `PROJECT_SUMMARY.md` | deleted | Folded into README. |
+| `artifacts/api-server/scripts/ensure-port-free.ps1` | deleted | Replaced by `ensure-port-free.mjs`. |
+| `substitution_dataset/archive (4)/` | renamed → `substitution_dataset/flavordb/` | Updated `flavor-engine.ts` (incl. the Render absolute path), both importers, `.gitignore`, README. Move your local gitignored dataset files there too. |
+| `lib/db/migrate.ts` | fixed | No hard-coded fallback URL; requires `DATABASE_URL` and `ALLOW_DESTRUCTIVE=1`. |
+| `lib/db/drop.js`, `lib/db/truncate.js`, `push-force` | guarded | `lib/db/destructive-guard.mjs` refuses unless `ALLOW_DESTRUCTIVE=1` and prints the target host. Also fixed `truncate.js` using `__dirname` in an ES module. |
+
+### Notes for later phases
+- Render has no health check path set; set it to `/api/healthz` once Phase 2 makes `/healthz` check the DB.
+- Render builds `main` with `pnpm install --frozen-lockfile; pnpm run build`, so lockfile changes must be committed with the package.json change.
+
+## Fixes between phases
+
+- [x] `fix/auth-ux-toasts`: mount sonner `Toaster` (no message was ever shown), surface failed saves, friendly signup/login errors. Search stays login-only (owner decision). Tested locally; not yet tested against a real DB.
+- [x] Removed unused `artifacts/api-server/src/lib/auth.ts` (mock login with a hard-coded admin password; nothing imported it). Owner approved.
+- Found while testing the live API, for Phase 1 gold set: eggs → turtle/cockle, vegetable oil → olive oil alias, butter/oil → lard, salt → soy sauce, white rice → no result, recipe totals ignore quantities (1 tsp salt counted as 100 g).
+
+## Phase 1 — Evaluation harness
+- [ ] `eval/gold.jsonl` (~60 ingredients, all roles, labels independent of `substitutionsTable`, `needs_review: true`)
+- [ ] Owner reviews gold labels
+- [ ] Scoring weights moved into one config object in `ml-engine.ts`
+- [ ] `eval/run-eval.ts` + `pnpm eval` (Hit@3, MRR, nDCG@5, bad-swap rate, coverage, LLM-fallback rate, p50/p95 latency)
+- [ ] Ablation flags `--no-flavor`, `--no-feedback`, `--nutrition-only`
+- [ ] Results saved to `eval/results/<timestamp>.json`
+- [ ] Baseline row in `docs/EVAL.md`, run against a dev DB (not production)
+
+## Phase 2 — Speed + observability
+- [ ] Batch candidate resolution (one `IN (...)` query)
+- [ ] Batch feedback averages (one `GROUP BY` query)
+- [ ] FlavorDB loaded once into a Map
+- [ ] Eval ranking metrics unchanged (proved in PR)
+- [ ] pino JSON logs with request id + per-stage timings
+- [ ] `/metrics` (prom-client) + `/healthz` reports DB connectivity
+- [ ] Timeouts + single retry on OpenFoodFacts and LLM calls
+- [ ] p95 before/after recorded in `docs/EVAL.md`
+
+## Phase 3 — Embedding retrieval
+- [ ] pgvector + `embedding` column + HNSW index (dev DB first)
+- [ ] `scripts/embed-ingredients.ts` (local MiniLM, swappable provider)
+- [ ] Top-K neighbours merged into candidates; `embeddingSimilarity` signal
+- [ ] Eval with/without `--no-embeddings`; keep or drop decision documented
+- [ ] Stretch: learned weights row
+
+## Phase 4 — Personalization and safety filters
+- [ ] Allergen/diet tags on ingredients (hand-check common ones)
+- [ ] Hard filters before ranking + exclusion explanations
+- [ ] Violation-rate metric in eval (must be 0)
+- [ ] Preference chips in UI, saved to profile
+
+## Phase 5 — Security and robustness
+- [ ] No `JWT_SECRET` default in production
+- [ ] CORS allow-list
+- [ ] Rate limits on `/analyze-recipe`, `/feedback`, `/signup`, `/login`
+- [ ] Authenticated, de-duplicated, damped feedback + spam test
+- [ ] LLM fallback: Zod validation, input cap, prompt-injection guard, cache
+- [ ] Alias-map fixes (oils → olive oil etc.) + alias tests
+
+## Phase 6 — Tests and CI
+- [ ] Vitest unit tests for pure functions
+- [ ] Integration tests for `/analyze-recipe` and auth
+- [ ] GitHub Actions: install → typecheck → test → build (+ optional eval gate)
+- [ ] CI badge in README
+
+## Phase 7 — Demo and write-up
+- [ ] `docs/ARCHITECTURE.md`
+- [ ] Final `docs/EVAL.md` table + example queries
+- [ ] README "Results" section + demo placeholder
+- [ ] Resume bullets using only real numbers

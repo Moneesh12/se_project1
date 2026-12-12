@@ -6,7 +6,7 @@ const repoRoot = fs.existsSync(path.join(process.cwd(), "substitution_dataset"))
   ? process.cwd()
   : path.resolve(process.cwd(), "../../");
 
-const JSON_FILE = path.join(repoRoot, "substitution_dataset/archive (4)/substitution_pairs.json");
+const JSON_FILE = path.join(repoRoot, "substitution_dataset/flavordb/substitution_pairs.json");
 
 function sanitize(str: string): string {
   return str
@@ -19,6 +19,11 @@ function sanitize(str: string): string {
 
 async function run() {
   console.log("🌱 Starting Substitution Dataset Import...");
+
+  if (!db) {
+    console.error("Database unavailable. Set DATABASE_URL in the repo-root .env.");
+    process.exit(1);
+  }
 
   if (!fs.existsSync(JSON_FILE)) {
     console.error(`File not found: ${JSON_FILE}`);
