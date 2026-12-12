@@ -20,6 +20,19 @@ async function handleResponse<T>(res: Response): Promise<T> {
   return res.json();
 }
 
+// For calls whose response body we don't need: still fail loudly on a non-2xx status,
+// because `fetch` only rejects on network errors, not on 401/500. Without this, the UI
+// showed "saved" even when the server refused the save.
+async function ensureOk(res: Response): Promise<void> {
+  if (res.ok) return;
+  let message = "An error occurred";
+  try {
+    const body = await res.json();
+    message = body.error || body.message || message;
+  } catch {}
+  throw new Error(message);
+}
+
 export interface AuthUser {
   id: number;
   name: string;
@@ -68,11 +81,12 @@ export async function logout(): Promise<void> {
 }
 
 export async function saveFavoriteSubstitute(ingredient: string, substitute: string): Promise<void> {
-  await fetch(`${API_BASE}/api/favorites`, {
+  const res = await fetch(`${API_BASE}/api/favorites`, {
     method: "POST",
     headers: getAuthHeaders(),
     body: JSON.stringify({ ingredient, substitute }),
   });
+  await ensureOk(res);
 }
 
 export async function getFavoriteSubstitutes(): Promise<any[]> {
@@ -84,11 +98,12 @@ export async function getFavoriteSubstitutes(): Promise<any[]> {
 }
 
 export async function removeFavoriteSubstitute(ingredient: string, substitute: string): Promise<void> {
-  await fetch(`${API_BASE}/api/favorites`, {
+  const res = await fetch(`${API_BASE}/api/favorites`, {
     method: "DELETE",
     headers: getAuthHeaders(),
     body: JSON.stringify({ ingredient, substitute }),
   });
+  await ensureOk(res);
 }
 
 export async function saveRecipe(recipeText: string, resultJson?: any): Promise<{ id: number }> {
@@ -109,10 +124,11 @@ export async function getSavedRecipes(): Promise<any[]> {
 }
 
 export async function deleteSavedRecipe(id: number): Promise<void> {
-  await fetch(`${API_BASE}/api/recipes/${id}`, {
+  const res = await fetch(`${API_BASE}/api/recipes/${id}`, {
     method: "DELETE",
     headers: getAuthHeaders(),
   });
+  await ensureOk(res);
 }
 
 export async function getSubstitutionHistory(): Promise<any[]> {
@@ -124,17 +140,19 @@ export async function getSubstitutionHistory(): Promise<any[]> {
 }
 
 export async function addSubstitutionHistory(ingredient: string, substitute: string, action: string): Promise<void> {
-  await fetch(`${API_BASE}/api/history`, {
+  const res = await fetch(`${API_BASE}/api/history`, {
     method: "POST",
     headers: getAuthHeaders(),
     body: JSON.stringify({ ingredient, substitute, action }),
   });
+  await ensureOk(res);
 }
 
 export async function addBatchHistory(entries: Array<{ ingredient: string; substitute: string; action: string }>): Promise<void> {
-  await fetch(`${API_BASE}/api/history/batch`, {
+  const res = await fetch(`${API_BASE}/api/history/batch`, {
     method: "POST",
     headers: getAuthHeaders(),
     body: JSON.stringify({ entries }),
   });
+  await ensureOk(res);
 }
