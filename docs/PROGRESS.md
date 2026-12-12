@@ -15,33 +15,36 @@ Legend: `[x]` done · `[ ]` to do · `[~]` waiting on a decision from the owner
 - [x] Make `predev` cross-platform (`scripts/ensure-port-free.mjs`: checks `.env` exists and the port is free; tested free + busy + missing-`.env` cases)
 - [x] Write `README.md` (pitch, Mermaid architecture, how ranking works, stack, API table, local setup, credits, disclaimer, engineering notes from `PROJECT_SUMMARY.md`)
 - [x] Visible "not medical advice" footer on every page of the UI (rule 8)
-- [x] Fix `replit.md` drift (accurate parts moved into README; file marked as outdated, deletion proposed below)
+- [x] Fix `replit.md` drift (accurate parts moved into README, then the file was deleted)
 - [x] Page `<title>` renamed from "Disease-Aware Recipe Substitution" to VitalSub
-- [x] Propose cleanup list (below) — **not done yet, waiting for OK**
-- [~] Live demo links for the README (need the Vercel + Render URLs from the owner)
+- [x] Cleanup list approved by owner and done (table below)
+- [x] Live demo links in README: Vercel `se-project1-recipe-sub.vercel.app`, Render `se-project1-9tp3.onrender.com` (both checked live)
 - [x] `pnpm run typecheck` passes (after `pnpm install --frozen-lockfile`: local `node_modules` was older than the committed lockfile)
 - [x] `pnpm run build` passes
 - [x] App runs locally: API dev server starts (via the new predev), `/api/healthz` returns ok directly and through the Vite proxy, UI loads and shows the footer. Not tested: DB-backed routes (no dev `DATABASE_URL` available here)
 
-### Cleanup proposal (waiting for OK — nothing below has been deleted or renamed)
+### Cleanup (approved and done)
 
-| Path | Proposal | Why |
+| Path | Done | Notes |
 |---|---|---|
-| `attached_assets/` | delete | Only holds the original app-generation prompt. Also drop the unused `@assets` alias in `artifacts/recipe-sub/vite.config.ts`. |
-| `.replit`, `.replitignore`, `artifacts/*/.replit-artifact/` | delete | Replit hosting config; app is deployed on Vercel + Render. |
-| `replit.md` | delete | Describes disease rules / `GET /diseases` that no longer exist. Accurate parts are now in the README. |
-| `scripts/post-merge.sh` | delete | Only used by Replit's `[postMerge]` hook. |
-| Replit Vite plugins (`@replit/vite-plugin-*`) | remove from `artifacts/recipe-sub/package.json`, `pnpm-workspace.yaml` catalog and `vite.config.ts` | Only load when `REPL_ID` is set. |
-| `artifacts/mockup-sandbox/` | delete | Replit scaffold, nothing imports it. |
-| `lib/integrations/*` entry in `pnpm-workspace.yaml` | remove | Folder does not exist. |
-| `clear.ts` (repo root) | delete | Ad-hoc `TRUNCATE` script; `lib/db/seed.ts` already truncates. Destructive and easy to run by mistake. |
-| `trial.code-workspace` | delete | Personal editor file. |
-| `scripts/src/hello.ts` + `hello` script | delete | Template placeholder. |
-| `PROJECT_SUMMARY.md` | delete | Folded into README (OTP/SMTP story is under "Engineering notes"). |
-| `artifacts/api-server/scripts/ensure-port-free.ps1` | delete | Replaced by the cross-platform `ensure-port-free.mjs`; no longer referenced. |
-| `substitution_dataset/archive (4)/` | rename → `substitution_dataset/flavordb/` | Readable path. Update `flavor-engine.ts`, `scripts/importers/aliases.ts` + `substitutions.ts`, and the `.gitignore` exception. Your local copies of the gitignored dataset files in that folder must move too. |
-| `lib/db/migrate.ts` | keep, but drop the hard-coded local fallback URL (contains a local password) | Fail with a clear message if `DATABASE_URL` is missing. |
-| `lib/db/drop.js`, `lib/db/truncate.js`, `push-force` | keep, add a guard that refuses to run unless `ALLOW_DESTRUCTIVE=1` | Protect the production Neon DB. |
+| `attached_assets/` | deleted | Also removed the unused `@assets` alias in `artifacts/recipe-sub/vite.config.ts`. |
+| `.replit`, `.replitignore`, `artifacts/*/.replit-artifact/` | deleted | Replit hosting config. |
+| `replit.md` | deleted | Accurate parts are in the README. |
+| `scripts/post-merge.sh` | deleted | Only used by Replit. |
+| Replit Vite plugins | removed | From `recipe-sub/package.json`, the `pnpm-workspace.yaml` catalog, `vite.config.ts` and the lockfile. |
+| `artifacts/mockup-sandbox/` | deleted | Nothing imported it. |
+| `lib/integrations/*` workspace entry | removed | Folder did not exist. |
+| `clear.ts`, `trial.code-workspace` | deleted | |
+| `scripts/src/hello.ts` + `hello` script | deleted | `scripts/tsconfig.json` now typechecks `importers/` instead (found and fixed 2 `db` null checks). |
+| `PROJECT_SUMMARY.md` | deleted | Folded into README. |
+| `artifacts/api-server/scripts/ensure-port-free.ps1` | deleted | Replaced by `ensure-port-free.mjs`. |
+| `substitution_dataset/archive (4)/` | renamed → `substitution_dataset/flavordb/` | Updated `flavor-engine.ts` (incl. the Render absolute path), both importers, `.gitignore`, README. Move your local gitignored dataset files there too. |
+| `lib/db/migrate.ts` | fixed | No hard-coded fallback URL; requires `DATABASE_URL` and `ALLOW_DESTRUCTIVE=1`. |
+| `lib/db/drop.js`, `lib/db/truncate.js`, `push-force` | guarded | `lib/db/destructive-guard.mjs` refuses unless `ALLOW_DESTRUCTIVE=1` and prints the target host. Also fixed `truncate.js` using `__dirname` in an ES module. |
+
+### Notes for later phases
+- Render has no health check path set; set it to `/api/healthz` once Phase 2 makes `/healthz` check the DB.
+- Render builds `main` with `pnpm install --frozen-lockfile; pnpm run build`, so lockfile changes must be committed with the package.json change.
 
 ## Phase 1 — Evaluation harness
 - [ ] `eval/gold.jsonl` (~60 ingredients, all roles, labels independent of `substitutionsTable`, `needs_review: true`)

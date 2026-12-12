@@ -10,7 +10,9 @@ flavor profiles, with an LLM used only as a last-resort fallback.
 > **Not medical advice.** VitalSub gives general nutrition information. Check with a doctor or
 > registered dietitian before changing your diet for a health condition or allergy.
 
-**Live demo:** frontend `TODO: Vercel URL` · API `TODO: Render URL`
+**Live demo:** [se-project1-recipe-sub.vercel.app](https://se-project1-recipe-sub.vercel.app) ·
+API health check: [se-project1-9tp3.onrender.com/api/healthz](https://se-project1-9tp3.onrender.com/api/healthz)
+(the API is on Render's free plan, so the first request after a quiet spell can take ~1 minute to wake it)
 
 <!-- Screenshots: add docs/img/home.png and docs/img/results.png, then reference them here. -->
 _Screenshots coming soon._
@@ -144,9 +146,14 @@ pnpm --filter ./artifacts/recipe-sub dev   # UI on http://localhost:5173 (proxie
 
 The seed needs dataset files that are too large for git and are gitignored:
 `foundations_food/…foundation_food_csv…/`, `sr_legacy/…sr_legacy_food_csv…/` (USDA FoodData
-Central), and `substitution_dataset/archive (4)/substitution_pairs.json` +
+Central), and `substitution_dataset/flavordb/substitution_pairs.json` +
 `original_to_processed_mapping.csv`. Without them you can still run the API against an
-already-seeded database.
+already-seeded database. (If you have these files from before, they used to live in
+`substitution_dataset/archive (4)/`; move them to `substitution_dataset/flavordb/`.)
+
+Scripts that wipe data (`lib/db/drop.js`, `lib/db/truncate.js`, `lib/db/migrate.ts`,
+`pnpm --filter @workspace/db push-force`) refuse to run unless `ALLOW_DESTRUCTIVE=1` is set, and
+print the database host they would touch. Only ever set it for a dev database.
 
 Other commands:
 
