@@ -40,6 +40,11 @@ function App() {
           <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
             <Router />
           </WouterRouter>
+          {/* Shown on every page: suggestions are general nutrition info, not medical advice. */}
+          <footer className="px-4 py-6 text-center text-xs text-muted-foreground">
+            VitalSub gives general nutrition information, not medical advice. Check with a doctor or
+            dietitian before changing your diet for a health condition or allergy.
+          </footer>
           <Toaster />
         </AuthProvider>
       </TooltipProvider>

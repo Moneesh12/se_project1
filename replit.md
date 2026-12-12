@@ -1,3 +1,7 @@
+> **Outdated — see [README.md](README.md).** This file was generated for the original Replit
+> prototype. The disease rules, `disease_rules` table and `GET /api/diseases` endpoint described
+> below no longer exist. It is kept only until its removal is approved (see `docs/PROGRESS.md`).
+
 # Workspace
 
 ## Overview
