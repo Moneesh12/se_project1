@@ -10,7 +10,7 @@
   "scripts": {
     "seed": "npx tsx seed.ts",
     "push": "drizzle-kit push --config ./drizzle.config.ts",
-    "push-force": "drizzle-kit push --force --config ./drizzle.config.ts",
+    "push-force": "node ./destructive-guard.mjs \"drizzle-kit push --force\" && drizzle-kit push --force --config ./drizzle.config.ts",
     "check-users": "npx tsx check-users.ts"
   },
   "dependencies": {

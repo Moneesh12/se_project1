@@ -3,8 +3,15 @@
  * Drops all existing tables, then pushes the new schema.
  */
 import pg from "pg";
+import { assertDestructiveAllowed } from "./destructive-guard.mjs";
 
-const DATABASE_URL = process.env.DATABASE_URL || "postgresql://postgres:monu@127.0.0.1:5432/recipe_sub";
+// No fallback URL: a hard-coded default would silently target some database (and commit its password).
+const DATABASE_URL = process.env.DATABASE_URL;
+if (!DATABASE_URL) {
+  console.error("DATABASE_URL is not set.");
+  process.exit(1);
+}
+assertDestructiveAllowed("drop and recreate all tables");
 
 async function migrate() {
   const client = new pg.Client({ connectionString: DATABASE_URL });
