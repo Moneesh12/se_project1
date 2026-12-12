@@ -49,7 +49,7 @@ Legend: `[x]` done · `[ ]` to do · `[~]` waiting on a decision from the owner
 ## Fixes between phases
 
 - [x] `fix/auth-ux-toasts`: mount sonner `Toaster` (no message was ever shown), surface failed saves, friendly signup/login errors. Search stays login-only (owner decision). Tested locally; not yet tested against a real DB.
-- [ ] Remove unused `artifacts/api-server/src/lib/auth.ts` (mock login with a hard-coded admin password; nothing imports it) — waiting for OK
+- [x] Removed unused `artifacts/api-server/src/lib/auth.ts` (mock login with a hard-coded admin password; nothing imported it). Owner approved.
 - Found while testing the live API, for Phase 1 gold set: eggs → turtle/cockle, vegetable oil → olive oil alias, butter/oil → lard, salt → soy sauce, white rice → no result, recipe totals ignore quantities (1 tsp salt counted as 100 g).
 
 ## Phase 1 — Evaluation harness
