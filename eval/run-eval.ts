@@ -27,6 +27,7 @@ import {
   isRelevant,
   mean,
   ndcgAtK,
+  nutritionVerdict,
   percentile,
   reciprocalRank,
 } from "./metrics";
@@ -149,6 +150,7 @@ async function main() {
       score: s.score,
       relevant: isRelevant(s.name, item),
       bad: badSwapReason({ name: s.name, sugar: s.nutrition.sugar }, item, diagnostics.origNutrition.sugar),
+      nutrition: nutritionVerdict(diagnostics.origNutrition, s.nutrition),
     }));
 
     const result: ItemResult = {
@@ -202,6 +204,13 @@ async function main() {
     ndcgAt5: mean(perItem.map((r) => r.ndcg5)),
     badSwapRate: top3All.length ? top3All.filter((t) => t.bad).length / top3All.length : 0,
     badSwapReasons: countBy(top3All.filter((t) => t.bad).map((t) => t.bad as string)),
+    // Nutrition accuracy: share of top-3 items that meet FDA's 25% bar without making
+    // another key nutrient worse. Items with missing nutrition count as not a win.
+    nutritionWinRate: top3All.length ? top3All.filter((t) => t.nutrition.win).length / top3All.length : 0,
+    nutritionUnknown: top3All.filter((t) => t.nutrition.unknown).length,
+    // The headline: healthier by the numbers AND not a bad swap (wrong role, unacceptable, more sugar).
+    healthyAndSensibleRate: top3All.length ? top3All.filter((t) => t.nutrition.win && !t.bad).length / top3All.length : 0,
+    itemsWithNutritionWin: mean(perItem.map((r) => (r.top3.some((t) => t.nutrition.win) ? 1 : 0))),
     coverage: mean(perItem.map((r) => (r.top.length > 0 ? 1 : 0))),
     llmFallbackRate: mean(perItem.map((r) => (r.usedFallback ? 1 : 0))),
     resolvedRate: mean(perItem.map((r) => (r.resolvedTo ? 1 : 0))),
@@ -226,6 +235,8 @@ Hit@3            ${pct(summary.hitAt3)}
 MRR              ${summary.mrr.toFixed(3)}
 nDCG@5           ${summary.ndcgAt5.toFixed(3)}
 Bad-swap rate    ${pct(summary.badSwapRate)}  ${JSON.stringify(summary.badSwapReasons)}
+Healthy+sensible ${pct(summary.healthyAndSensibleRate)} of top-3 items (nutrition win and not a bad swap)
+Nutrition wins   ${pct(summary.nutritionWinRate)} of top-3 items (FDA 25% rule; ${summary.nutritionUnknown} with missing nutrition) · ${pct(summary.itemsWithNutritionWin)} of ingredients have one
 Coverage         ${pct(summary.coverage)}
 LLM-fallback     ${pct(summary.llmFallbackRate)}  (LLM not called during eval)
 Resolved in DB   ${pct(summary.resolvedRate)}
@@ -258,7 +269,13 @@ interface ItemResult {
   latencyMs: number | null; // null when run with --concurrency
   dbQueries: number | null;
   top: { name: string; score: number; relevant: boolean }[];
-  top3: { name: string; score: number; relevant: boolean; bad: string | null }[];
+  top3: {
+    name: string;
+    score: number;
+    relevant: boolean;
+    bad: string | null;
+    nutrition: { win: boolean; unknown: boolean; reduced: string[]; worse: string[] };
+  }[];
   hit3: number;
   rr: number;
   ndcg5: number;

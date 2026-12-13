@@ -95,6 +95,63 @@ export function badSwapReason(
   return null;
 }
 
+// ─── NUTRITION ACCURACY ─────────────────────────────────────────────────────
+
+export interface Nutrients {
+  calories?: number | null;
+  sugar?: number | null;
+  sodium?: number | null;
+  fat?: number | null;
+}
+
+const KEY_NUTRIENTS = ["calories", "sugar", "sodium", "fat"] as const;
+
+/**
+ * Smallest change (per 100 g) we count as real: 2% of the FDA Daily Value
+ * (2,000 kcal, 50 g added sugar, 2,300 mg sodium, 78 g fat). This stops
+ * 0.2 g → 0.1 g sugar counting as a "50% reduction", and +29 mg sodium counting as worse.
+ */
+export const NUTRIENT_FLOORS: Record<(typeof KEY_NUTRIENTS)[number], number> = {
+  calories: 40,
+  sugar: 1,
+  sodium: 46,
+  fat: 1.56,
+};
+
+/** FDA "reduced/less" nutrient claims need at least 25% less than the reference food. */
+export const FDA_REDUCED_FRACTION = 0.25;
+/** A nutrient that rises more than this (and more than its floor) counts as made worse. */
+export const WORSE_FRACTION = 0.10;
+
+export interface NutritionVerdict {
+  win: boolean;      // meets the FDA 25% bar on at least one key nutrient, and makes none worse
+  unknown: boolean;  // nutrition missing for the original or the substitute
+  reduced: string[];
+  worse: string[];
+}
+
+/**
+ * Is the substitute measurably healthier, judged only from USDA numbers (per 100 g)?
+ * Uses a public standard (FDA's 25% rule), not the engine's own scoring.
+ */
+export function nutritionVerdict(orig: Nutrients, sub: Nutrients): NutritionVerdict {
+  // The original needs a real nonzero value to reduce. For the substitute, zeros are real
+  // data (stevia has 0 kcal); only missing values (null/undefined) are unknown.
+  const hasValues = (n: Nutrients) => KEY_NUTRIENTS.some((k) => typeof n[k] === "number");
+  const hasNonzero = (n: Nutrients) => KEY_NUTRIENTS.some((k) => typeof n[k] === "number" && (n[k] as number) > 0);
+  if (!hasNonzero(orig) || !hasValues(sub)) return { win: false, unknown: true, reduced: [], worse: [] };
+
+  const reduced: string[] = [];
+  const worse: string[] = [];
+  for (const k of KEY_NUTRIENTS) {
+    const o = orig[k] ?? 0;
+    const s = sub[k] ?? 0;
+    if (o - s >= Math.max(FDA_REDUCED_FRACTION * o, NUTRIENT_FLOORS[k])) reduced.push(k);
+    if (s - o > Math.max(WORSE_FRACTION * o, NUTRIENT_FLOORS[k])) worse.push(k);
+  }
+  return { win: reduced.length > 0 && worse.length === 0, unknown: false, reduced, worse };
+}
+
 // ─── RANKING METRICS ────────────────────────────────────────────────────────
 
 /** 1 if any of the first k results is relevant, else 0. */

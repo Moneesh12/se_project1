@@ -1,6 +1,11 @@
 # Ranking evaluation
 
 How we measure whether VitalSub's substitutes are any good, and how fast the pipeline is.
+
+VitalSub's promise is that every suggestion is **proven by USDA numbers**, not guessed. So quality is
+measured two ways: **nutrition accuracy**, computed from USDA numbers against a public FDA standard
+(no answer key needed), and **recipe fit**, checked against a small human-reviewed answer key. The app
+never reads the answer key; it only marks the engine's work.
 Every change to ranking adds a row to the tables below. No improvement is claimed without a number here.
 
 ## How to run
@@ -46,6 +51,8 @@ A substitute is **relevant** if it matches `acceptable` and not `unacceptable` (
 | **MRR** | Mean of 1 / (rank of the first relevant substitute); 0 if none. |
 | **nDCG@5** | Ranking quality of the top 5 with binary relevance; the ideal puts min(5, number of acceptable labels) relevant items first. |
 | **Bad-swap rate** | Share of all top-3 items that are bad: in `unacceptable`, or a different role from the ingredient (fat ↔ dairy allowed; not checked for role "other"), or more sugar than the original for a sweetener. A labelled-acceptable item is never bad. The role check uses the eval's own keyword roles (`eval/metrics.ts`), not the engine's, so the engine isn't graded by its own logic. |
+| **Nutrition wins** | Share of top-3 items that are measurably healthier by USDA numbers (per 100 g): at least one of calories, sugar, sodium or fat is at least **25% lower** (the FDA rule for "reduced"/"less" claims) and none of them is meaningfully higher. "Meaningful" means a change of at least 2% of the FDA Daily Value (40 kcal, 1 g sugar, 46 mg sodium, 1.56 g fat), so tiny numbers don't count. Missing nutrition counts as not a win. |
+| **Healthy + sensible** | **Headline metric.** Share of top-3 items that are a nutrition win **and** not a bad swap. Being lower in calories doesn't make moose a substitute for cola. |
 | **Coverage** | Share of ingredients with at least one real ranked result (the "Any X alternative" placeholder doesn't count). |
 | **LLM-fallback rate** | Share of ingredients where no candidate survived ranking, so production would call the LLM. The eval does not call it. |
 | **Resolved in DB** | Share of ingredients found in the ingredients table at all. |
@@ -68,12 +75,17 @@ multiplier always stay on.
 
 Quality, all 62 items (`--concurrency 8`):
 
-| Run | Hit@3 | MRR | nDCG@5 | Bad-swap rate | Coverage | LLM-fallback | Resolved in DB |
-|---|---|---|---|---|---|---|---|
-| **Baseline** | **22.6%** | **0.188** | **0.089** | **37.4%** | 87.1% | 12.9% | 67.7% |
-| no-flavor | 21.0% | 0.168 | 0.083 | 38.8% | 87.1% | 12.9% | 67.7% |
-| no-feedback | 21.0% | 0.183 | 0.084 | 37.4% | 87.1% | 12.9% | 67.7% |
-| nutrition-only | 19.4% | 0.151 | 0.075 | 36.7% | 87.1% | 12.9% | 67.7% |
+| Run | Healthy + sensible | Nutrition wins | Hit@3 | MRR | nDCG@5 | Bad-swap rate |
+|---|---|---|---|---|---|---|
+| **Baseline** | **35.4%** | **51.0%** | **22.6%** | **0.188** | **0.089** | **37.4%** |
+| no-flavor | 36.1% | 52.4% | 21.0% | 0.168 | 0.083 | 38.8% |
+| no-feedback | 34.7% | 50.3% | 21.0% | 0.183 | 0.084 | 37.4% |
+| nutrition-only | 38.1% | 52.4% | 19.4% | 0.151 | 0.075 | 36.7% |
+
+All four runs: coverage 87.1%, LLM-fallback 12.9%, resolved in DB 67.7%. In the baseline, 32 of the 147
+top-3 items have missing nutrition, all because the original ingredient wasn't found in the DB.
+("Healthy + sensible" was added after these runs and computed from their saved results with the same
+formula the runner now uses.)
 
 Baseline Hit@3 by role: sweetener 40.0%, dairy 45.5%, fat 18.2%, thickener 0.0%, seasoning 14.3%, other 16.7%.
 Bad swaps in the baseline top 3: 33 unacceptable, 22 role changes.
@@ -90,6 +102,7 @@ The query count does not, which is why Phase 2 should be judged on it first.
 ### What the baseline tells us
 
 - **The ingredient lookup is the biggest problem.** A third of the items (32%) don't resolve to any DB row, and many that do resolve to the wrong one: honey → "honey roll sausage", eggs → "egg custard", white bread → "subway", crackers → "cracker barrel", hot dog → "pickle relish". Everything after that ranks substitutes for the wrong food, which explains results like turtle, moose and owl.
+- **"Healthier on paper" isn't enough.** About half the top-3 suggestions are nutrition wins, but almost a third of those (23 of 75) are culinary nonsense: molasses → mouse nut, jam → melon, cola → moose. That's why the headline metric needs both checks.
 - **The scoring signals barely matter yet.** Removing flavor or feedback costs about 1.6 points of Hit@3; keeping only nutrition costs 3.2. With the wrong candidates going in, weighting them differently can't help much.
 - **Thickeners and fats are the weakest roles** (0% and 18% Hit@3), and the oil alias bug shows up directly (vegetable oil and olive oil both rank fish oil and lard).
 - **The query count is the speed problem**: up to 620 sequential queries for one ingredient (eggs).

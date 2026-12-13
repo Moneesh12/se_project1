@@ -1,27 +1,30 @@
 {
-  "label": "baseline",
-  "mode": "baseline",
-  "ranAt": "2026-12-13T05:12:20.298Z",
+  "label": "no-flavor",
+  "mode": "no-flavor",
+  "ranAt": "2026-12-13T06:20:19.744Z",
   "neonBranch": "br-icy-meadow-aqivcqxc",
   "weights": {
     "health": 0.35,
     "nutrition": 0.35,
-    "flavor": 0.1,
+    "flavor": 0,
     "feedback": 0.2,
     "directBonus": 0.05,
     "roleBonus": 0.03,
-    "flavorBonus": 0.03
+    "flavorBonus": 0
   },
   "summary": {
     "items": 62,
-    "hitAt3": 0.22580645161290322,
-    "mrr": 0.1881720430107527,
-    "ndcgAt5": 0.08896655948885043,
-    "badSwapRate": 0.3741496598639456,
+    "hitAt3": 0.20967741935483872,
+    "mrr": 0.16801075268817203,
+    "ndcgAt5": 0.08325650339846365,
+    "badSwapRate": 0.3877551020408163,
     "badSwapReasons": {
-      "role_change": 22,
+      "role_change": 24,
       "unacceptable": 33
     },
+    "nutritionWinRate": 0.5238095238095238,
+    "nutritionUnknown": 32,
+    "itemsWithNutritionWin": 0.5645161290322581,
     "coverage": 0.8709677419354839,
     "llmFallbackRate": 0.12903225806451613,
     "resolvedRate": 0.6774193548387096,
@@ -54,7 +57,7 @@
       },
       "other": {
         "items": 12,
-        "hitAt3": 0.16666666666666666
+        "hitAt3": 0.08333333333333333
       }
     }
   },
@@ -81,7 +84,16 @@
           "name": "stevia",
           "score": 100,
           "relevant": true,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 1,
@@ -110,7 +122,16 @@
           "name": "stevia",
           "score": 100,
           "relevant": true,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 1,
@@ -139,7 +160,17 @@
           "name": "stevia",
           "score": 99,
           "relevant": true,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 1,
@@ -200,7 +231,16 @@
           "name": "stevia",
           "score": 100,
           "relevant": true,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 1,
@@ -254,19 +294,50 @@
           "name": "mouse nut",
           "score": 77,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "oat bran",
           "score": 77,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": [
+              "fat"
+            ]
+          }
         },
         {
           "name": "sherbet",
           "score": 76,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": [
+              "fat"
+            ]
+          }
         }
       ],
       "hit3": 0,
@@ -336,19 +407,46 @@
           "name": "melon",
           "score": 76,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "mouse nut",
           "score": 76,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "sourdock",
           "score": 76,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -402,19 +500,51 @@
           "name": "moose",
           "score": 79,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "seal",
           "score": 79,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": [
+              "sodium"
+            ]
+          }
         },
         {
           "name": "oopah",
           "score": 79,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -434,7 +564,7 @@
       "top": [
         {
           "name": "milk substitute",
-          "score": 100,
+          "score": 92,
           "relevant": false
         },
         {
@@ -466,21 +596,53 @@
       "top3": [
         {
           "name": "milk substitute",
-          "score": 100,
+          "score": 92,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "rice milk",
           "score": 84,
           "relevant": true,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "almond milk",
           "score": 84,
           "relevant": true,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 1,
@@ -534,19 +696,48 @@
           "name": "soymilk",
           "score": 82,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "coconut milk",
           "score": 82,
           "relevant": true,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "milk substitute",
           "score": 82,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 1,
@@ -600,19 +791,51 @@
           "name": "coconut milk",
           "score": 80,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "milk substitute",
           "score": 79,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "greek yogurt",
           "score": 78,
           "relevant": true,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": [
+              "sugar"
+            ]
+          }
         }
       ],
       "hit3": 1,
@@ -631,23 +854,8 @@
       "dbQueries": null,
       "top": [
         {
-          "name": "parmesan cheese topping",
-          "score": 77,
-          "relevant": false
-        },
-        {
-          "name": "imitation cheese",
-          "score": 76,
-          "relevant": false
-        },
-        {
           "name": "meat extender",
           "score": 73,
-          "relevant": false
-        },
-        {
-          "name": "cheese substitute",
-          "score": 72,
           "relevant": false
         },
         {
@@ -659,26 +867,72 @@
           "name": "flan",
           "score": 72,
           "relevant": false
+        },
+        {
+          "name": "onion",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "carrot juice",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "pepper",
+          "score": 69,
+          "relevant": false
         }
       ],
       "top3": [
         {
-          "name": "parmesan cheese topping",
-          "score": 77,
-          "relevant": false,
-          "bad": null
-        },
-        {
-          "name": "imitation cheese",
-          "score": 76,
-          "relevant": false,
-          "bad": "unacceptable"
-        },
-        {
           "name": "meat extender",
           "score": 73,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "tofu",
+          "score": 72,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "flan",
+          "score": 72,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -732,19 +986,37 @@
           "name": "meat extender",
           "score": 32,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "garlic",
           "score": 32,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "beef",
           "score": 31,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -788,19 +1060,37 @@
           "name": "garlic",
           "score": 32,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "tofu",
           "score": 29,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "fat",
           "score": 28,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -854,19 +1144,48 @@
           "name": "soymilk",
           "score": 82,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "coconut milk",
           "score": 82,
           "relevant": true,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "milk substitute",
           "score": 82,
           "relevant": true,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 1,
@@ -920,19 +1239,49 @@
           "name": "greek yogurt",
           "score": 86,
           "relevant": true,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "milk substitute",
           "score": 86,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "kefir",
           "score": 85,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 1,
@@ -976,19 +1325,37 @@
           "name": "coconut milk",
           "score": 41,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "soymilk",
           "score": 41,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "sour cream",
           "score": 29,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -1038,11 +1405,6 @@
           "relevant": false
         },
         {
-          "name": "fat free ice cream",
-          "score": 77,
-          "relevant": false
-        },
-        {
           "name": "milk",
           "score": 75,
           "relevant": false
@@ -1051,6 +1413,11 @@
           "name": "yogurt",
           "score": 75,
           "relevant": false
+        },
+        {
+          "name": "milk shake",
+          "score": 73,
+          "relevant": false
         }
       ],
       "top3": [
@@ -1058,19 +1425,51 @@
           "name": "milk substitute",
           "score": 82,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "greek yogurt",
           "score": 78,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": [
+              "sugar"
+            ]
+          }
         },
         {
           "name": "kefir",
           "score": 78,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": [
+              "sugar"
+            ]
+          }
         }
       ],
       "hit3": 0,
@@ -1124,19 +1523,52 @@
           "name": "oil",
           "score": 75,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": [
+              "calories",
+              "fat"
+            ]
+          }
         },
         {
           "name": "lard",
           "score": 75,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": [
+              "calories",
+              "fat"
+            ]
+          }
         },
         {
           "name": "vegetable oil",
           "score": 75,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": [
+              "calories",
+              "fat"
+            ]
+          }
         }
       ],
       "hit3": 0,
@@ -1155,18 +1587,8 @@
       "dbQueries": null,
       "top": [
         {
-          "name": "margarine-like",
-          "score": 85,
-          "relevant": false
-        },
-        {
           "name": "butter",
           "score": 82,
-          "relevant": false
-        },
-        {
-          "name": "margarine-like spread with yogurt",
-          "score": 81,
           "relevant": false
         },
         {
@@ -1183,26 +1605,66 @@
           "name": "vegetable oil",
           "score": 76,
           "relevant": false
+        },
+        {
+          "name": "fish oil",
+          "score": 74,
+          "relevant": false
+        },
+        {
+          "name": "margarine-like",
+          "score": 73,
+          "relevant": false
         }
       ],
       "top3": [
         {
-          "name": "margarine-like",
-          "score": 85,
-          "relevant": false,
-          "bad": null
-        },
-        {
           "name": "butter",
           "score": 82,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
         },
         {
-          "name": "margarine-like spread with yogurt",
-          "score": 81,
+          "name": "lard",
+          "score": 76,
           "relevant": false,
-          "bad": null
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": [
+              "calories",
+              "fat"
+            ]
+          }
+        },
+        {
+          "name": "oil",
+          "score": 76,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": [
+              "calories",
+              "fat"
+            ]
+          }
         }
       ],
       "hit3": 0,
@@ -1256,19 +1718,37 @@
           "name": "vegetable oil",
           "score": 40,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "fish oil",
           "score": 40,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "lard",
           "score": 40,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -1322,19 +1802,37 @@
           "name": "vegetable oil",
           "score": 40,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "fish oil",
           "score": 40,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "lard",
           "score": 40,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -1363,7 +1861,13 @@
           "name": "butter",
           "score": 30,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -1392,11 +1896,6 @@
           "relevant": false
         },
         {
-          "name": "mayonnaise dressing",
-          "score": 74,
-          "relevant": false
-        },
-        {
           "name": "sour cream",
           "score": 73,
           "relevant": false
@@ -1410,6 +1909,11 @@
           "name": "greek yogurt",
           "score": 70,
           "relevant": true
+        },
+        {
+          "name": "cheese spread",
+          "score": 69,
+          "relevant": false
         }
       ],
       "top3": [
@@ -1417,24 +1921,56 @@
           "name": "avocado",
           "score": 76,
           "relevant": true,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "fish broth",
           "score": 76,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
-          "name": "mayonnaise dressing",
-          "score": 74,
+          "name": "sour cream",
+          "score": 73,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 1,
       "rr": 1,
-      "ndcg5": 0.3391602052736161
+      "ndcg5": 0.4703652827859579
     },
     {
       "ingredient": "shortening",
@@ -1458,23 +1994,23 @@
           "relevant": false
         },
         {
-          "name": "shortening confectionery",
-          "score": 79,
-          "relevant": false
-        },
-        {
-          "name": "shortening frying",
-          "score": 78,
-          "relevant": false
-        },
-        {
-          "name": "shortening industrial",
-          "score": 78,
-          "relevant": false
-        },
-        {
           "name": "fish oil",
           "score": 77,
+          "relevant": false
+        },
+        {
+          "name": "butter",
+          "score": 74,
+          "relevant": false
+        },
+        {
+          "name": "oil",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "shortening bread",
+          "score": 66,
           "relevant": false
         }
       ],
@@ -1483,19 +2019,37 @@
           "name": "vegetable oil",
           "score": 81,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "lard",
           "score": 79,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
-          "name": "shortening confectionery",
-          "score": 79,
+          "name": "fish oil",
+          "score": 77,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -1549,19 +2103,39 @@
           "name": "vegetable oil",
           "score": 81,
           "relevant": true,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "fish oil",
           "score": 77,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "butter",
           "score": 74,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": [
+              "sodium"
+            ]
+          }
         }
       ],
       "hit3": 1,
@@ -1615,19 +2189,53 @@
           "name": "vegetable oil",
           "score": 75,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": [
+              "calories",
+              "fat"
+            ]
+          }
         },
         {
           "name": "oil",
           "score": 75,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": [
+              "calories",
+              "fat"
+            ]
+          }
         },
         {
           "name": "sour cream",
           "score": 66,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": [
+              "sugar"
+            ]
+          }
         }
       ],
       "hit3": 0,
@@ -1681,19 +2289,47 @@
           "name": "butter",
           "score": 70,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": [
+              "sodium"
+            ]
+          }
         },
         {
           "name": "mayonnaise",
           "score": 69,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": [
+              "sugar",
+              "sodium"
+            ]
+          }
         },
         {
           "name": "mayonnaise dressing",
           "score": 69,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": [
+              "sodium"
+            ]
+          }
         }
       ],
       "hit3": 0,
@@ -1727,13 +2363,25 @@
           "name": "sour cream",
           "score": 27,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "mayonnaise",
           "score": 26,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -1787,19 +2435,37 @@
           "name": "arrowroot",
           "score": 33,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "triticale flour",
           "score": 32,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "rice flour",
           "score": 32,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -1869,19 +2535,52 @@
           "name": "pasta",
           "score": 68,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "triticale flour",
           "score": 67,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": [
+              "calories"
+            ]
+          }
         },
         {
           "name": "rice cracker",
           "score": 66,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium"
+            ],
+            "worse": [
+              "calories"
+            ]
+          }
         }
       ],
       "hit3": 0,
@@ -1935,19 +2634,41 @@
           "name": "rice noodle",
           "score": 66,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sugar"
+            ],
+            "worse": [
+              "sodium"
+            ]
+          }
         },
         {
           "name": "rice",
           "score": 66,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "wild rice",
           "score": 66,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -1976,7 +2697,13 @@
           "name": "tortilla",
           "score": 28,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -2030,19 +2757,49 @@
           "name": "wild rice",
           "score": 75,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "pasta",
           "score": 74,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "rice",
           "score": 73,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -2091,19 +2848,47 @@
           "name": "rice",
           "score": 71,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "wonton wrapper",
           "score": 70,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "bread",
           "score": 67,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": [
+              "sugar"
+            ]
+          }
         }
       ],
       "hit3": 0,
@@ -2157,19 +2942,49 @@
           "name": "wild rice",
           "score": 69,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "pasta",
           "score": 69,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "rice",
           "score": 68,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -2208,19 +3023,37 @@
           "name": "wild rice",
           "score": 31,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "rice noodle",
           "score": 31,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "potato flour",
           "score": 30,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -2238,11 +3071,6 @@
       "latencyMs": null,
       "dbQueries": null,
       "top": [
-        {
-          "name": "mush",
-          "score": 77,
-          "relevant": false
-        },
         {
           "name": "cockle",
           "score": 71,
@@ -2267,26 +3095,60 @@
           "name": "sea cucumber",
           "score": 70,
           "relevant": false
+        },
+        {
+          "name": "squirrel",
+          "score": 70,
+          "relevant": false
         }
       ],
       "top3": [
         {
-          "name": "mush",
-          "score": 77,
-          "relevant": false,
-          "bad": "role_change"
-        },
-        {
           "name": "cockle",
           "score": 71,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "moose",
           "score": 70,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories"
+            ],
+            "worse": [
+              "sodium",
+              "fat"
+            ]
+          }
+        },
+        {
+          "name": "oopah",
+          "score": 70,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories"
+            ],
+            "worse": [
+              "fat"
+            ]
+          }
         }
       ],
       "hit3": 0,
@@ -2340,19 +3202,51 @@
           "name": "pork",
           "score": 78,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "french toast",
           "score": 75,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "yambean",
           "score": 74,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -2406,19 +3300,50 @@
           "name": "caper",
           "score": 70,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "seasoning mix",
           "score": 44,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": [
+              "calories",
+              "sugar",
+              "fat"
+            ]
+          }
         },
         {
           "name": "soy sauce",
           "score": 43,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": [
+              "calories",
+              "sugar"
+            ]
+          }
         }
       ],
       "hit3": 0,
@@ -2467,19 +3392,48 @@
           "name": "vinegar",
           "score": 70,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "thyme",
           "score": 70,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "soy sauce made from soy",
           "score": 64,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sugar"
+            ],
+            "worse": [
+              "sodium"
+            ]
+          }
         }
       ],
       "hit3": 0,
@@ -2533,19 +3487,37 @@
           "name": "water",
           "score": 34,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "turtle",
           "score": 33,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "tomato sauce",
           "score": 32,
           "relevant": true,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         }
       ],
       "hit3": 1,
@@ -2574,7 +3546,13 @@
           "name": "salt",
           "score": 31,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -2644,19 +3622,52 @@
           "name": "deer",
           "score": 78,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "turtle",
           "score": 78,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "frog leg",
           "score": 78,
           "relevant": false,
-          "bad": "role_change"
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -2726,19 +3737,52 @@
           "name": "turtle",
           "score": 76,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "vitasoy usa nasoya",
           "score": 75,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "cockle",
           "score": 75,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -2792,19 +3836,47 @@
           "name": "buffalo",
           "score": 72,
           "relevant": true,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "deer",
           "score": 71,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "ostrich",
           "score": 71,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 1,
@@ -2822,11 +3894,6 @@
       "latencyMs": null,
       "dbQueries": null,
       "top": [
-        {
-          "name": "hormel canadian style bacon",
-          "score": 85,
-          "relevant": true
-        },
         {
           "name": "buffalo",
           "score": 78,
@@ -2851,31 +3918,69 @@
           "name": "pork",
           "score": 77,
           "relevant": false
+        },
+        {
+          "name": "veal",
+          "score": 77,
+          "relevant": false
         }
       ],
       "top3": [
         {
-          "name": "hormel canadian style bacon",
-          "score": 85,
-          "relevant": true,
-          "bad": null
-        },
-        {
           "name": "buffalo",
           "score": 78,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "turkey",
           "score": 78,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "chicken",
+          "score": 77,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         }
       ],
-      "hit3": 1,
-      "rr": 1,
-      "ndcg5": 0.3391602052736161
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
     },
     {
       "ingredient": "pork sausage",
@@ -2924,19 +4029,49 @@
           "name": "moose",
           "score": 76,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "owl",
           "score": 76,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "buffalo",
           "score": 76,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -2990,19 +4125,46 @@
           "name": "owl",
           "score": 73,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "squirrel",
           "score": 73,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "walrus",
           "score": 73,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -3072,19 +4234,51 @@
           "name": "meat extender",
           "score": 78,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "chicken",
           "score": 77,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "canadian bacon",
           "score": 76,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": [
+              "sugar"
+            ]
+          }
         }
       ],
       "hit3": 0,
@@ -3138,19 +4332,49 @@
           "name": "cress",
           "score": 78,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "jute",
           "score": 78,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "taro leaf",
           "score": 78,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -3204,19 +4428,37 @@
           "name": "pork",
           "score": 30,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "roast beef",
           "score": 30,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         },
         {
           "name": "canadian bacon",
           "score": 30,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
@@ -3270,19 +4512,54 @@
           "name": "oil",
           "score": 78,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium"
+            ],
+            "worse": [
+              "calories",
+              "fat"
+            ]
+          }
         },
         {
           "name": "sour cream",
           "score": 70,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "shortening",
           "score": 66,
           "relevant": false,
-          "bad": "unacceptable"
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium"
+            ],
+            "worse": [
+              "calories",
+              "fat"
+            ]
+          }
         }
       ],
       "hit3": 0,
@@ -3301,59 +4578,89 @@
       "dbQueries": null,
       "top": [
         {
-          "name": "potato wedge",
-          "score": 83,
-          "relevant": false
-        },
-        {
-          "name": "potato salad",
-          "score": 81,
-          "relevant": false
-        },
-        {
-          "name": "potato puff",
-          "score": 80,
-          "relevant": false
-        },
-        {
-          "name": "sweet potato puff",
-          "score": 77,
-          "relevant": true
-        },
-        {
-          "name": "sweet potatoe",
-          "score": 75,
-          "relevant": false
-        },
-        {
           "name": "quinoa",
           "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "macaroni",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "winged bean tuber",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "roast beef",
+          "score": 72,
+          "relevant": false
+        },
+        {
+          "name": "bean",
+          "score": 72,
+          "relevant": false
+        },
+        {
+          "name": "vegetarian meatloaf or patty",
+          "score": 72,
           "relevant": false
         }
       ],
       "top3": [
         {
-          "name": "potato wedge",
-          "score": 83,
+          "name": "quinoa",
+          "score": 73,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": [
+              "fat"
+            ]
+          }
         },
         {
-          "name": "potato salad",
-          "score": 81,
+          "name": "macaroni",
+          "score": 73,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
         },
         {
-          "name": "potato puff",
-          "score": 80,
+          "name": "winged bean tuber",
+          "score": 73,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
-      "rr": 0.25,
-      "ndcg5": 0.14606834984270645
+      "rr": 0,
+      "ndcg5": 0
     },
     {
       "ingredient": "granola",
@@ -3402,19 +4709,52 @@
           "name": "moose",
           "score": 80,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "seal",
           "score": 80,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         },
         {
           "name": "owl",
           "score": 80,
           "relevant": false,
-          "bad": null
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
         }
       ],
       "hit3": 0,
