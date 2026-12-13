@@ -68,3 +68,6 @@ foundations_food/
 # Eval inputs and saved results are small and should be versioned
 !eval/*.json
 !eval/results/*.json
+
+# Reviewed conversion data (USDA portions, density and piece tables) ships with the API
+!artifacts/api-server/src/data/*.json

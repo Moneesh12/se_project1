@@ -686,6 +686,17 @@ export async function getSubstitutesForIngredient(rawName: string): Promise<Scor
   return findSubstitutes(normalized);
 }
 
+/**
+ * The database name an ingredient's nutrition is stored under ("brown sugar" → "sugar"),
+ * by the same normalize + resolve path /analyze-recipe uses. Null if it doesn't resolve.
+ * The gram converter picks its USDA food inside this group (see quantities/to-grams.ts).
+ */
+export async function resolveIngredientGroup(rawName: string): Promise<string | null> {
+  const normalized = await normalizeIngredient(rawName);
+  const row = await resolveIngredient(normalized);
+  return row?.name ?? null;
+}
+
 /** For the eval harness: is this DB session read-only, and which Neon branch is it on? */
 export async function getDbSessionInfo(): Promise<{ readOnly: boolean; neonBranch: string | null }> {
   const database = getDbOrThrow();

@@ -1,20 +1,6 @@
-import fs from "fs";
 import path from "path";
-import csv from "csv-parser";
+import { FOUNDATION_BASE, SR_BASE, parseCsv, sanitize, deriveCanonicalName } from "./usda-shared";
 import { db, pool, ingredientsTable } from "../../lib/db/src/index";
-
-const repoRoot = fs.existsSync(path.join(process.cwd(), "foundations_food"))
-  ? process.cwd()
-  : path.resolve(process.cwd(), "../../");
-
-const FOUNDATION_BASE = path.join(
-  repoRoot,
-  "foundations_food/FoodData_Central_foundation_food_csv_2026-04-30/FoodData_Central_foundation_food_csv_2026-04-30"
-);
-const SR_BASE = path.join(
-  repoRoot,
-  "sr_legacy/FoodData_Central_sr_legacy_food_csv_2018-04/FoodData_Central_sr_legacy_food_csv_2018-04"
-);
 
 const NUTRIENT_IDS = {
   calories: "1008",
@@ -28,61 +14,6 @@ const NUTRIENT_IDS = {
 type NutKey = keyof typeof NUTRIENT_IDS;
 type NutAgg = Record<NutKey, { sum: number; count: number }>;
 
-function parseCsv(filePath: string, onRow: (row: Record<string, string>) => void): Promise<void> {
-  return new Promise((resolve, reject) => {
-    fs.createReadStream(filePath)
-      .pipe(csv())
-      .on("data", onRow)
-      .on("end", resolve)
-      .on("error", reject);
-  });
-}
-
-function sanitize(input: string): string {
-  return (input || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^\x20-\x7E]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
-}
-
-function stripPlural(word: string): string {
-  if (word.length <= 3) return word;
-  if (word.endsWith("ies")) return `${word.slice(0, -3)}y`;
-  if (word.endsWith("ves")) return `${word.slice(0, -3)}f`;
-  if (word.endsWith("s") && !word.endsWith("ss") && !word.endsWith("us")) return word.slice(0, -1);
-  return word;
-}
-
-function deriveCanonicalName(description: string): string {
-  const clean = sanitize(description).replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
-  if (!clean) return "";
-  if (clean.includes("stevia")) return "stevia";
-
-  const segments = clean.split(",").map((s) => s.trim()).filter(Boolean);
-  const first = stripPlural(segments[0] || clean);
-  const second = segments[1] ? sanitize(segments[1]) : "";
-
-  if ((first === "beverage" || first === "beverages") && second) {
-    return stripPlural(second.replace(/^and /, "").trim());
-  }
-
-  if ((first === "sugar" || first === "sweetener") && second.includes("stevia")) {
-    return "stevia";
-  }
-
-  if (first === "sugar" && second.includes("granulated")) {
-    return "sugar";
-  }
-
-  if (first === "yogurt" && second.includes("greek")) {
-    return "greek yogurt";
-  }
-
-  return first;
-}
 
 function categoryFromText(categoryText: string): string {
   const t = sanitize(categoryText);

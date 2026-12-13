@@ -8,14 +8,16 @@
     "typecheck:libs": "tsc --build",
     "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck && tsc -p eval/tsconfig.json",
     "eval": "tsx --env-file=.env eval/run-eval.ts",
-    "eval:compare": "tsx eval/compare.ts"
+    "eval:compare": "tsx eval/compare.ts",
+    "test": "vitest run"
   },
   "private": true,
   "packageManager": "pnpm@10.33.0",
   "devDependencies": {
     "@rollup/rollup-win32-x64-msvc": "^4.60.1",
     "prettier": "^3.8.1",
-    "typescript": "~5.9.2"
+    "typescript": "~5.9.2",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "csv-parser": "^3.2.1",

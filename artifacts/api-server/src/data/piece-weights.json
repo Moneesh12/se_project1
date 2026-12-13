@@ -1,0 +1,12 @@
+{
+  "about": "Reviewed gram weights for count units (\"1 egg\", \"1 medium onion\") that USDA portion data does not settle on its own. Every entry needs a source. needs_review stays true until a person has checked it. See docs/decisions/0002-gram-conversion-sources.md.",
+  "entries": [
+    {
+      "ingredient": "egg",
+      "unit": "piece",
+      "grams": 50,
+      "source": "USDA FoodData Central SR Legacy fdc 171287 'Egg, whole, raw, fresh', portion 'large' = 50 g. Recipes that say just 'egg' mean a large egg (US recipe convention).",
+      "needs_review": true
+    }
+  ]
+}

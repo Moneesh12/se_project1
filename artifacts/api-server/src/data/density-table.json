@@ -1,0 +1,4 @@
+{
+  "about": "Reviewed grams per US cup for ingredients that USDA portion data has no volume measure for. Every entry needs a source. needs_review stays true until a person has checked it. Empty on purpose: entries are added as real recipes hit gaps (Phase 3b), never guessed. See docs/decisions/0002-gram-conversion-sources.md.",
+  "entries": []
+}

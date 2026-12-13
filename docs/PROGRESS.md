@@ -80,7 +80,21 @@ Headline metric: **healthy + sensible** (FDA 25% nutrition win and not a bad swa
 
 - [x] Nutrition-accuracy metrics in `pnpm eval` (nutrition wins, healthy + sensible) with a baseline
 
-## Phase 3 — Data-driven candidates (was: embedding retrieval)
+## Phase 3 — Recipe optimizer (plan: `PHASE3_RECIPE_OPTIMIZER.md`)
+One branch per sub-step; typecheck + tests and a go-ahead after each.
+
+### 3a — Quantities and units  (branch `phase-3a-quantities`)
+- [x] Parse amounts: integers, decimals, `1/2`, `1 1/2`, `1-1/2`, `1½`, `½`, ranges (`2-3`, `2 to 3`), words (`a`, `one`, `half`, `dozen`)
+- [x] Parse units: g, kg, mg, oz, lb, ml, l, tsp, tbsp, cup, fl oz, pint, quart, pinch, dash, handful, pieces and counted units (clove, slice, stalk, …); sizes; package weights (`1 (14 oz) can`); preparation notes
+- [x] Grams from (1) exact mass units, (2) USDA SR Legacy household measures (`scripts/importers/usda-portions.ts` → 6,460 measures), (3) reviewed density / piece tables; every result carries a source and confidence, unknowns are flagged (`null`), never guessed
+- [x] Flag ingredients whose database match looks wrong (honey → "honey roll sausage") instead of trusting it
+- [x] LLM parser (temperature 0, Zod-validated, cached, prompt-injection guard, no invented ingredients) with the rule-based parser as fallback and test oracle; `recipe_parses_total` metric
+- [x] Vitest set up at the root (`pnpm test`); unit tests for every unit, amount format and conversion path
+- [x] ADR 0001 (LLM for language, code for math), ADR 0002 (gram sources), `docs/DATA.md`
+- [x] Dev CLI: `pnpm --filter @workspace/api-server grams "<recipe>"`
+- [ ] Human review of `piece-weights.json` (egg = 50 g, `needs_review: true`)
+
+### Carried over from the earlier Phase 3 plan
 - [ ] Fix ingredient lookup: prefer simple/raw USDA foods over branded or prepared rows (honey ≠ "honey roll sausage")
 - [ ] Import saturated fat and fiber from USDA (real values only) and add them to the nutrition table
 - [ ] Role/compatibility from USDA food groups + nutrient shape instead of name regexes
