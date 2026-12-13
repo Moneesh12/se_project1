@@ -7,6 +7,7 @@
     "predev": "node ./scripts/ensure-port-free.mjs",
     "dev": "tsx watch --clear-screen=false --env-file=.env ./src/index.ts",
     "grams": "tsx --env-file=.env ./src/cli/grams.ts",
+    "match": "tsx --env-file=.env ./src/cli/match.ts",
     "build": "tsx ./build.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
