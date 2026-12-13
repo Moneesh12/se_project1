@@ -10,10 +10,6 @@ flavor profiles, with an LLM used only as a last-resort fallback.
 > **Not medical advice.** VitalSub gives general nutrition information. Check with a doctor or
 > registered dietitian before changing your diet for a health condition or allergy.
 
-**Live demo:** [se-project1-recipe-sub.vercel.app](https://se-project1-recipe-sub.vercel.app) ·
-API health check: [se-project1-9tp3.onrender.com/api/healthz](https://se-project1-9tp3.onrender.com/api/healthz)
-(the API is on Render's free plan, so the first request after a quiet spell can take ~1 minute to wake it)
-
 <!-- Screenshots: add docs/img/home.png and docs/img/results.png, then reference them here. -->
 _Screenshots coming soon._
 
