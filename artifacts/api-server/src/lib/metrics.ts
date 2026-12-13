@@ -51,3 +51,10 @@ export const externalCallDuration = new client.Histogram({
   buckets: [0.1, 0.25, 0.5, 1, 2, 5, 10, 20],
   registers: [registry],
 });
+
+export const recipeParses = new client.Counter({
+  name: "recipe_parses_total",
+  help: "Recipe text parses by parser (llm, llm_cached, rules) and why the rules parser was used (none, no_llm, too_long, invalid, error)",
+  labelNames: ["parser", "fallback"] as const,
+  registers: [registry],
+});
