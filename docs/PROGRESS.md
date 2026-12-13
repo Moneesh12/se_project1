@@ -107,12 +107,23 @@ One branch per sub-step; typecheck + tests and a go-ahead after each.
 - [ ] Run `usda-foods` import on production (until then production keeps the old matcher)
 - [ ] Embedding (pgvector) fallback for names the table and rules miss: waiting for approval (model download + pgvector)
 
+### 3a.6 — Ranking from USDA food groups  (branch `phase-3a6-ranking`)
+- [x] Food families from USDA food categories + first-word refinements + a few bridges (`services/ranking/families.ts`), replacing regex roles in the new path
+- [x] Candidates = same-food variants + compatible-family neighbors with a similar energy shape + dataset swaps that stay in family (`candidates.ts`)
+- [x] Hard healthier gate before scoring (FDA 25% rule, nothing meaningfully worse, must cut fat/sugar when that is what the food is mostly made of); "no good swap" placeholder when none pass
+- [x] Readable names from USDA descriptions (`display-name.ts`): "Milk, nonfat, fluid, …" → "nonfat milk"
+- [x] Nine reviewed matches moved from Foundation to complete SR Legacy foods (mayonnaise had no calories); match eval calories-ok 88.7% → 93.5%
+- [x] Ranking eval: Hit@3 24.2% → 45.2%, bad swaps 31.8% → 19.2%, healthy + sensible 42.4% → 77.6%; latency unchanged
+- [x] ADR 0004; legacy ranker kept (`SUBSTITUTE_RANKER=legacy`, `pnpm eval --legacy-ranking`); unit tests in `ranking.test.ts`
+- [ ] Fats (18% Hit@3) and starches: cross-family swaps (applesauce for oil, cauliflower rice) need recipe context
+- [ ] `/ingredients/:name/nutrition` still uses the old matcher; unknown foods show 0 kcal
+
 ### Carried over from the earlier Phase 3 plan
 - [x] Fix ingredient lookup: prefer simple/raw USDA foods over branded or prepared rows (honey ≠ "honey roll sausage"), done in 3a.5
 - [ ] Import saturated fat and fiber from USDA (real values only) and add them to the nutrition table
-- [ ] Role/compatibility from USDA food groups + nutrient shape instead of name regexes
-- [ ] Candidates = compatible food group + similar nutrient profile (no per-ingredient lists)
-- [ ] Hard "healthier" bar before ranking (FDA 25% rule, nothing meaningfully worse); say "no good swap" when none qualify
+- [x] Role/compatibility from USDA food groups + nutrient shape instead of name regexes, done in 3a.6
+- [x] Candidates = compatible food group + similar nutrient profile (no per-ingredient lists), done in 3a.6
+- [x] Hard "healthier" bar before ranking (FDA 25% rule, nothing meaningfully worse); say "no good swap" when none qualify, done in 3a.6
 - [ ] Use recipe quantities (1 tsp vs 2 cups) for real totals instead of 100 g per ingredient
 - [ ] Each change measured with `pnpm eval` (healthy + sensible, Hit@3, bad-swap rate) and logged in `docs/EVAL.md`
 - [ ] Later, only if the eval shows a gain: embeddings (pgvector) as an extra candidate source

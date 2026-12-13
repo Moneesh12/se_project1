@@ -16,6 +16,8 @@ export interface FoodRecord {
   dataType: string;
   description: string;
   category: string;
+  /** USDA's food category ("Dairy and Egg Products"); drives substitute families. */
+  foodCategory?: string | null;
   groupName: string;
   generic: boolean;
   calories: number | null;

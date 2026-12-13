@@ -23,6 +23,8 @@ import { generateFallbackSubstitute } from "./ai-engine";
 import { flavorSimilarity } from "./flavor-engine";
 import { loadFoodIndex, loadReviewedMatches } from "./matching/load";
 import { matchFood, representativeFood, type FoodIndex, type FoodMatch, type FoodRecord } from "./matching/match";
+import { generateCandidates, representatives } from "./ranking/candidates";
+import { familyOf, roleOf } from "./ranking/families";
 
 export interface ScoredSubstitute {
   name: string;
@@ -88,6 +90,21 @@ let matcherMode: MatcherMode = process.env.INGREDIENT_MATCHER === "legacy" ? "le
 export function setMatcherMode(mode: MatcherMode) {
   matcherMode = mode;
   invalidateSubstitutionCaches();
+}
+
+/**
+ * How substitutes are found once the original is known
+ * (docs/decisions/0004-ranking-from-usda-groups.md):
+ *   "usda"   — real USDA foods from the same group or a compatible food family, kept only
+ *              if healthier by the FDA 25% rule;
+ *   "legacy" — name groups from the same category, regex roles and score tweaks.
+ * "usda" needs the USDA matcher; without it (legacy matching) the legacy ranker runs.
+ */
+export type RankerMode = "usda" | "legacy";
+let rankerMode: RankerMode = process.env.SUBSTITUTE_RANKER === "legacy" ? "legacy" : "usda";
+
+export function setRankerMode(mode: RankerMode) {
+  rankerMode = mode;
 }
 
 interface Matching {
@@ -198,12 +215,16 @@ function nutritionOf(food: FoodRecord) {
 
 /** Load the catalog at startup so the first request doesn't pay for it. */
 export async function warmSubstitutionCaches(): Promise<number> {
-  return (await loadActiveCatalog()).length;
+  const rows = (await loadActiveCatalog()).length;
+  const matching = await activeMatching();
+  if (matching) representatives(matching.index);
+  return rows;
 }
 
 export function invalidateSubstitutionCaches() {
   resolvedIngredientCache.clear();
   lastMatches.clear();
+  resolvedFoods.clear();
   catalogPromise = null;
   activeCatalogPromise = null;
 }
@@ -315,6 +336,9 @@ function toNutrition(row: JoinedIngredient | null | undefined): NutritionRow {
 
 /** The last USDA match per resolver key, for the eval harness's match report. */
 const lastMatches = new Map<string, FoodMatch>();
+/** The USDA food behind each resolved name, for the USDA ranker. */
+const resolvedFoods = new Map<string, FoodRecord | null>();
+const usdaKey = (term: string, rawText?: string) => `usda:${rawText ?? ""}|${term}`;
 
 /**
  * @param term the normalized name (normalizer.ts output)
@@ -328,7 +352,7 @@ async function resolveIngredient(term: string, rawText?: string): Promise<Joined
 }
 
 async function resolveWithUsda(term: string, rawText: string | undefined, matching: Matching): Promise<JoinedIngredient | null> {
-  const key = `usda:${rawText ?? ""}|${term}`;
+  const key = usdaKey(term, rawText);
   if (resolvedIngredientCache.has(key)) return resolvedIngredientCache.get(key) ?? null;
 
   let match: FoodMatch = { food: null, method: "none", reason: "empty name" };
@@ -337,6 +361,7 @@ async function resolveWithUsda(term: string, rawText: string | undefined, matchi
     if (match.food) break;
   }
   lastMatches.set(key, match);
+  resolvedFoods.set(key, match.food);
 
   let resolved: JoinedIngredient | null = null;
   if (match.food) {
@@ -523,6 +548,11 @@ async function rankSubstitutes(
 
   const database = getDbOrThrow();
   const original = await resolveIngredient(origName, opts.rawName);
+  const matching = rankerMode === "usda" ? await activeMatching() : null;
+  const originalFood = matching ? resolvedFoods.get(usdaKey(origName, opts.rawName)) ?? null : null;
+  if (matching && originalFood) {
+    return rankFromUsda(origName, originalFood, matching, opts, candidatesStart);
+  }
   const origNut = toNutrition(original);
   const origRole = inferRole(origName, original?.category);
   const subRoles: Record<string, string> = {};
@@ -734,6 +764,116 @@ async function rankSubstitutes(
     }
   }
 
+  return { substitutes: scored.slice(0, 6), diagnostics };
+}
+
+/**
+ * The USDA ranker: candidates are real generic USDA foods (ranking/candidates.ts), every
+ * one already healthier by the FDA 25% rule; the composite score orders them.
+ * If none qualifies, the answer is honest: no healthier swap (no LLM call, because the
+ * ingredient is known and the data says nothing healthier fits).
+ */
+async function rankFromUsda(
+  origName: string,
+  originalFood: FoodRecord,
+  matching: Matching,
+  opts: RankOptions,
+  candidatesStart: number,
+): Promise<{ substitutes: ScoredSubstitute[]; diagnostics: RankDiagnostics }> {
+  const weights = opts.weights ?? DEFAULT_SCORING_WEIGHTS;
+  const useFeedback = opts.useFeedback ?? true;
+  const useFlavor = opts.useFlavor ?? true;
+  const timings = opts.timings;
+
+  const directRows = await getDbOrThrow()
+    .select({ substitute: substitutionsTable.substituteIngredient, confidence: substitutionsTable.confidence })
+    .from(substitutionsTable)
+    .where(sql`lower(${substitutionsTable.originalIngredient}) = lower(${origName})`)
+    .limit(150);
+  const direct: { food: FoodRecord; confidence: number }[] = [];
+  for (const row of directRows) {
+    const m = matchFood(row.substitute, matching.index, matching.reviewed);
+    if (m.food) direct.push({ food: m.food, confidence: row.confidence ?? 0.5 });
+  }
+
+  const candidates = generateCandidates({
+    original: originalFood,
+    queryText: opts.rawName ?? origName,
+    index: matching.index,
+    direct,
+  });
+  const feedbackRatings = useFeedback ? await getFeedbackRatings(origName) : new Map<string, number>();
+  addStage(timings, "candidates", performance.now() - candidatesStart);
+
+  const origNut = nutritionOf(originalFood);
+  const origFamily = familyOf(originalFood);
+  const origRole = roleOf(origFamily);
+  const subRoles: Record<string, string> = {};
+
+  const scoreStart = performance.now();
+  let explainMs = 0;
+  const scored: ScoredSubstitute[] = [];
+  for (const c of candidates) {
+    const subNut = nutritionOf(c.food);
+    const subRole = roleOf(c.family);
+    const flavorSim = useFlavor ? await flavorSimilarity(origName, c.name) : 0;
+    const score = scoreSubstitute({
+      weights,
+      origNut,
+      subNut,
+      origRole,
+      subRole,
+      origCategory: originalFood.foodCategory ?? "",
+      subCategory: c.food.foodCategory ?? "",
+      feedbackRating: feedbackRatings.get(c.name.toLowerCase()) ?? null,
+      isDirect: c.source === "direct",
+      confidence: c.directConfidence,
+      flavorSimilarity: flavorSim,
+      isSameFood: c.source === "variant",
+    });
+    const reason =
+      c.source === "variant" ? `A lighter version of the same food (USDA: ${c.food.description})`
+      : c.source === "direct" ? `Verified direct substitution from dataset (USDA: ${c.food.description})`
+      : `Similar ${subRole} from USDA data (USDA: ${c.food.description})`;
+
+    const explainStart = performance.now();
+    const explanation = generateExplanation(origName, c.name, origNut, subNut, origRole, reason, flavorSim);
+    const comparison = generateNutritionalComparison(origName, c.name, origNut, subNut);
+    explainMs += performance.now() - explainStart;
+
+    scored.push({
+      name: c.name,
+      score,
+      reason: explanation.reason,
+      explanation: explanation.explanation,
+      improvements: explanation.improvements,
+      nutrition: subNut,
+      comparisonHighlights: comparison,
+    });
+    subRoles[c.name.toLowerCase()] = subRole;
+  }
+  scored.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+  addStage(timings, "score", performance.now() - scoreStart - explainMs);
+  addStage(timings, "explain", explainMs);
+
+  const diagnostics: RankDiagnostics = {
+    originalName: originalFood.groupName,
+    origRole,
+    origNutrition: origNut,
+    candidateCount: candidates.length,
+    usedFallback: scored.length === 0,
+    subRoles,
+  };
+  if (scored.length === 0) {
+    scored.push({
+      name: `Any ${origRole} alternative`,
+      score: 50,
+      reason: `No healthier swap for "${origName}" in USDA data.`,
+      explanation: `Nothing in USDA data that cooks like "${origName}" is at least 25% lower in calories, sugar, sodium or fat without raising another of them. Using less of it is the simplest change.`,
+      improvements: [],
+      nutrition: {},
+    });
+  }
   return { substitutes: scored.slice(0, 6), diagnostics };
 }
 

@@ -10,6 +10,7 @@
  *   --no-feedback     drop the user-feedback signal (and skip its DB lookups)
  *   --nutrition-only  keep only health improvement + nutrition similarity
  *   --legacy-matching use the old name-group matcher instead of the USDA food matcher
+ *   --legacy-ranking  keep the USDA matcher but rank with the old name-group ranker
  *   --concurrency <n> run n ingredients in parallel (fast; latency is not measured)
  *   --timing          run only the fixed 12-item set in eval/timing-set.json, one at a
  *                     time, to measure latency and DB queries per ingredient
@@ -75,6 +76,7 @@ async function main() {
   const engine = await import("../artifacts/api-server/src/services/substitution-engine");
   const { DEFAULT_SCORING_WEIGHTS } = await import("../artifacts/api-server/src/services/ml-engine");
   if (has("--legacy-matching")) engine.setMatcherMode("legacy");
+  if (has("--legacy-ranking")) engine.setRankerMode("legacy");
   const { normalizeIngredient } = await import("../artifacts/api-server/src/services/normalizer");
   const { flavorSimilarity } = await import("../artifacts/api-server/src/services/flavor-engine");
 
@@ -104,7 +106,7 @@ async function main() {
     "no-flavor": { weights: { ...W, flavor: 0, flavorBonus: 0 }, useFlavor: false },
     "no-feedback": { weights: { ...W, feedback: 0 }, useFeedback: false },
     "nutrition-only": {
-      weights: { ...W, flavor: 0, feedback: 0, directBonus: 0, roleBonus: 0, flavorBonus: 0 },
+      weights: { ...W, flavor: 0, feedback: 0, directBonus: 0, roleBonus: 0, flavorBonus: 0, sameFoodBonus: 0 },
       useFlavor: false,
       useFeedback: false,
     },
@@ -124,9 +126,11 @@ async function main() {
     .filter((item: GoldItem) => !timingOnly || timingSet.includes(item.ingredient));
   if (gold.length === 0) throw new Error(`No gold items${only ? ` named "${only}"` : ""}.`);
 
-  // Warm the one-time caches (alias table, FlavorDB file) so they don't land on item #1.
+  // Warm the one-time caches (alias table, FlavorDB file, food index) so they don't land on
+  // item #1. The server does the same at startup (warmSubstitutionCaches in index.ts).
   await normalizeIngredient("warm up");
   await flavorSimilarity("sugar", "honey");
+  await engine.warmSubstitutionCaches();
 
   console.log(`Mode: ${mode} · ${gold.length} items\n`);
   const perItem: ItemResult[] = [];

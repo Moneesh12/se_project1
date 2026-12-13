@@ -173,6 +173,70 @@ What this shows:
 - Hit@3 by role after 3a.5: sweetener 60.0%, dairy 45.5%, fat 0.0%, thickener 18.2%, seasoning 0.0%,
   other 8.3%.
 
+### Phase 3a.6 — ranking from USDA food groups (2026-12-13)
+
+New ranker in `services/ranking/` (ADR 0004). Candidates are generic USDA foods from compatible
+food families, and they must pass a hard healthier gate (FDA 25% rule) before scoring. The old ranker is kept as
+`--legacy-ranking`. Both rows use the same code otherwise, including 3a.5 matching and the nine
+reviewed entries moved to complete SR Legacy foods (mayonnaise, oils, breads, tortillas, spaghetti).
+
+#### Ranking (`pnpm eval --concurrency 8`)
+
+| Run | Healthy + sensible | Nutrition wins | Hit@3 | MRR | nDCG@5 | Bad-swap rate | Coverage | LLM-fallback |
+|---|---|---|---|---|---|---|---|---|
+| Before 3a.6 (`--legacy-ranking`) | 42.4% | 61.2% | 24.2% | 0.210 | 0.088 | 31.8% (35 role, 19 unacc.) | 100% | 0% |
+| **After 3a.6** (USDA ranker) | **77.6%** | **96.2%** | **45.2%** | **0.384** | **0.214** | **19.2%** (17 role, 13 unacc.) | **100%** | **0%** |
+
+Hit@3 by role:
+
+| Role | Before | After |
+|---|---|---|
+| sweetener (10) | 60.0% | 70.0% |
+| dairy (11) | 45.5% | 81.8% |
+| fat (11) | 9.1% | 18.2% |
+| thickener (11) | 18.2% | 27.3% |
+| seasoning (7) | 0.0% | 28.6% |
+| other (12) | 8.3% | 41.7% |
+
+Latency (`--timing`, 12 items, sequential, caches warmed first as the server does at startup;
+two runs each): before p50 1121–1171 ms, p95 1410–1548 ms; after p50 1075 ms, p95 1372–1562 ms.
+**No measurable change**: the run-to-run noise from Neon is larger than the difference. Both use
+3–4 DB queries per ingredient.
+
+Match eval after moving the nine reviewed entries: calories within 15% went from 88.7% to
+**93.5%**; right food and right group stay at 100%.
+
+What this shows:
+
+- **Read "nutrition wins" with care.** The new gate only lets through foods that pass the same
+  FDA rule the metric checks, so 96% is close to true by construction. The two items that fail
+  have missing nutrition. **Hit@3 and the bad-swap rate are the independent checks**, because the
+  labels were written without USDA data. Both improved: Hit@3 rose 21 points (13 items) and
+  bad swaps fell from 54 to 30.
+- **What got better:**
+  - Dairy: whole milk → soy, oat or 1% milk; heavy cream → half and half; ice cream → light ice
+    cream.
+  - Sweeteners: honey, maple syrup and molasses → stevia.
+  - Meats: ground beef → 95% lean; bacon → Canadian bacon.
+  - Eggs → egg white. Soy sauce and teriyaki sauce → low-sodium soy sauce.
+- **Tried and dropped along the way** (result files `3a6-try1` to `try4`):
+  - The first version capped neighbors at one food per USDA group and required the same cooking
+    state. Sweeteners fell to 0%, because stevia sits in a group with sugary blends, and starches
+    got nothing.
+  - A sweet ↔ produce bridge gave honey → fruit butter.
+  - Sugar → syrup "wins" were only water.
+  - The final rules group foods by kind and only block *waterier* forms.
+- **Still weak:**
+  - **Fats are 18%.** Olive oil, lard and bacon grease only get light butter, which is labelled
+    unacceptable for oils. The labelled swaps (applesauce for oil, avocado for mayonnaise)
+    cross families, and we chose not to bridge oil → fruit for every recipe (ADR 0004).
+  - **Starches:** white rice, couscous and egg noodles mostly get whole grains like "sprouted
+    wheat", counted as role changes. Cauliflower rice and zucchini noodles are vegetables, which
+    the starch family does not bridge.
+  - **Seasonings:** salt → capers or broth.
+  - **Chocolate chips and cola** get cross-role picks such as cocoa powder and Propel.
+- Small sample: 62 items, so one item is 1.6 points. Labels are drafts awaiting review.
+
 ### What the baseline tells us
 
 - **The ingredient lookup is the biggest problem.** A third of the items (32%) don't resolve to any DB row, and many that do resolve to the wrong one: honey → "honey roll sausage", eggs → "egg custard", white bread → "subway", crackers → "cracker barrel", hot dog → "pickle relish". Everything after that ranks substitutes for the wrong food, which explains results like turtle, moose and owl.

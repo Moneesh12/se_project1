@@ -125,6 +125,7 @@ export interface ScoringWeights {
   directBonus: number; // candidate comes from a verified direct mapping
   roleBonus: number;   // same functional role
   flavorBonus: number; // flavor similarity >= 0.5
+  sameFoodBonus: number; // a healthier version of the same food (nonfat milk for whole milk)
 }
 
 export const DEFAULT_SCORING_WEIGHTS: Readonly<ScoringWeights> = Object.freeze({
@@ -135,6 +136,9 @@ export const DEFAULT_SCORING_WEIGHTS: Readonly<ScoringWeights> = Object.freeze({
   directBonus: 0.05,
   roleBonus: 0.03,
   flavorBonus: 0.03,
+  // Hand-set (Phase 3a.6): swapping to a lighter version of the same food changes the
+  // dish least, so it should beat a different food with a similar score.
+  sameFoodBonus: 0.08,
 });
 
 /**
@@ -158,6 +162,7 @@ export function scoreSubstitute(params: {
   isDirect: boolean;
   confidence?: number;
   flavorSimilarity?: number;
+  isSameFood?: boolean;
   weights?: Readonly<ScoringWeights>;
 }): number {
   const {
@@ -165,6 +170,7 @@ export function scoreSubstitute(params: {
     origCategory, subCategory, feedbackRating,
     isDirect, confidence,
     flavorSimilarity = 0,
+    isSameFood = false,
     weights: w = DEFAULT_SCORING_WEIGHTS,
   } = params;
 
@@ -180,6 +186,7 @@ export function scoreSubstitute(params: {
   if (isDirect) raw += w.directBonus;
   if (funcSim >= 1.0) raw += w.roleBonus;
   if (flavorSimilarity >= 0.5) raw += w.flavorBonus;
+  if (isSameFood) raw += w.sameFoodBonus;
 
   // Confidence multiplier from dataset
   if (confidence !== undefined && confidence > 0) {

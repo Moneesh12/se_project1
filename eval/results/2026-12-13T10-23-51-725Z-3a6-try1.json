@@ -1,0 +1,5297 @@
+{
+  "label": "3a6-try1",
+  "mode": "baseline",
+  "ranAt": "2026-12-13T10:23:51.726Z",
+  "neonBranch": "br-icy-meadow-aqivcqxc",
+  "weights": {
+    "health": 0.35,
+    "nutrition": 0.35,
+    "flavor": 0.1,
+    "feedback": 0.2,
+    "directBonus": 0.05,
+    "roleBonus": 0.03,
+    "flavorBonus": 0.03,
+    "sameFoodBonus": 0.08
+  },
+  "summary": {
+    "items": 62,
+    "hitAt3": 0.25806451612903225,
+    "mrr": 0.23521505376344085,
+    "ndcgAt5": 0.13781196933542003,
+    "badSwapRate": 0.30177514792899407,
+    "badSwapReasons": {
+      "role_change": 42,
+      "unacceptable": 9
+    },
+    "nutritionWinRate": 0.9408284023668639,
+    "nutritionUnknown": 2,
+    "healthyAndSensibleRate": 0.6449704142011834,
+    "itemsWithNutritionWin": 0.9354838709677419,
+    "coverage": 0.967741935483871,
+    "llmFallbackRate": 0.03225806451612903,
+    "resolvedRate": 0.9838709677419355,
+    "timed": false,
+    "latencyP50Ms": null,
+    "latencyP95Ms": null,
+    "dbQueriesP50": null,
+    "dbQueriesP95": null,
+    "dbQueriesTotal": null,
+    "hitAt3ByRole": {
+      "sweetener": {
+        "items": 10,
+        "hitAt3": 0
+      },
+      "dairy": {
+        "items": 11,
+        "hitAt3": 0.7272727272727273
+      },
+      "fat": {
+        "items": 11,
+        "hitAt3": 0.18181818181818182
+      },
+      "thickener": {
+        "items": 11,
+        "hitAt3": 0.2727272727272727
+      },
+      "seasoning": {
+        "items": 7,
+        "hitAt3": 0
+      },
+      "other": {
+        "items": 12,
+        "hitAt3": 0.25
+      }
+    }
+  },
+  "perItem": [
+    {
+      "ingredient": "sugar",
+      "role": "sweetener",
+      "normalized": "sugar",
+      "resolvedTo": "sugar",
+      "engineRole": "sweetener",
+      "candidates": 63,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "reduced sugar jellies",
+          "score": 97,
+          "relevant": false
+        },
+        {
+          "name": "no sugar jellies",
+          "score": 96,
+          "relevant": false
+        },
+        {
+          "name": "reduced sugar carbonated",
+          "score": 94,
+          "relevant": false
+        },
+        {
+          "name": "no sugar jams and preserves",
+          "score": 84,
+          "relevant": false
+        },
+        {
+          "name": "with corn syrup and/or sugar and low calorie sweetener water",
+          "score": 81,
+          "relevant": false
+        },
+        {
+          "name": "maple syrups",
+          "score": 77,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "reduced sugar jellies",
+          "score": 97,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "no sugar jellies",
+          "score": 96,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "reduced sugar carbonated",
+          "score": 94,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "brown sugar",
+      "role": "sweetener",
+      "normalized": "sugar",
+      "resolvedTo": "sugar",
+      "engineRole": "sweetener",
+      "candidates": 62,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "maple syrups",
+          "score": 77,
+          "relevant": false
+        },
+        {
+          "name": "apple fruit butters",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "blueberry pie fillings",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "garlic",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "light corn syrups",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "reduced sugar preserves jams",
+          "score": 76,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "maple syrups",
+          "score": 77,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "apple fruit butters",
+          "score": 76,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "blueberry pie fillings",
+          "score": 76,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "honey",
+      "role": "sweetener",
+      "normalized": "honey",
+      "resolvedTo": "honey",
+      "engineRole": "sweetener",
+      "candidates": 48,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "apple and grape blend juice",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "apple fruit butters",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "bananas",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "blueberries",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "blueberry pie fillings",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "green tomatoes",
+          "score": 75,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "apple and grape blend juice",
+          "score": 75,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "apple fruit butters",
+          "score": 75,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "bananas",
+          "score": 75,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "maple syrup",
+      "role": "sweetener",
+      "normalized": "maple syrup",
+      "resolvedTo": "syrup",
+      "engineRole": "sweetener",
+      "candidates": 42,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "nonfat milk",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "apple and grape blend juice",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "apple fruit butters",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "blueberry pie fillings",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "canned pineapple and grapefruit juice drink",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "red and white currants",
+          "score": 75,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "nonfat milk",
+          "score": 76,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "apple and grape blend juice",
+          "score": 75,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "apple fruit butters",
+          "score": 75,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "corn syrup",
+      "role": "sweetener",
+      "normalized": "corn syrup",
+      "resolvedTo": "syrup",
+      "engineRole": "sweetener",
+      "candidates": 50,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "energy drink with carbonated water and high fructose corn syrup",
+          "score": 81,
+          "relevant": false
+        },
+        {
+          "name": "maple syrups",
+          "score": 81,
+          "relevant": false
+        },
+        {
+          "name": "table blends syrups",
+          "score": 81,
+          "relevant": false
+        },
+        {
+          "name": "with corn syrup and/or sugar and low calorie sweetener water",
+          "score": 81,
+          "relevant": false
+        },
+        {
+          "name": "fruit flavored syrup",
+          "score": 80,
+          "relevant": false
+        },
+        {
+          "name": "grenadine syrups",
+          "score": 80,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "energy drink with carbonated water and high fructose corn syrup",
+          "score": 81,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "maple syrups",
+          "score": 81,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "table blends syrups",
+          "score": 81,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "powdered sugar",
+      "role": "sweetener",
+      "normalized": "sugar",
+      "resolvedTo": "sugar",
+      "engineRole": "sweetener",
+      "candidates": 58,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "maple syrups",
+          "score": 77,
+          "relevant": false
+        },
+        {
+          "name": "apple fruit butters",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "blueberry pie fillings",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "garlic",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "reduced sugar preserves jams",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "apricots",
+          "score": 75,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "maple syrups",
+          "score": 77,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "apple fruit butters",
+          "score": 76,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "blueberry pie fillings",
+          "score": 76,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "molasses",
+      "role": "sweetener",
+      "normalized": "molass",
+      "resolvedTo": "molasse",
+      "engineRole": "sweetener",
+      "candidates": 37,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "apple fruit butters",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "reduced sugar preserves jams",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "blueberry pie fillings",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "canned pineapple and orange juice drink",
+          "score": 74,
+          "relevant": false
+        },
+        {
+          "name": "jackfruit",
+          "score": 74,
+          "relevant": false
+        },
+        {
+          "name": "sweet cherries",
+          "score": 74,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "apple fruit butters",
+          "score": 76,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "reduced sugar preserves jams",
+          "score": 76,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "blueberry pie fillings",
+          "score": 75,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "chocolate chips",
+      "role": "sweetener",
+      "normalized": "chocolate chip",
+      "resolvedTo": "candy",
+      "engineRole": "sweetener",
+      "candidates": 52,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "dietetic or low calorie hard",
+          "score": 82,
+          "relevant": false
+        },
+        {
+          "name": "with almonds nougat",
+          "score": 82,
+          "relevant": false
+        },
+        {
+          "name": "milk",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "blueberries",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "chocolate-flavor roll caramels",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "covered with chocolate and nuts ice cream bar",
+          "score": 75,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "dietetic or low calorie hard",
+          "score": 82,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "with almonds nougat",
+          "score": 82,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "milk",
+          "score": 76,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "jam",
+      "role": "sweetener",
+      "normalized": "jam",
+      "resolvedTo": "jams and preserf",
+      "engineRole": "sweetener",
+      "candidates": 35,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "reduced sugar preserves jams",
+          "score": 96,
+          "relevant": false
+        },
+        {
+          "name": "no sugar jams and preserves",
+          "score": 95,
+          "relevant": false
+        },
+        {
+          "name": "apple fruit butters",
+          "score": 74,
+          "relevant": false
+        },
+        {
+          "name": "blueberry pie fillings",
+          "score": 74,
+          "relevant": false
+        },
+        {
+          "name": "cherimoya",
+          "score": 74,
+          "relevant": false
+        },
+        {
+          "name": "hearts of palm",
+          "score": 74,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "reduced sugar preserves jams",
+          "score": 96,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "no sugar jams and preserves",
+          "score": 95,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "apple fruit butters",
+          "score": 74,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "cola",
+      "role": "sweetener",
+      "normalized": "cola",
+      "resolvedTo": "carbonated",
+      "engineRole": "drink",
+      "candidates": 12,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "low calorie carbonated",
+          "score": 79,
+          "relevant": false
+        },
+        {
+          "name": "limeade carbonated",
+          "score": 78,
+          "relevant": false
+        },
+        {
+          "name": "reduced sugar carbonated",
+          "score": 77,
+          "relevant": false
+        },
+        {
+          "name": "tropical punch",
+          "score": 71,
+          "relevant": false
+        },
+        {
+          "name": "brewed coffee",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "beer",
+          "score": 69,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "low calorie carbonated",
+          "score": 79,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "limeade carbonated",
+          "score": 78,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "reduced sugar carbonated",
+          "score": 77,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "whole milk",
+      "role": "dairy",
+      "normalized": "milk",
+      "resolvedTo": "milk",
+      "engineRole": "dairy",
+      "candidates": 27,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "with added nonfat milk solids lowfat milk",
+          "score": 90,
+          "relevant": true
+        },
+        {
+          "name": "with added nonfat milk solids nonfat milk",
+          "score": 88,
+          "relevant": true
+        },
+        {
+          "name": "1% fat milk",
+          "score": 87,
+          "relevant": false
+        },
+        {
+          "name": "lowfat milk",
+          "score": 87,
+          "relevant": false
+        },
+        {
+          "name": "unsweetened soy milk",
+          "score": 87,
+          "relevant": true
+        },
+        {
+          "name": "unsweetened oat milk",
+          "score": 85,
+          "relevant": true
+        }
+      ],
+      "top3": [
+        {
+          "name": "with added nonfat milk solids lowfat milk",
+          "score": 90,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "with added nonfat milk solids nonfat milk",
+          "score": 88,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "1% fat milk",
+          "score": 87,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.6843515475204855
+    },
+    {
+      "ingredient": "heavy cream",
+      "role": "dairy",
+      "normalized": "cream",
+      "resolvedTo": "cream",
+      "engineRole": "dairy",
+      "candidates": 21,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "lowfat half and half cream",
+          "score": 91,
+          "relevant": true
+        },
+        {
+          "name": "half and half cream",
+          "score": 90,
+          "relevant": true
+        },
+        {
+          "name": "sour cream",
+          "score": 77,
+          "relevant": false
+        },
+        {
+          "name": "whipped cream",
+          "score": 74,
+          "relevant": false
+        },
+        {
+          "name": "greek yogurt",
+          "score": 73,
+          "relevant": true
+        },
+        {
+          "name": "milk",
+          "score": 71,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "lowfat half and half cream",
+          "score": 91,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": [
+              "sugar"
+            ]
+          }
+        },
+        {
+          "name": "half and half cream",
+          "score": 90,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": [
+              "sugar"
+            ]
+          }
+        },
+        {
+          "name": "sour cream",
+          "score": 77,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": [
+              "sugar"
+            ]
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.6843515475204855
+    },
+    {
+      "ingredient": "sour cream",
+      "role": "dairy",
+      "normalized": "sour cream",
+      "resolvedTo": "cream",
+      "engineRole": "dairy",
+      "candidates": 23,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "lowfat half and half cream",
+          "score": 78,
+          "relevant": false
+        },
+        {
+          "name": "reduced fat sour cream",
+          "score": 78,
+          "relevant": false
+        },
+        {
+          "name": "half and half cream",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "nonfat yogurt",
+          "score": 75,
+          "relevant": true
+        },
+        {
+          "name": "greek yogurt",
+          "score": 73,
+          "relevant": true
+        },
+        {
+          "name": "chicken",
+          "score": 72,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "lowfat half and half cream",
+          "score": 78,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "reduced fat sour cream",
+          "score": 78,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "half and half cream",
+          "score": 76,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0.25,
+      "ndcg5": 0.27727342735504823
+    },
+    {
+      "ingredient": "cream cheese",
+      "role": "dairy",
+      "normalized": "cheese",
+      "resolvedTo": "cheese",
+      "engineRole": "dairy",
+      "candidates": 25,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "part skim milk ricotta cheese",
+          "score": 97,
+          "relevant": true
+        },
+        {
+          "name": "low fat swiss cheese",
+          "score": 96,
+          "relevant": false
+        },
+        {
+          "name": "low sodium mozzarella cheese",
+          "score": 96,
+          "relevant": false
+        },
+        {
+          "name": "lowfat no sodium added cottage cheese",
+          "score": 96,
+          "relevant": true
+        },
+        {
+          "name": "ricotta cheese",
+          "score": 96,
+          "relevant": true
+        },
+        {
+          "name": "lowfat lactose reduced cottage cheese",
+          "score": 95,
+          "relevant": true
+        }
+      ],
+      "top3": [
+        {
+          "name": "part skim milk ricotta cheese",
+          "score": 97,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "low fat swiss cheese",
+          "score": 96,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "low sodium mozzarella cheese",
+          "score": 96,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.6164336326286644
+    },
+    {
+      "ingredient": "cheddar cheese",
+      "role": "dairy",
+      "normalized": "cheddar cheese",
+      "resolvedTo": "cheese",
+      "engineRole": "dairy",
+      "candidates": 31,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "reduced fat cheddar cheese",
+          "score": 92,
+          "relevant": true
+        },
+        {
+          "name": "low fat swiss cheese",
+          "score": 82,
+          "relevant": true
+        },
+        {
+          "name": "low sodium mozzarella cheese",
+          "score": 82,
+          "relevant": false
+        },
+        {
+          "name": "low sodium swiss cheese",
+          "score": 79,
+          "relevant": true
+        },
+        {
+          "name": "part skim milk mozzarella cheese",
+          "score": 79,
+          "relevant": true
+        },
+        {
+          "name": "part skim milk ricotta cheese",
+          "score": 79,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "reduced fat cheddar cheese",
+          "score": 92,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "low fat swiss cheese",
+          "score": 82,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "low sodium mozzarella cheese",
+          "score": 82,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.830419897363192
+    },
+    {
+      "ingredient": "mozzarella cheese",
+      "role": "dairy",
+      "normalized": "mozzarella cheese",
+      "resolvedTo": "cheese",
+      "engineRole": "dairy",
+      "candidates": 12,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "part skim milk ricotta cheese",
+          "score": 78,
+          "relevant": true
+        },
+        {
+          "name": "cottage cheese",
+          "score": 77,
+          "relevant": true
+        },
+        {
+          "name": "ricotta cheese",
+          "score": 77,
+          "relevant": false
+        },
+        {
+          "name": "light sour cream",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "unsweetened chocolate almond milk (fortified with vitamin d2 and e)",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "full fat cottage cheese",
+          "score": 69,
+          "relevant": true
+        }
+      ],
+      "top3": [
+        {
+          "name": "part skim milk ricotta cheese",
+          "score": 78,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "cottage cheese",
+          "score": 77,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "ricotta cheese",
+          "score": 77,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.5531464700081437
+    },
+    {
+      "ingredient": "half and half",
+      "role": "dairy",
+      "normalized": "cream",
+      "resolvedTo": "cream",
+      "engineRole": "dairy",
+      "candidates": 16,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "lowfat half and half cream",
+          "score": 90,
+          "relevant": false
+        },
+        {
+          "name": "reduced fat sour cream",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "unsweetened almond milk",
+          "score": 72,
+          "relevant": true
+        },
+        {
+          "name": "nonfat milk",
+          "score": 71,
+          "relevant": true
+        },
+        {
+          "name": "unsweetened chocolate almond milk (fortified with vitamin d2 and e)",
+          "score": 71,
+          "relevant": false
+        },
+        {
+          "name": "greek yogurt",
+          "score": 70,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "lowfat half and half cream",
+          "score": 90,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "reduced fat sour cream",
+          "score": 75,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "unsweetened almond milk",
+          "score": 72,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 0.3333333333333333,
+      "ndcg5": 0.36331756126716835
+    },
+    {
+      "ingredient": "ice cream",
+      "role": "dairy",
+      "normalized": "ice cream",
+      "resolvedTo": "ice cream",
+      "engineRole": "sweetener",
+      "candidates": 55,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "light no sugar added chocolate ice creams",
+          "score": 81,
+          "relevant": true
+        },
+        {
+          "name": "light no sugar added vanilla ice creams",
+          "score": 81,
+          "relevant": true
+        },
+        {
+          "name": "no sugar added fat free ice cream",
+          "score": 79,
+          "relevant": false
+        },
+        {
+          "name": "light ice cream",
+          "score": 75,
+          "relevant": true
+        },
+        {
+          "name": "light vanilla ice creams",
+          "score": 75,
+          "relevant": true
+        },
+        {
+          "name": "creamsicle light ice cream",
+          "score": 74,
+          "relevant": true
+        }
+      ],
+      "top3": [
+        {
+          "name": "light no sugar added chocolate ice creams",
+          "score": 81,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "light no sugar added vanilla ice creams",
+          "score": 81,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "no sugar added fat free ice cream",
+          "score": 79,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.830419897363192
+    },
+    {
+      "ingredient": "evaporated milk",
+      "role": "dairy",
+      "normalized": "evaporated milk",
+      "resolvedTo": "milk",
+      "engineRole": "dairy",
+      "candidates": 1,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "evaporated milk (2% fat)",
+          "score": 89,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "evaporated milk (2% fat)",
+          "score": 89,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "whipped cream",
+      "role": "dairy",
+      "normalized": "cream whipped",
+      "resolvedTo": "cream",
+      "engineRole": "dairy",
+      "candidates": 9,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "lowfat half and half cream",
+          "score": 81,
+          "relevant": false
+        },
+        {
+          "name": "sour cream",
+          "score": 78,
+          "relevant": false
+        },
+        {
+          "name": "sweetened coconut milk (b12, d2)",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "whole milk yogurt",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "milk",
+          "score": 72,
+          "relevant": false
+        },
+        {
+          "name": "non-butterfat sour dressing",
+          "score": 71,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "lowfat half and half cream",
+          "score": 81,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "sour cream",
+          "score": 78,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "sweetened coconut milk (b12, d2)",
+          "score": 73,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "coffee creamer",
+      "role": "dairy",
+      "normalized": "coffee creamer",
+      "resolvedTo": "cream substitute",
+      "engineRole": "dairy",
+      "candidates": 9,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "light liquid cream substitute",
+          "score": 72,
+          "relevant": false
+        },
+        {
+          "name": "unsweetened chocolate almond milk (fortified with vitamin d2 and e)",
+          "score": 70,
+          "relevant": true
+        },
+        {
+          "name": "milk",
+          "score": 69,
+          "relevant": false
+        },
+        {
+          "name": "with lauric acid oil milk substitutes",
+          "score": 69,
+          "relevant": false
+        },
+        {
+          "name": "sweetened coconut milk (b12, d2)",
+          "score": 68,
+          "relevant": false
+        },
+        {
+          "name": "low fat buttermilk",
+          "score": 67,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "light liquid cream substitute",
+          "score": 72,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": [
+              "sugar"
+            ]
+          }
+        },
+        {
+          "name": "unsweetened chocolate almond milk (fortified with vitamin d2 and e)",
+          "score": 70,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "milk",
+          "score": 69,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": [
+              "sugar"
+            ]
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 0.5,
+      "ndcg5": 0.21398626473452756
+    },
+    {
+      "ingredient": "butter",
+      "role": "fat",
+      "normalized": "butter",
+      "resolvedTo": "butter",
+      "engineRole": "fat",
+      "candidates": 40,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "without salt light butter",
+          "score": 96,
+          "relevant": true
+        },
+        {
+          "name": "paste sesame butter",
+          "score": 94,
+          "relevant": false
+        },
+        {
+          "name": "with salt light butter",
+          "score": 94,
+          "relevant": true
+        },
+        {
+          "name": "without salt added cashew butter",
+          "score": 94,
+          "relevant": false
+        },
+        {
+          "name": "creamy sesame butter",
+          "score": 90,
+          "relevant": false
+        },
+        {
+          "name": "without salt butter",
+          "score": 89,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "without salt light butter",
+          "score": 96,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "paste sesame butter",
+          "score": 94,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "with salt light butter",
+          "score": 94,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.5087403079104241
+    },
+    {
+      "ingredient": "margarine",
+      "role": "fat",
+      "normalized": "margarine",
+      "resolvedTo": "margarine",
+      "engineRole": "fat",
+      "candidates": 22,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "40-49% fat margarine spread",
+          "score": 93,
+          "relevant": false
+        },
+        {
+          "name": "spread margarine (35-39% fat)",
+          "score": 93,
+          "relevant": false
+        },
+        {
+          "name": "without salt 80% fat margarine",
+          "score": 89,
+          "relevant": false
+        },
+        {
+          "name": "margarine-like vegetable oil spread margarine (67-70% fat)",
+          "score": 79,
+          "relevant": false
+        },
+        {
+          "name": "without salt light butter",
+          "score": 77,
+          "relevant": false
+        },
+        {
+          "name": "egg",
+          "score": 75,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "40-49% fat margarine spread",
+          "score": 93,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "spread margarine (35-39% fat)",
+          "score": 93,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "without salt 80% fat margarine",
+          "score": 89,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "vegetable oil",
+      "role": "fat",
+      "normalized": "vegetable oil",
+      "resolvedTo": "oil",
+      "engineRole": "fat",
+      "candidates": 9,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "without salt vegetable oil spread margarine-like (20% fat)",
+          "score": 79,
+          "relevant": false
+        },
+        {
+          "name": "without salt vegetable oil spread margarine-like (60% fat)",
+          "score": 79,
+          "relevant": false
+        },
+        {
+          "name": "without salt light butter",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "partially defatted sesame meal",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "durum wheat",
+          "score": 72,
+          "relevant": false
+        },
+        {
+          "name": "oats",
+          "score": 72,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "without salt vegetable oil spread margarine-like (20% fat)",
+          "score": 79,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "without salt vegetable oil spread margarine-like (60% fat)",
+          "score": 79,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "without salt light butter",
+          "score": 75,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "olive oil",
+      "role": "fat",
+      "normalized": "olive oil",
+      "resolvedTo": "oil",
+      "engineRole": "fat",
+      "candidates": 14,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "partially defatted sesame meal",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "pork",
+          "score": 72,
+          "relevant": false
+        },
+        {
+          "name": "tuna fish",
+          "score": 72,
+          "relevant": false
+        },
+        {
+          "name": "whole wheat flour",
+          "score": 72,
+          "relevant": false
+        },
+        {
+          "name": "basil",
+          "score": 71,
+          "relevant": false
+        },
+        {
+          "name": "black pepper",
+          "score": 71,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "partially defatted sesame meal",
+          "score": 73,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "pork",
+          "score": 72,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "tuna fish",
+          "score": 72,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "coconut oil",
+      "role": "fat",
+      "normalized": "coconut oil",
+      "resolvedTo": "oil",
+      "engineRole": "fat",
+      "candidates": 3,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "canned coconut milk",
+          "score": 71,
+          "relevant": false
+        },
+        {
+          "name": "butterbur",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "heavy cream",
+          "score": 69,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "canned coconut milk",
+          "score": 71,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "butterbur",
+          "score": 70,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "heavy cream",
+          "score": 69,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "mayonnaise",
+      "role": "fat",
+      "normalized": "mayonnaise",
+      "resolvedTo": "salad dressing",
+      "engineRole": "fat",
+      "candidates": 15,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "without salt mayonnaise salad dressing",
+          "score": 87,
+          "relevant": false
+        },
+        {
+          "name": "low fat buttermilk",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "tuna salad fish",
+          "score": 74,
+          "relevant": false
+        },
+        {
+          "name": "all commercial varieties avocados",
+          "score": 73,
+          "relevant": true
+        },
+        {
+          "name": "butterbur",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "creamy peanut butter",
+          "score": 73,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "without salt mayonnaise salad dressing",
+          "score": 87,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "low fat buttermilk",
+          "score": 75,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "tuna salad fish",
+          "score": 74,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0.25,
+      "ndcg5": 0.14606834984270645
+    },
+    {
+      "ingredient": "shortening",
+      "role": "fat",
+      "normalized": "shortening",
+      "resolvedTo": "shortening",
+      "engineRole": "fat",
+      "candidates": 3,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "without salt light butter",
+          "score": 75,
+          "relevant": true
+        },
+        {
+          "name": "butterbur",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "heavy cream",
+          "score": 69,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "without salt light butter",
+          "score": 75,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "butterbur",
+          "score": 70,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "heavy cream",
+          "score": 69,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.3903800499921017
+    },
+    {
+      "ingredient": "lard",
+      "role": "fat",
+      "normalized": "lard",
+      "resolvedTo": "lard",
+      "engineRole": "fat",
+      "candidates": 2,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "butterbur",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "heavy cream",
+          "score": 69,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "butterbur",
+          "score": 70,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "heavy cream",
+          "score": 69,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "ghee",
+      "role": "fat",
+      "normalized": "ghee",
+      "resolvedTo": "butter",
+      "engineRole": "fat",
+      "candidates": 4,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "without salt light butter",
+          "score": 81,
+          "relevant": false
+        },
+        {
+          "name": "butterbur",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "red potatoes",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "heavy cream",
+          "score": 69,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "without salt light butter",
+          "score": 81,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "butterbur",
+          "score": 70,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "red potatoes",
+          "score": 70,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "bacon grease",
+      "role": "fat",
+      "normalized": "bacon grease",
+      "resolvedTo": "animal fat",
+      "engineRole": "fat",
+      "candidates": 22,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "without salt butter",
+          "score": 74,
+          "relevant": false
+        },
+        {
+          "name": "low fat buttermilk",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "without salt butter-margarine blend margarine-like (80% fat)",
+          "score": 72,
+          "relevant": false
+        },
+        {
+          "name": "butterbur",
+          "score": 71,
+          "relevant": false
+        },
+        {
+          "name": "heavy cream",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "light sour cream",
+          "score": 70,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "without salt butter",
+          "score": 74,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "low fat buttermilk",
+          "score": 73,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "without salt butter-margarine blend margarine-like (80% fat)",
+          "score": 72,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "ranch dressing",
+      "role": "fat",
+      "normalized": "ranch dressing",
+      "resolvedTo": "salad dressing",
+      "engineRole": "fat",
+      "candidates": 25,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "mayonnaise salad dressing",
+          "score": 84,
+          "relevant": false
+        },
+        {
+          "name": "low calorie blue or roquefort cheese salad dressing",
+          "score": 82,
+          "relevant": false
+        },
+        {
+          "name": "reduced fat without salt italian dressing salad dressing",
+          "score": 82,
+          "relevant": false
+        },
+        {
+          "name": "light blue or roquefort cheese dressing salad dressing",
+          "score": 80,
+          "relevant": false
+        },
+        {
+          "name": "light mayonnaise salad dressing",
+          "score": 80,
+          "relevant": false
+        },
+        {
+          "name": "sweet and sour salad dressing",
+          "score": 80,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "mayonnaise salad dressing",
+          "score": 84,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "low calorie blue or roquefort cheese salad dressing",
+          "score": 82,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "reduced fat without salt italian dressing salad dressing",
+          "score": 82,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "all-purpose flour",
+      "role": "thickener",
+      "normalized": "flour",
+      "resolvedTo": "wheat flour",
+      "engineRole": "starch",
+      "candidates": 3,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "crude corn bran",
+          "score": 68,
+          "relevant": false
+        },
+        {
+          "name": "red potatoes",
+          "score": 66,
+          "relevant": false
+        },
+        {
+          "name": "rice",
+          "score": 66,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "crude corn bran",
+          "score": 68,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "red potatoes",
+          "score": 66,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "rice",
+          "score": 66,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "white rice",
+      "role": "thickener",
+      "normalized": "rice white",
+      "resolvedTo": "rice",
+      "engineRole": "starch",
+      "candidates": 1,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "crude corn bran",
+          "score": 69,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "crude corn bran",
+          "score": 69,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "white bread",
+      "role": "thickener",
+      "normalized": "white bread",
+      "resolvedTo": "bread",
+      "engineRole": "starch",
+      "candidates": 1,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "low sodium no salt bread white",
+          "score": 75,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "low sodium no salt bread white",
+          "score": 75,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "pasta",
+      "role": "thickener",
+      "normalized": "pasta",
+      "resolvedTo": "pasta",
+      "engineRole": "starch",
+      "candidates": 0,
+      "usedFallback": true,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [],
+      "top3": [],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "cornstarch",
+      "role": "thickener",
+      "normalized": "cornstarch",
+      "resolvedTo": "cornstarch",
+      "engineRole": "starch",
+      "candidates": 2,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "crude corn bran",
+          "score": 71,
+          "relevant": false
+        },
+        {
+          "name": "arrowroot",
+          "score": 70,
+          "relevant": true
+        }
+      ],
+      "top3": [
+        {
+          "name": "crude corn bran",
+          "score": 71,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "arrowroot",
+          "score": 70,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 0.5,
+      "ndcg5": 0.21398626473452756
+    },
+    {
+      "ingredient": "breadcrumbs",
+      "role": "thickener",
+      "normalized": "breadcrumb",
+      "resolvedTo": "bread",
+      "engineRole": "starch",
+      "candidates": 7,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "dry farina",
+          "score": 74,
+          "relevant": false
+        },
+        {
+          "name": "grain einkorn",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "grain khorasan",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "pearled farro",
+          "score": 72,
+          "relevant": false
+        },
+        {
+          "name": "dry pasta",
+          "score": 71,
+          "relevant": false
+        },
+        {
+          "name": "spinach spaghetti",
+          "score": 71,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "dry farina",
+          "score": 74,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "grain einkorn",
+          "score": 73,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "grain khorasan",
+          "score": 73,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "flour tortilla",
+      "role": "thickener",
+      "normalized": "flour tortilla",
+      "resolvedTo": "tortilla",
+      "engineRole": "starch",
+      "candidates": 20,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "without added salt corn tortillas",
+          "score": 80,
+          "relevant": true
+        },
+        {
+          "name": "corn tortillas",
+          "score": 79,
+          "relevant": true
+        },
+        {
+          "name": "crude wheat bran",
+          "score": 74,
+          "relevant": false
+        },
+        {
+          "name": "protein bread",
+          "score": 74,
+          "relevant": false
+        },
+        {
+          "name": "turkey breast",
+          "score": 74,
+          "relevant": false
+        },
+        {
+          "name": "oat bran",
+          "score": 73,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "without added salt corn tortillas",
+          "score": 80,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "corn tortillas",
+          "score": 79,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "crude wheat bran",
+          "score": 74,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.5531464700081437
+    },
+    {
+      "ingredient": "crackers",
+      "role": "thickener",
+      "normalized": "cracker",
+      "resolvedTo": "cracker",
+      "engineRole": "starch",
+      "candidates": 42,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "whole-wheat matzo crackers",
+          "score": 100,
+          "relevant": true
+        },
+        {
+          "name": "without salt melba toast crackers",
+          "score": 100,
+          "relevant": false
+        },
+        {
+          "name": "matzo crackers",
+          "score": 99,
+          "relevant": false
+        },
+        {
+          "name": "meal cracker",
+          "score": 99,
+          "relevant": false
+        },
+        {
+          "name": "rusk toast crackers",
+          "score": 99,
+          "relevant": false
+        },
+        {
+          "name": "melba toast crackers",
+          "score": 98,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "whole-wheat matzo crackers",
+          "score": 100,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "without salt melba toast crackers",
+          "score": 100,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "matzo crackers",
+          "score": 99,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.3391602052736161
+    },
+    {
+      "ingredient": "egg noodles",
+      "role": "thickener",
+      "normalized": "egg noodle",
+      "resolvedTo": "noodle",
+      "engineRole": "starch",
+      "candidates": 4,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "grain khorasan",
+          "score": 68,
+          "relevant": false
+        },
+        {
+          "name": "dry farina",
+          "score": 66,
+          "relevant": false
+        },
+        {
+          "name": "dry pasta",
+          "score": 65,
+          "relevant": false
+        },
+        {
+          "name": "spinach spaghetti",
+          "score": 65,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "grain khorasan",
+          "score": 68,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "dry farina",
+          "score": 66,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "dry pasta",
+          "score": 65,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "couscous",
+      "role": "thickener",
+      "normalized": "couscous",
+      "resolvedTo": "couscous",
+      "engineRole": "starch",
+      "candidates": 0,
+      "usedFallback": true,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [],
+      "top3": [],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "croutons",
+      "role": "thickener",
+      "normalized": "crouton",
+      "resolvedTo": "crouton",
+      "engineRole": "starch",
+      "candidates": 47,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "crude wheat bran",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "oat bran",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "durum wheat",
+          "score": 72,
+          "relevant": false
+        },
+        {
+          "name": "french or vienna bread",
+          "score": 72,
+          "relevant": false
+        },
+        {
+          "name": "buckwheat",
+          "score": 71,
+          "relevant": false
+        },
+        {
+          "name": "dark rye flour",
+          "score": 71,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "crude wheat bran",
+          "score": 73,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "oat bran",
+          "score": 73,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium"
+            ],
+            "worse": [
+              "sugar"
+            ]
+          }
+        },
+        {
+          "name": "durum wheat",
+          "score": 72,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "salt",
+      "role": "seasoning",
+      "normalized": "salt",
+      "resolvedTo": "salt",
+      "engineRole": "seasoning",
+      "candidates": 11,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "baking soda leavening agents",
+          "score": 67,
+          "relevant": false
+        },
+        {
+          "name": "canned capers",
+          "score": 60,
+          "relevant": false
+        },
+        {
+          "name": "chicken broth soup",
+          "score": 54,
+          "relevant": false
+        },
+        {
+          "name": "beef broth or bouillon canned soup",
+          "score": 53,
+          "relevant": false
+        },
+        {
+          "name": "fish broth",
+          "score": 41,
+          "relevant": false
+        },
+        {
+          "name": "wonton soup",
+          "score": 40,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "baking soda leavening agents",
+          "score": 67,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "canned capers",
+          "score": 60,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "chicken broth soup",
+          "score": 54,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "soy sauce",
+      "role": "seasoning",
+      "normalized": "soy sauce",
+      "resolvedTo": "soy sauce made from soy and wheat",
+      "engineRole": "protein",
+      "candidates": 9,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "low sodium",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "chicken broth soup",
+          "score": 66,
+          "relevant": false
+        },
+        {
+          "name": "oyster sauce",
+          "score": 64,
+          "relevant": false
+        },
+        {
+          "name": "alaska pollock",
+          "score": 59,
+          "relevant": false
+        },
+        {
+          "name": "shrimp crustaceans",
+          "score": 59,
+          "relevant": false
+        },
+        {
+          "name": "snail mollusks",
+          "score": 59,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "low sodium",
+          "score": 76,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "chicken broth soup",
+          "score": 66,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "oyster sauce",
+          "score": 64,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "ketchup",
+      "role": "seasoning",
+      "normalized": "ketchup",
+      "resolvedTo": "catsup",
+      "engineRole": "produce",
+      "candidates": 55,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "bell peppers",
+          "score": 78,
+          "relevant": false
+        },
+        {
+          "name": "canned tomato products",
+          "score": 78,
+          "relevant": false
+        },
+        {
+          "name": "canned tomatoes",
+          "score": 78,
+          "relevant": false
+        },
+        {
+          "name": "green tomatoes",
+          "score": 78,
+          "relevant": false
+        },
+        {
+          "name": "hot chili peppers",
+          "score": 78,
+          "relevant": false
+        },
+        {
+          "name": "onions",
+          "score": 78,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "bell peppers",
+          "score": 78,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "canned tomato products",
+          "score": 78,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "canned tomatoes",
+          "score": 78,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "garlic salt",
+      "role": "seasoning",
+      "normalized": "garlic salt",
+      "resolvedTo": null,
+      "engineRole": "seasoning",
+      "candidates": 38,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "spice",
+          "score": 31,
+          "relevant": false
+        },
+        {
+          "name": "salt",
+          "score": 31,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "spice",
+          "score": 31,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
+        },
+        {
+          "name": "salt",
+          "score": 31,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "bouillon cube",
+      "role": "seasoning",
+      "normalized": "bouillon cube",
+      "resolvedTo": "soup",
+      "engineRole": "seasoning",
+      "candidates": 3,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "chicken broth cubes soup",
+          "score": 81,
+          "relevant": false
+        },
+        {
+          "name": "beef broth soup",
+          "score": 78,
+          "relevant": false
+        },
+        {
+          "name": "onion soup",
+          "score": 75,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "chicken broth cubes soup",
+          "score": 81,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "beef broth soup",
+          "score": 78,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "onion soup",
+          "score": 75,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "barbecue sauce",
+      "role": "seasoning",
+      "normalized": "barbecue sauce",
+      "resolvedTo": "sauce",
+      "engineRole": "seasoning",
+      "candidates": 55,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "chili sauce",
+          "score": 86,
+          "relevant": false
+        },
+        {
+          "name": "low sodium pasta sauce",
+          "score": 86,
+          "relevant": false
+        },
+        {
+          "name": "pasta sauce",
+          "score": 86,
+          "relevant": false
+        },
+        {
+          "name": "peppers sauce",
+          "score": 86,
+          "relevant": false
+        },
+        {
+          "name": "pizza sauce",
+          "score": 86,
+          "relevant": false
+        },
+        {
+          "name": "enchilada sauce",
+          "score": 85,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "chili sauce",
+          "score": 86,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "low sodium pasta sauce",
+          "score": 86,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "pasta sauce",
+          "score": 86,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "teriyaki sauce",
+      "role": "seasoning",
+      "normalized": "teriyaki sauce",
+      "resolvedTo": "sauce",
+      "engineRole": "seasoning",
+      "candidates": 54,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "enchilada sauce",
+          "score": 81,
+          "relevant": false
+        },
+        {
+          "name": "oyster sauce",
+          "score": 81,
+          "relevant": false
+        },
+        {
+          "name": "salsa sauce",
+          "score": 81,
+          "relevant": false
+        },
+        {
+          "name": "chili sauce",
+          "score": 79,
+          "relevant": false
+        },
+        {
+          "name": "pasta sauce",
+          "score": 79,
+          "relevant": false
+        },
+        {
+          "name": "peppers sauce",
+          "score": 79,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "enchilada sauce",
+          "score": 81,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "oyster sauce",
+          "score": 81,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "salsa sauce",
+          "score": 81,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "eggs",
+      "role": "other",
+      "normalized": "egg",
+      "resolvedTo": "egg",
+      "engineRole": "protein",
+      "candidates": 10,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "egg white",
+          "score": 76,
+          "relevant": true
+        },
+        {
+          "name": "chicken",
+          "score": 72,
+          "relevant": false
+        },
+        {
+          "name": "giblets chicken",
+          "score": 71,
+          "relevant": false
+        },
+        {
+          "name": "pork leg",
+          "score": 71,
+          "relevant": false
+        },
+        {
+          "name": "ground bison",
+          "score": 68,
+          "relevant": false
+        },
+        {
+          "name": "ground chicken",
+          "score": 68,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "egg white",
+          "score": 76,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "chicken",
+          "score": 72,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "giblets chicken",
+          "score": 71,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.3391602052736161
+    },
+    {
+      "ingredient": "ground beef",
+      "role": "other",
+      "normalized": "beef",
+      "resolvedTo": "beef",
+      "engineRole": "protein",
+      "candidates": 67,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "brisket beef (trimmed to 1/8\" fat)",
+          "score": 93,
+          "relevant": false
+        },
+        {
+          "name": "chuck beef (trimmed to 1/8\" fat)",
+          "score": 93,
+          "relevant": false
+        },
+        {
+          "name": "chuck for stew beef",
+          "score": 93,
+          "relevant": false
+        },
+        {
+          "name": "eye of round roast beef (trimmed to 0\" fat)",
+          "score": 93,
+          "relevant": false
+        },
+        {
+          "name": "eye of round steak beef (trimmed to 0\" fat)",
+          "score": 93,
+          "relevant": false
+        },
+        {
+          "name": "ground beef (95% lean meat / 5% fat)",
+          "score": 93,
+          "relevant": true
+        }
+      ],
+      "top3": [
+        {
+          "name": "brisket beef (trimmed to 1/8\" fat)",
+          "score": 93,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "chuck beef (trimmed to 1/8\" fat)",
+          "score": 93,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "chuck for stew beef",
+          "score": 93,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0.16666666666666666,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "bacon",
+      "role": "other",
+      "normalized": "bacon",
+      "resolvedTo": "pork",
+      "engineRole": "protein",
+      "candidates": 57,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "reduced/low sodium pre-sliced bacon",
+          "score": 86,
+          "relevant": false
+        },
+        {
+          "name": "ground pork (96% lean / 4% fat)",
+          "score": 84,
+          "relevant": false
+        },
+        {
+          "name": "leg cap steak pork",
+          "score": 84,
+          "relevant": false
+        },
+        {
+          "name": "leg sirloin tip roast pork",
+          "score": 84,
+          "relevant": false
+        },
+        {
+          "name": "pork chop",
+          "score": 84,
+          "relevant": false
+        },
+        {
+          "name": "shoulder breast pork",
+          "score": 84,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "reduced/low sodium pre-sliced bacon",
+          "score": 86,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "ground pork (96% lean / 4% fat)",
+          "score": 84,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "leg cap steak pork",
+          "score": 84,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "pork sausage",
+      "role": "other",
+      "normalized": "pork sausage",
+      "resolvedTo": "pork sausage",
+      "engineRole": "protein",
+      "candidates": 18,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "reduced fat link/patty pork sausage",
+          "score": 79,
+          "relevant": false
+        },
+        {
+          "name": "ground turkey",
+          "score": 77,
+          "relevant": false
+        },
+        {
+          "name": "ground chicken",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "lower sodium chicken or turkey sausage",
+          "score": 75,
+          "relevant": true
+        },
+        {
+          "name": "turkey sausage",
+          "score": 75,
+          "relevant": true
+        },
+        {
+          "name": "canadian bacon",
+          "score": 74,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "reduced fat link/patty pork sausage",
+          "score": 79,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "ground turkey",
+          "score": 77,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "ground chicken",
+          "score": 76,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0.25,
+      "ndcg5": 0.27727342735504823
+    },
+    {
+      "ingredient": "potato chips",
+      "role": "other",
+      "normalized": "potato chip",
+      "resolvedTo": "snack",
+      "engineRole": "snack",
+      "candidates": 37,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "air-popped popcorn",
+          "score": 83,
+          "relevant": true
+        },
+        {
+          "name": "brown rice rice cakes",
+          "score": 82,
+          "relevant": true
+        },
+        {
+          "name": "low fat tortilla chips",
+          "score": 82,
+          "relevant": false
+        },
+        {
+          "name": "very low sodium corn cakes",
+          "score": 82,
+          "relevant": false
+        },
+        {
+          "name": "whole-wheat including both salted and unsalted hard pretzels",
+          "score": 82,
+          "relevant": false
+        },
+        {
+          "name": "cakes popcorn",
+          "score": 81,
+          "relevant": true
+        }
+      ],
+      "top3": [
+        {
+          "name": "air-popped popcorn",
+          "score": 83,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "brown rice rice cakes",
+          "score": 82,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "low fat tortilla chips",
+          "score": 82,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.5531464700081437
+    },
+    {
+      "ingredient": "french fries",
+      "role": "other",
+      "normalized": "french fry",
+      "resolvedTo": "potatoe",
+      "engineRole": "produce",
+      "candidates": 1,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "salt not added in processing french fried potatoes",
+          "score": 75,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "salt not added in processing french fried potatoes",
+          "score": 75,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "pepperoni",
+      "role": "other",
+      "normalized": "pepperoni",
+      "resolvedTo": "pepperoni",
+      "engineRole": "protein",
+      "candidates": 41,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "chicken",
+          "score": 77,
+          "relevant": false
+        },
+        {
+          "name": "turkey sausage",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "canadian bacon",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "crab crustaceans",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "ground beef (80% lean meat / 20% fat)",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "vegetarian fillets",
+          "score": 75,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "chicken",
+          "score": 77,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "turkey sausage",
+          "score": 76,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "canadian bacon",
+          "score": 75,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "hot dog",
+      "role": "other",
+      "normalized": "hot dog",
+      "resolvedTo": "frankfurter",
+      "engineRole": "protein",
+      "candidates": 22,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "meatless frankfurter",
+          "score": 82,
+          "relevant": false
+        },
+        {
+          "name": "low fat beef frankfurter",
+          "score": 80,
+          "relevant": false
+        },
+        {
+          "name": "chicken",
+          "score": 78,
+          "relevant": false
+        },
+        {
+          "name": "low sodium frankfurter",
+          "score": 77,
+          "relevant": false
+        },
+        {
+          "name": "pork frankfurter",
+          "score": 77,
+          "relevant": false
+        },
+        {
+          "name": "turkey frankfurter",
+          "score": 77,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "meatless frankfurter",
+          "score": 82,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "low fat beef frankfurter",
+          "score": 80,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "chicken",
+          "score": 78,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "deli ham",
+      "role": "other",
+      "normalized": "deli ham",
+      "resolvedTo": "ham",
+      "engineRole": "protein",
+      "candidates": 8,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "shrimp crustaceans",
+          "score": 71,
+          "relevant": false
+        },
+        {
+          "name": "alaska pollock",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "light meat turkey from whole",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "snail mollusks",
+          "score": 69,
+          "relevant": false
+        },
+        {
+          "name": "carp fish",
+          "score": 68,
+          "relevant": false
+        },
+        {
+          "name": "domesticated duck",
+          "score": 68,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "shrimp crustaceans",
+          "score": 71,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "alaska pollock",
+          "score": 70,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "light meat turkey from whole",
+          "score": 70,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "peanut butter",
+      "role": "other",
+      "normalized": "peanut butter",
+      "resolvedTo": "peanut butter",
+      "engineRole": "nut",
+      "candidates": 24,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "canned coconut milk",
+          "score": 72,
+          "relevant": false
+        },
+        {
+          "name": "without salt chunk style peanut butter",
+          "score": 72,
+          "relevant": false
+        },
+        {
+          "name": "without salt smooth style peanut butter",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "flour",
+          "score": 69,
+          "relevant": false
+        },
+        {
+          "name": "coconut meat",
+          "score": 68,
+          "relevant": false
+        },
+        {
+          "name": "egg",
+          "score": 68,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "canned coconut milk",
+          "score": 72,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "without salt chunk style peanut butter",
+          "score": 72,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": [
+              "sugar"
+            ]
+          }
+        },
+        {
+          "name": "without salt smooth style peanut butter",
+          "score": 70,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": [
+              "sugar"
+            ]
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "white potato",
+      "role": "other",
+      "normalized": "potato",
+      "resolvedTo": "potatoe",
+      "engineRole": "produce",
+      "candidates": 5,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "bell peppers",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "zucchini squash",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "cauliflower",
+          "score": 69,
+          "relevant": true
+        },
+        {
+          "name": "coriander leaves",
+          "score": 69,
+          "relevant": false
+        },
+        {
+          "name": "mushrooms white",
+          "score": 69,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "bell peppers",
+          "score": 70,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "zucchini squash",
+          "score": 70,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "cauliflower",
+          "score": 69,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 0.3333333333333333,
+      "ndcg5": 0.16958010263680806
+    },
+    {
+      "ingredient": "granola",
+      "role": "other",
+      "normalized": "granola",
+      "resolvedTo": "cereals ready-to-eat",
+      "engineRole": "starch",
+      "candidates": 4,
+      "usedFallback": false,
+      "latencyMs": null,
+      "dbQueries": null,
+      "top": [
+        {
+          "name": "puffed wheat",
+          "score": 85,
+          "relevant": false
+        },
+        {
+          "name": "puffed rice",
+          "score": 82,
+          "relevant": false
+        },
+        {
+          "name": "crude rice bran",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "reduced fat without salt potato chips",
+          "score": 67,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "puffed wheat",
+          "score": 85,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "puffed rice",
+          "score": 82,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "crude rice bran",
+          "score": 76,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    }
+  ]
+}
