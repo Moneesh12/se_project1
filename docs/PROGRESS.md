@@ -63,14 +63,14 @@ Legend: `[x]` done · `[ ]` to do · `[~]` waiting on a decision from the owner
 - [x] Extras: `--concurrency` (fast quality runs), `--timing` (fixed 12-item latency set), DB-query counts per ingredient
 
 ## Phase 2 — Speed + observability
-- [ ] Batch candidate resolution (one `IN (...)` query)
-- [ ] Batch feedback averages (one `GROUP BY` query)
-- [ ] FlavorDB loaded once into a Map
-- [ ] Eval ranking metrics unchanged (proved in PR)
-- [ ] pino JSON logs with request id + per-stage timings
-- [ ] `/metrics` (prom-client) + `/healthz` reports DB connectivity
-- [ ] Timeouts + single retry on OpenFoodFacts and LLM calls
-- [ ] p95 before/after recorded in `docs/EVAL.md`
+- [x] Batch candidate resolution (whole ingredient table loaded once, matched in memory with the old SQL rules)
+- [x] Batch feedback averages (one `GROUP BY` query)
+- [x] FlavorDB loaded once into a Map (it already was; now also warmed at startup)
+- [x] Eval ranking metrics unchanged (`pnpm eval:compare`: 0 of 62 changed)
+- [x] pino JSON logs with request id + per-stage timings
+- [x] `/metrics` (`@prometheus-io/client`, the maintained successor of prom-client) + `/healthz` reports DB connectivity
+- [x] Timeouts + single retry on OpenFoodFacts and LLM calls (worst-case time capped at the old value)
+- [x] p95 before/after recorded in `docs/EVAL.md` (DB queries 620 → 3; latency 139.7 s → 1.7–3.8 s)
 
 ## Direction (agreed 2026-12-13)
 VitalSub's difference from ChatGPT/LLMs: every suggestion is **chosen from and proven by USDA numbers**.

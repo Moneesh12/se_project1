@@ -95,9 +95,25 @@ Speed, 12-item timing set (`--timing`, one at a time, from a laptop ~223 ms roun
 | Run | Latency p50 | Latency p95 | DB queries p50 | DB queries p95 | DB queries total |
 |---|---|---|---|---|---|
 | **Baseline** | 37.1 s | 139.7 s | 152 | 620 | 2,478 |
+| Phase 2 (no N+1 queries), run 1 | 1.6 s | 3.8 s | 3 | 3 | 36 |
+| Phase 2, run 2 (final code) | 1.1 s | 1.7 s | 3 | 3 | 36 |
 
 Latency here is roughly *queries × network round trip*, so it depends on where the eval runs.
-The query count does not, which is why Phase 2 should be judged on it first.
+The query count does not, which is why Phase 2 is judged on it first. The two Phase 2 runs differ only
+by network noise (run 1's p95 is one slow "whole milk" call); both are shown rather than picking the better one.
+
+### Phase 2 — speed (2026-12-13)
+
+The engine used to run one SQL query per candidate (up to ~400 per ingredient): one to look up
+the candidate's nutrition and one for its feedback rating. Now:
+
+- the ingredients + nutrition table (983 rows) is loaded **once** and candidates are matched in memory,
+  with exactly the old SQL rules (same match test, same first-250 cut-off, same row order for ties);
+- feedback averages come from **one** `GROUP BY` query per ingredient.
+
+**Ranking is unchanged**: `pnpm eval:compare` shows 0 of 62 ingredients with any change in the ranked
+names or scores, and every metric above is identical. DB queries per ingredient went from
+**152 / 620 (p50 / p95) to 3 / 3**; latency from **37.1 s / 139.7 s to 1.1–1.6 s / 1.7–3.8 s**.
 
 ### What the baseline tells us
 
