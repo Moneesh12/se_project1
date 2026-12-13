@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "usda-portions": "tsx importers/usda-portions.ts"
   },
   "devDependencies": {
     "@types/node": "catalog:",
