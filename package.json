@@ -9,6 +9,7 @@
     "typecheck": "pnpm run typecheck:libs && pnpm -r --filter \"./artifacts/**\" --filter \"./scripts\" --if-present run typecheck && tsc -p eval/tsconfig.json",
     "eval": "tsx --env-file=.env eval/run-eval.ts",
     "eval:compare": "tsx eval/compare.ts",
+    "eval:match": "tsx --env-file=.env eval/run-match-eval.ts",
     "test": "vitest run"
   },
   "private": true,

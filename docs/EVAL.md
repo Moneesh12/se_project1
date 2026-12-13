@@ -17,6 +17,8 @@ pnpm eval --timing              # 12-item timing set, one at a time: latency + D
 pnpm eval --no-flavor           # ablations (combine with --concurrency 8)
 pnpm eval --no-feedback
 pnpm eval --nutrition-only
+pnpm eval --legacy-matching     # the old ingredient matcher (before 3a.5)
+pnpm eval:match                 # ingredient-matching accuracy (see "Ingredient matching" below)
 ```
 
 Needs `DATABASE_URL` in the repo-root `.env`, pointing at a **dev** database (we use the Neon `dev` branch).
@@ -114,6 +116,62 @@ the candidate's nutrition and one for its feedback rating. Now:
 **Ranking is unchanged**: `pnpm eval:compare` shows 0 of 62 ingredients with any change in the ranked
 names or scores, and every metric above is identical. DB queries per ingredient went from
 **152 / 620 (p50 / p95) to 3 / 3**; latency from **37.1 s / 139.7 s to 1.1–1.6 s / 1.7–3.8 s**.
+
+### Phase 3a.5 — ingredient matching (2026-12-13)
+
+Each ingredient now becomes **one generic USDA food** instead of a substring match over averaged name
+groups. The order is: a reviewed table, then the plainest food named after the ingredient, then no
+match. Brands, restaurant foods and meals are excluded, and wrong aliases are filtered out. See
+`docs/decisions/0003-ingredient-matching.md`.
+
+#### Ingredient matching (`pnpm eval:match`, 62 eval ingredients)
+
+The labels in `eval/match-gold.jsonl` are hand-written patterns over USDA descriptions, for example
+`^Honey$` or `^Milk, whole, 3\.25% milkfat`, all `needs_review: true`.
+
+| Matcher | Right food | Right group | Calories within 15% | Matched anything |
+|---|---|---|---|---|
+| Old (substring over name groups) | n/a | **41.9%** | 38.7% | 69.4% |
+| New, lexical rules only (no reviewed table) | 75.8% | 82.3% | 77.4% | 90.3% |
+| **New, with reviewed table** (production) | **100%** | **100%** | **88.7%** | 98.4% |
+
+- *Right group*: the matched name group contains an acceptable food. This is the only fair test for
+  the old matcher, which matches groups, not foods.
+- *Calories within 15%*: compared with the median of the acceptable foods. It is below 100% even when
+  every food is right, because the median of a range differs from the plain food we pick. For example,
+  ground beef runs from 70% to 97% lean, and we pick 80/20.
+- **Caveat:** the reviewed table and the labels were written by the same person, so 100% is close to
+  true by construction. The **lexical-only row (75.8%)** is the honest estimate for names outside the
+  table. The one "Matched anything" miss is garlic salt, which has no USDA food; not matching it is
+  correct.
+
+#### Ranking (`pnpm eval --concurrency 8`)
+
+| Run | Healthy + sensible | Nutrition wins | Hit@3 | MRR | nDCG@5 | Bad-swap rate | Coverage | LLM-fallback |
+|---|---|---|---|---|---|---|---|---|
+| Before 3a.5 (= baseline) | 35.4% | 51.0% | 22.6% | 0.188 | 0.089 | 37.4% | 87.1% | 12.9% |
+| Old matcher + alias fixes only | 34.7% | 49.7% | 29.0% | 0.238 | 0.106 | 36.7% | 87.1% | 12.9% |
+| **After 3a.5** (new matcher) | **40.0%** | **58.2%** | **22.6%** | **0.206** | **0.087** | **32.4%** | **100%** | **0%** |
+| After, but candidates keep group-average nutrition (ablation) | 41.5% | 59.6% | 22.6% | 0.210 | 0.091 | 31.6% | 100% | 0% |
+
+What this shows:
+
+- **Better:** healthy + sensible went from 35.4% to 40.0% and nutrition wins from 51.0% to 58.2%. The
+  bad-swap rate fell from 37.4% to 32.4%. Every eval ingredient now gets ranked results: coverage is
+  100%, and the LLM fallback is never needed. Only 5 top-3 items still lack nutrition, down from 32.
+- **Hit@3 did not improve.** It is 22.6%, the same as the baseline, and lower than the 29.0% from fixing
+  the aliases alone. The ablation row shows the cause is not the candidates' nutrition. It is the
+  *original* ingredient now being the right food. Per item, 4 gained a hit (corn syrup, whipped cream,
+  white rice, eggs) and 8 lost one (ice cream, mayonnaise, lard, all-purpose flour, breadcrumbs,
+  ketchup, ground beef, bacon). Some old hits were luck. Ground beef "hit" via buffalo, and ketchup via
+  a list that also had water and turtle. Others are real losses from the old role and category rules.
+  For example, mayonnaise now sits in the condiment group, so it gets fish broth and lemon juice.
+- **Bad swaps by type:** role changes rose from 22 to 36 and unacceptable picks fell from 33 to 19.
+  Items that used to match nothing (bouillon cube, teriyaki, barbecue sauce) are now ranked, and the
+  old candidate rules give them nonsense (bouillon cube → jellyfish). This is the "roles from food
+  groups" and "candidates by food group" work planned next, not a matching problem.
+- Hit@3 by role after 3a.5: sweetener 60.0%, dairy 45.5%, fat 0.0%, thickener 18.2%, seasoning 0.0%,
+  other 8.3%.
 
 ### What the baseline tells us
 

@@ -9,6 +9,7 @@
  *   --no-flavor       drop the FlavorDB signal and its bonus
  *   --no-feedback     drop the user-feedback signal (and skip its DB lookups)
  *   --nutrition-only  keep only health improvement + nutrition similarity
+ *   --legacy-matching use the old name-group matcher instead of the USDA food matcher
  *   --concurrency <n> run n ingredients in parallel (fast; latency is not measured)
  *   --timing          run only the fixed 12-item set in eval/timing-set.json, one at a
  *                     time, to measure latency and DB queries per ingredient
@@ -73,6 +74,7 @@ async function main() {
   // Imported after PGOPTIONS is set, so the DB pool picks it up.
   const engine = await import("../artifacts/api-server/src/services/substitution-engine");
   const { DEFAULT_SCORING_WEIGHTS } = await import("../artifacts/api-server/src/services/ml-engine");
+  if (has("--legacy-matching")) engine.setMatcherMode("legacy");
   const { normalizeIngredient } = await import("../artifacts/api-server/src/services/normalizer");
   const { flavorSimilarity } = await import("../artifacts/api-server/src/services/flavor-engine");
 
