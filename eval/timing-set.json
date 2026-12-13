@@ -1,0 +1,17 @@
+{
+  "why": "Fixed set for latency and DB-query measurements, run one ingredient at a time. Covers every role and both light and heavy queries. Phase 2 must re-measure exactly this set so before/after numbers are comparable.",
+  "ingredients": [
+    "sugar",
+    "maple syrup",
+    "whole milk",
+    "cheddar cheese",
+    "butter",
+    "vegetable oil",
+    "all-purpose flour",
+    "white rice",
+    "salt",
+    "ketchup",
+    "eggs",
+    "potato chips"
+  ]
+}

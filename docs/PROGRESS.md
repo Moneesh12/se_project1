@@ -53,13 +53,14 @@ Legend: `[x]` done · `[ ]` to do · `[~]` waiting on a decision from the owner
 - Found while testing the live API, for Phase 1 gold set: eggs → turtle/cockle, vegetable oil → olive oil alias, butter/oil → lard, salt → soy sauce, white rice → no result, recipe totals ignore quantities (1 tsp salt counted as 100 g).
 
 ## Phase 1 — Evaluation harness
-- [ ] `eval/gold.jsonl` (~60 ingredients, all roles, labels independent of `substitutionsTable`, `needs_review: true`)
+- [x] `eval/gold.jsonl` (62 ingredients, all roles, labels independent of `substitutionsTable`, `needs_review: true`)
 - [ ] Owner reviews gold labels
-- [ ] Scoring weights moved into one config object in `ml-engine.ts`
-- [ ] `eval/run-eval.ts` + `pnpm eval` (Hit@3, MRR, nDCG@5, bad-swap rate, coverage, LLM-fallback rate, p50/p95 latency)
-- [ ] Ablation flags `--no-flavor`, `--no-feedback`, `--nutrition-only`
-- [ ] Results saved to `eval/results/<timestamp>.json`
-- [ ] Baseline row in `docs/EVAL.md`, run against a dev DB (not production)
+- [x] Scoring weights moved into one config object in `ml-engine.ts`
+- [x] `eval/run-eval.ts` + `pnpm eval` (Hit@3, MRR, nDCG@5, bad-swap rate, coverage, LLM-fallback rate, p50/p95 latency)
+- [x] Ablation flags `--no-flavor`, `--no-feedback`, `--nutrition-only`
+- [x] Results saved to `eval/results/<timestamp>-<label>.json`
+- [x] Baseline row in `docs/EVAL.md`, run against the Neon `dev` branch (read-only session)
+- [x] Extras: `--concurrency` (fast quality runs), `--timing` (fixed 12-item latency set), DB-query counts per ingredient
 
 ## Phase 2 — Speed + observability
 - [ ] Batch candidate resolution (one `IN (...)` query)
@@ -71,18 +72,30 @@ Legend: `[x]` done · `[ ]` to do · `[~]` waiting on a decision from the owner
 - [ ] Timeouts + single retry on OpenFoodFacts and LLM calls
 - [ ] p95 before/after recorded in `docs/EVAL.md`
 
-## Phase 3 — Embedding retrieval
-- [ ] pgvector + `embedding` column + HNSW index (dev DB first)
-- [ ] `scripts/embed-ingredients.ts` (local MiniLM, swappable provider)
-- [ ] Top-K neighbours merged into candidates; `embeddingSimilarity` signal
-- [ ] Eval with/without `--no-embeddings`; keep or drop decision documented
-- [ ] Stretch: learned weights row
+## Direction (agreed 2026-12-13)
+VitalSub's difference from ChatGPT/LLMs: every suggestion is **chosen from and proven by USDA numbers**.
+No hard-coded ingredient→substitute answers in the engine; fixes are general rules or data fixes. The LLM
+never supplies numbers. If no swap meets the bar, the app says so instead of guessing.
+Headline metric: **healthy + sensible** (FDA 25% nutrition win and not a bad swap), alongside Hit@3.
 
-## Phase 4 — Personalization and safety filters
-- [ ] Allergen/diet tags on ingredients (hand-check common ones)
+- [x] Nutrition-accuracy metrics in `pnpm eval` (nutrition wins, healthy + sensible) with a baseline
+
+## Phase 3 — Data-driven candidates (was: embedding retrieval)
+- [ ] Fix ingredient lookup: prefer simple/raw USDA foods over branded or prepared rows (honey ≠ "honey roll sausage")
+- [ ] Import saturated fat and fiber from USDA (real values only) and add them to the nutrition table
+- [ ] Role/compatibility from USDA food groups + nutrient shape instead of name regexes
+- [ ] Candidates = compatible food group + similar nutrient profile (no per-ingredient lists)
+- [ ] Hard "healthier" bar before ranking (FDA 25% rule, nothing meaningfully worse); say "no good swap" when none qualify
+- [ ] Use recipe quantities (1 tsp vs 2 cups) for real totals instead of 100 g per ingredient
+- [ ] Each change measured with `pnpm eval` (healthy + sensible, Hit@3, bad-swap rate) and logged in `docs/EVAL.md`
+- [ ] Later, only if the eval shows a gain: embeddings (pgvector) as an extra candidate source
+
+## Phase 4 — Health goals, personalization and safety filters
+- [ ] Health-goal picker: lower sugar / sodium / saturated fat / calories, more protein / fiber; ranking optimises the chosen goal
+- [ ] Allergen/diet tags on ingredients (derived from USDA food groups, hand-check common ones)
 - [ ] Hard filters before ranking + exclusion explanations
 - [ ] Violation-rate metric in eval (must be 0)
-- [ ] Preference chips in UI, saved to profile
+- [ ] Goal and preference chips in UI, saved to profile
 
 ## Phase 5 — Security and robustness
 - [ ] No `JWT_SECRET` default in production
