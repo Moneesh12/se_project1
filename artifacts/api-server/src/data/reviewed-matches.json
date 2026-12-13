@@ -316,9 +316,10 @@
     },
     {
       "ingredient": "extra virgin olive oil",
-      "fdcId": 748608,
-      "description": "Oil, olive, extra virgin",
-      "needs_review": true
+      "fdcId": 171413,
+      "description": "Oil, olive, salad or cooking",
+      "needs_review": true,
+      "note": "USDA's extra virgin entry (fdc 748608) has no calories or macros; SR Legacy olive oil has the same per-100 g values as any olive oil."
     },
     {
       "ingredient": "coconut oil",
@@ -328,9 +329,10 @@
     },
     {
       "ingredient": "sunflower oil",
-      "fdcId": 1750349,
-      "description": "Oil, sunflower",
-      "needs_review": true
+      "fdcId": 172338,
+      "description": "Oil, sunflower, high oleic (70% and over)",
+      "needs_review": true,
+      "note": "High oleic is the common retail sunflower oil. USDA's Foundation entry for this food has no calories or macros, so the SR Legacy entry is used."
     },
     {
       "ingredient": "peanut oil",
@@ -346,9 +348,10 @@
     },
     {
       "ingredient": "corn oil",
-      "fdcId": 748323,
-      "description": "Oil, corn",
-      "needs_review": true
+      "fdcId": 171029,
+      "description": "Oil, corn, industrial and retail, all purpose salad or cooking",
+      "needs_review": true,
+      "note": "USDA's Foundation entry for this food has no calories or macros, so the SR Legacy entry is used."
     },
     {
       "ingredient": "avocado oil",
@@ -377,9 +380,10 @@
     },
     {
       "ingredient": "mayonnaise",
-      "fdcId": 2758986,
-      "description": "Mayonnaise, Regular",
-      "needs_review": true
+      "fdcId": 171009,
+      "description": "Salad dressing, mayonnaise, regular",
+      "needs_review": true,
+      "note": "USDA's Foundation entry for this food has no calories or macros, so the SR Legacy entry is used."
     },
     {
       "ingredient": "bacon grease",
@@ -523,9 +527,10 @@
     },
     {
       "ingredient": "spaghetti",
-      "fdcId": 2758998,
-      "description": "Pasta, dry, enriched, spaghetti",
-      "needs_review": true
+      "fdcId": 169736,
+      "description": "Pasta, dry, enriched",
+      "needs_review": true,
+      "note": "Spaghetti is dry pasta; USDA's spaghetti entry (fdc 2758998) has no calories or macros."
     },
     {
       "ingredient": "egg noodles",
@@ -535,15 +540,17 @@
     },
     {
       "ingredient": "white bread",
-      "fdcId": 2758993,
-      "description": "Bread, white, commercial",
-      "needs_review": true
+      "fdcId": 325871,
+      "description": "Bread, white, commercially prepared",
+      "needs_review": true,
+      "note": "USDA's Foundation entry for this food has no calories or macros, so the SR Legacy entry is used."
     },
     {
       "ingredient": "whole wheat bread",
-      "fdcId": 2758994,
-      "description": "Bread, 100% whole wheat, commercial",
-      "needs_review": true
+      "fdcId": 335240,
+      "description": "Bread, whole-wheat, commercially prepared",
+      "needs_review": true,
+      "note": "USDA's Foundation entry for this food has no calories or macros, so the SR Legacy entry is used."
     },
     {
       "ingredient": "breadcrumbs",
@@ -553,15 +560,17 @@
     },
     {
       "ingredient": "flour tortilla",
-      "fdcId": 2758996,
-      "description": "Tortilla, wheat flour, shelf stable",
-      "needs_review": true
+      "fdcId": 167535,
+      "description": "Tortillas, ready-to-bake or -fry, flour, shelf stable",
+      "needs_review": true,
+      "note": "USDA's Foundation entry for this food has no calories or macros, so the SR Legacy entry is used."
     },
     {
       "ingredient": "corn tortilla",
-      "fdcId": 2758997,
-      "description": "Tortilla, corn, shelf stable",
-      "needs_review": true
+      "fdcId": 175036,
+      "description": "Tortillas, ready-to-bake or -fry, corn",
+      "needs_review": true,
+      "note": "USDA's Foundation entry for this food has no calories or macros, so the SR Legacy entry is used."
     },
     {
       "ingredient": "crackers",

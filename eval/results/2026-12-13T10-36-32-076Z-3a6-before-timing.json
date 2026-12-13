@@ -1,0 +1,1074 @@
+{
+  "label": "3a6-before-timing",
+  "mode": "baseline",
+  "ranAt": "2026-12-13T10:36:32.076Z",
+  "neonBranch": "br-icy-meadow-aqivcqxc",
+  "weights": {
+    "health": 0.35,
+    "nutrition": 0.35,
+    "flavor": 0.1,
+    "feedback": 0.2,
+    "directBonus": 0.05,
+    "roleBonus": 0.03,
+    "flavorBonus": 0.03,
+    "sameFoodBonus": 0.08
+  },
+  "summary": {
+    "items": 12,
+    "hitAt3": 0.4166666666666667,
+    "mrr": 0.3194444444444445,
+    "ndcgAt5": 0.14109864023979973,
+    "badSwapRate": 0.28125,
+    "badSwapReasons": {
+      "role_change": 5,
+      "unacceptable": 4
+    },
+    "nutritionWinRate": 0.65625,
+    "nutritionUnknown": 0,
+    "healthyAndSensibleRate": 0.5,
+    "itemsWithNutritionWin": 0.8333333333333334,
+    "coverage": 1,
+    "llmFallbackRate": 0,
+    "resolvedRate": 1,
+    "timed": true,
+    "latencyP50Ms": 1171,
+    "latencyP95Ms": 1410,
+    "dbQueriesP50": 3,
+    "dbQueriesP95": 3,
+    "dbQueriesTotal": 36,
+    "hitAt3ByRole": {
+      "sweetener": {
+        "items": 2,
+        "hitAt3": 1
+      },
+      "dairy": {
+        "items": 2,
+        "hitAt3": 0.5
+      },
+      "fat": {
+        "items": 2,
+        "hitAt3": 0
+      },
+      "thickener": {
+        "items": 2,
+        "hitAt3": 0.5
+      },
+      "seasoning": {
+        "items": 2,
+        "hitAt3": 0
+      },
+      "other": {
+        "items": 2,
+        "hitAt3": 0.5
+      }
+    }
+  },
+  "perItem": [
+    {
+      "ingredient": "sugar",
+      "role": "sweetener",
+      "normalized": "sugar",
+      "resolvedTo": "sugar",
+      "engineRole": "sweetener",
+      "candidates": 349,
+      "usedFallback": false,
+      "latencyMs": 1207,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "stevia",
+          "score": 100,
+          "relevant": true
+        }
+      ],
+      "top3": [
+        {
+          "name": "stevia",
+          "score": 100,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.3391602052736161
+    },
+    {
+      "ingredient": "maple syrup",
+      "role": "sweetener",
+      "normalized": "maple syrup",
+      "resolvedTo": "syrup",
+      "engineRole": "sweetener",
+      "candidates": 240,
+      "usedFallback": false,
+      "latencyMs": 1410,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "stevia",
+          "score": 100,
+          "relevant": true
+        }
+      ],
+      "top3": [
+        {
+          "name": "stevia",
+          "score": 100,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.3391602052736161
+    },
+    {
+      "ingredient": "whole milk",
+      "role": "dairy",
+      "normalized": "milk",
+      "resolvedTo": "milk",
+      "engineRole": "dairy",
+      "candidates": 180,
+      "usedFallback": false,
+      "latencyMs": 1223,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "milk substitute",
+          "score": 100,
+          "relevant": false
+        },
+        {
+          "name": "almond milk",
+          "score": 81,
+          "relevant": true
+        },
+        {
+          "name": "yogurt",
+          "score": 81,
+          "relevant": false
+        },
+        {
+          "name": "oat milk",
+          "score": 79,
+          "relevant": true
+        },
+        {
+          "name": "greek yogurt",
+          "score": 79,
+          "relevant": false
+        },
+        {
+          "name": "rice milk",
+          "score": 77,
+          "relevant": true
+        }
+      ],
+      "top3": [
+        {
+          "name": "milk substitute",
+          "score": 100,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "almond milk",
+          "score": 81,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "yogurt",
+          "score": 81,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 0.5,
+      "ndcg5": 0.36005461457723403
+    },
+    {
+      "ingredient": "cheddar cheese",
+      "role": "dairy",
+      "normalized": "cheddar cheese",
+      "resolvedTo": "cheese",
+      "engineRole": "other",
+      "candidates": 101,
+      "usedFallback": false,
+      "latencyMs": 1305,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "pepper",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "beef",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "mushroom",
+          "score": 72,
+          "relevant": false
+        },
+        {
+          "name": "garlic",
+          "score": 72,
+          "relevant": false
+        },
+        {
+          "name": "tomatoe",
+          "score": 71,
+          "relevant": false
+        },
+        {
+          "name": "bean",
+          "score": 71,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "pepper",
+          "score": 73,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "beef",
+          "score": 73,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "mushroom",
+          "score": 72,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": [
+              "sugar"
+            ]
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "butter",
+      "role": "fat",
+      "normalized": "butter",
+      "resolvedTo": "butter",
+      "engineRole": "fat",
+      "candidates": 185,
+      "usedFallback": false,
+      "latencyMs": 1064,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "cream",
+          "score": 85,
+          "relevant": false
+        },
+        {
+          "name": "cream substitute",
+          "score": 79,
+          "relevant": false
+        },
+        {
+          "name": "oil",
+          "score": 77,
+          "relevant": false
+        },
+        {
+          "name": "lard",
+          "score": 77,
+          "relevant": false
+        },
+        {
+          "name": "margarine",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "sour cream",
+          "score": 71,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "cream",
+          "score": 85,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "cream substitute",
+          "score": 79,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": [
+              "sugar"
+            ]
+          }
+        },
+        {
+          "name": "oil",
+          "score": 77,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": [
+              "calories",
+              "fat"
+            ]
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "vegetable oil",
+      "role": "fat",
+      "normalized": "vegetable oil",
+      "resolvedTo": "oil",
+      "engineRole": "fat",
+      "candidates": 336,
+      "usedFallback": false,
+      "latencyMs": 1134,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "butter",
+          "score": 79,
+          "relevant": false
+        },
+        {
+          "name": "lard",
+          "score": 79,
+          "relevant": false
+        },
+        {
+          "name": "fish oil",
+          "score": 79,
+          "relevant": false
+        },
+        {
+          "name": "cream",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "margarine",
+          "score": 60,
+          "relevant": false
+        },
+        {
+          "name": "shortening",
+          "score": 58,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "butter",
+          "score": 79,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
+        },
+        {
+          "name": "lard",
+          "score": 79,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
+        },
+        {
+          "name": "fish oil",
+          "score": 79,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "all-purpose flour",
+      "role": "thickener",
+      "normalized": "flour",
+      "resolvedTo": "wheat flour",
+      "engineRole": "thickener",
+      "candidates": 340,
+      "usedFallback": false,
+      "latencyMs": 975,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "flour",
+          "score": 82,
+          "relevant": false
+        },
+        {
+          "name": "triticale flour",
+          "score": 78,
+          "relevant": false
+        },
+        {
+          "name": "bread",
+          "score": 69,
+          "relevant": false
+        },
+        {
+          "name": "tortilla",
+          "score": 69,
+          "relevant": false
+        },
+        {
+          "name": "wild rice",
+          "score": 69,
+          "relevant": false
+        },
+        {
+          "name": "pasta",
+          "score": 67,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "flour",
+          "score": 82,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": [
+              "fat"
+            ]
+          }
+        },
+        {
+          "name": "triticale flour",
+          "score": 78,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
+        },
+        {
+          "name": "bread",
+          "score": 69,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "calories"
+            ],
+            "worse": [
+              "sugar",
+              "sodium"
+            ]
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "white rice",
+      "role": "thickener",
+      "normalized": "rice white",
+      "resolvedTo": "rice",
+      "engineRole": "thickener",
+      "candidates": 214,
+      "usedFallback": false,
+      "latencyMs": 1102,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "wild rice",
+          "score": 70,
+          "relevant": true
+        },
+        {
+          "name": "triticale flour",
+          "score": 69,
+          "relevant": false
+        },
+        {
+          "name": "rice noodle",
+          "score": 68,
+          "relevant": false
+        },
+        {
+          "name": "rice bran",
+          "score": 68,
+          "relevant": false
+        },
+        {
+          "name": "flour",
+          "score": 67,
+          "relevant": false
+        },
+        {
+          "name": "pasta",
+          "score": 66,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "wild rice",
+          "score": 70,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "triticale flour",
+          "score": 69,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
+        },
+        {
+          "name": "rice noodle",
+          "score": 68,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.3391602052736161
+    },
+    {
+      "ingredient": "salt",
+      "role": "seasoning",
+      "normalized": "salt",
+      "resolvedTo": "salt",
+      "engineRole": "seasoning",
+      "candidates": 159,
+      "usedFallback": false,
+      "latencyMs": 1173,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "caper",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "mustard",
+          "score": 38,
+          "relevant": false
+        },
+        {
+          "name": "basil",
+          "score": 37,
+          "relevant": false
+        },
+        {
+          "name": "spice",
+          "score": 34,
+          "relevant": false
+        },
+        {
+          "name": "rosemary",
+          "score": 34,
+          "relevant": false
+        },
+        {
+          "name": "vinegar",
+          "score": 33,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "caper",
+          "score": 70,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "mustard",
+          "score": 38,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": [
+              "calories",
+              "fat"
+            ]
+          }
+        },
+        {
+          "name": "basil",
+          "score": 37,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "ketchup",
+      "role": "seasoning",
+      "normalized": "ketchup",
+      "resolvedTo": "catsup",
+      "engineRole": "other",
+      "candidates": 325,
+      "usedFallback": false,
+      "latencyMs": 1171,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "tomato product",
+          "score": 78,
+          "relevant": false
+        },
+        {
+          "name": "tomatoe",
+          "score": 78,
+          "relevant": false
+        },
+        {
+          "name": "tomato",
+          "score": 78,
+          "relevant": false
+        },
+        {
+          "name": "nut",
+          "score": 78,
+          "relevant": false
+        },
+        {
+          "name": "pepper",
+          "score": 78,
+          "relevant": false
+        },
+        {
+          "name": "onion",
+          "score": 78,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "tomato product",
+          "score": 78,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "tomatoe",
+          "score": 78,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "tomato",
+          "score": 78,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "eggs",
+      "role": "other",
+      "normalized": "egg",
+      "resolvedTo": "egg",
+      "engineRole": "other",
+      "candidates": 182,
+      "usedFallback": false,
+      "latencyMs": 1040,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "chicken",
+          "score": 72,
+          "relevant": false
+        },
+        {
+          "name": "pork",
+          "score": 71,
+          "relevant": false
+        },
+        {
+          "name": "tofu",
+          "score": 70,
+          "relevant": true
+        },
+        {
+          "name": "egg substitute",
+          "score": 69,
+          "relevant": true
+        },
+        {
+          "name": "cereal",
+          "score": 69,
+          "relevant": false
+        },
+        {
+          "name": "tomatoe",
+          "score": 68,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "chicken",
+          "score": 72,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "pork",
+          "score": 71,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "tofu",
+          "score": 70,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 0.3333333333333333,
+      "ndcg5": 0.3156484524795145
+    },
+    {
+      "ingredient": "potato chips",
+      "role": "other",
+      "normalized": "potato chip",
+      "resolvedTo": "snack",
+      "engineRole": "other",
+      "candidates": 221,
+      "usedFallback": false,
+      "latencyMs": 1210,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "pork",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "wheat germ",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "pheasant",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "incaparina",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "pretzel",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "fish",
+          "score": 75,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "pork",
+          "score": 76,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "wheat germ",
+          "score": 76,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "pheasant",
+          "score": 76,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    }
+  ]
+}
