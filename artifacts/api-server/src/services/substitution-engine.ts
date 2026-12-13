@@ -9,6 +9,8 @@ import { eq, sql } from "drizzle-orm";
 import { normalizeIngredient } from "./normalizer";
 import {
   type NutritionRow,
+  type ScoringWeights,
+  DEFAULT_SCORING_WEIGHTS,
   scoreSubstitute,
   healthImprovementScore,
 } from "./ml-engine";
@@ -300,11 +302,45 @@ function adjustRoleScore(
   return Math.round(score);
 }
 
+/**
+ * Knobs for the eval harness (`pnpm eval`). Production always uses the defaults,
+ * so the API behaves exactly as before these options existed.
+ */
+export interface RankOptions {
+  weights?: Readonly<ScoringWeights>;
+  useFeedback?: boolean;      // false = skip the feedback lookup (rating treated as unknown)
+  useFlavor?: boolean;        // false = flavor similarity treated as 0
+  allowLlmFallback?: boolean; // false = never call the paid LLM; use the placeholder instead
+}
+
+/** Extra facts about one ranking run, used only by the eval harness. */
+export interface RankDiagnostics {
+  originalName: string | null; // DB ingredient the query resolved to (null = not found)
+  origRole: string;
+  origNutrition: NutritionRow;
+  candidateCount: number;      // candidates considered before filtering
+  usedFallback: boolean;       // no candidate survived ranking, so the fallback path ran
+  subRoles: Record<string, string>; // substitute name (lowercase) -> inferred role
+}
+
 async function findSubstitutes(origName: string): Promise<ScoredSubstitute[]> {
+  return (await rankSubstitutes(origName)).substitutes;
+}
+
+async function rankSubstitutes(
+  origName: string,
+  opts: RankOptions = {},
+): Promise<{ substitutes: ScoredSubstitute[]; diagnostics: RankDiagnostics }> {
+  const weights = opts.weights ?? DEFAULT_SCORING_WEIGHTS;
+  const useFeedback = opts.useFeedback ?? true;
+  const useFlavor = opts.useFlavor ?? true;
+  const allowLlmFallback = opts.allowLlmFallback ?? true;
+
   const database = getDbOrThrow();
   const original = await resolveIngredient(origName);
   const origNut = toNutrition(original);
   const origRole = inferRole(origName, original?.category);
+  const subRoles: Record<string, string> = {};
 
   const directRows = await database
     .select({
@@ -384,9 +420,10 @@ async function findSubstitutes(origName: string): Promise<ScoredSubstitute[]> {
     const healthScore = healthImprovementScore(origNut, subNut);
     if (healthScore < 0.35 && meta.isDirect && origRole !== subRole) continue;
 
-    const fbRating = await getFeedbackRating(origName, resolved.name);
-    const flavorSim = await flavorSimilarity(origName, resolved.name);
+    const fbRating = useFeedback ? await getFeedbackRating(origName, resolved.name) : null;
+    const flavorSim = useFlavor ? await flavorSimilarity(origName, resolved.name) : 0;
     const baseScore = scoreSubstitute({
+      weights,
       origNut,
       subNut,
       origRole,
@@ -424,14 +461,24 @@ async function findSubstitutes(origName: string): Promise<ScoredSubstitute[]> {
     const existing = scoredByName.get(candidate.name.toLowerCase());
     if (!existing || candidate.score > existing.score) {
       scoredByName.set(candidate.name.toLowerCase(), candidate);
+      subRoles[candidate.name.toLowerCase()] = subRole;
     }
   }
 
   const scored = Array.from(scoredByName.values());
   scored.sort((a, b) => b.score - a.score);
 
+  const diagnostics: RankDiagnostics = {
+    originalName: original?.name ?? null,
+    origRole,
+    origNutrition: origNut,
+    candidateCount: candidateTerms.size,
+    usedFallback: scored.length === 0,
+    subRoles,
+  };
+
   if (scored.length === 0) {
-    const geminiResult = await generateFallbackSubstitute(origName);
+    const geminiResult = allowLlmFallback ? await generateFallbackSubstitute(origName) : null;
     if (geminiResult && (geminiResult as any).nonFood) {
       scored.push({
         name: `__invalid__`,
@@ -441,7 +488,7 @@ async function findSubstitutes(origName: string): Promise<ScoredSubstitute[]> {
         improvements: [],
         nutrition: {},
       });
-      return scored;
+      return { substitutes: scored, diagnostics };
     }
     if (geminiResult) {
       const normalizedSub = await normalizeIngredient(geminiResult.name);
@@ -490,7 +537,7 @@ async function findSubstitutes(origName: string): Promise<ScoredSubstitute[]> {
     }
   }
 
-  return scored.slice(0, 6);
+  return { substitutes: scored.slice(0, 6), diagnostics };
 }
 
 export async function analyzeRecipe(recipeText: string): Promise<RecipeAnalysisResult> {
@@ -560,6 +607,29 @@ export async function analyzeRecipe(recipeText: string): Promise<RecipeAnalysisR
 export async function getSubstitutesForIngredient(rawName: string): Promise<ScoredSubstitute[]> {
   const normalized = await normalizeIngredient(rawName);
   return findSubstitutes(normalized);
+}
+
+/** For the eval harness: is this DB session read-only, and which Neon branch is it on? */
+export async function getDbSessionInfo(): Promise<{ readOnly: boolean; neonBranch: string | null }> {
+  const database = getDbOrThrow();
+  const result = await database.execute(
+    sql`SELECT current_setting('default_transaction_read_only') AS ro, current_setting('neon.branch_id', true) AS branch`,
+  );
+  const row = result.rows[0] as { ro?: string; branch?: string | null } | undefined;
+  return { readOnly: row?.ro === "on", neonBranch: row?.branch || null };
+}
+
+/**
+ * Same path as one ingredient of /analyze-recipe (normalize, then rank), plus
+ * diagnostics. Used by the eval harness so it scores the real pipeline, not a copy.
+ */
+export async function rankIngredientForEval(
+  rawName: string,
+  opts: RankOptions = {},
+): Promise<{ normalized: string; substitutes: ScoredSubstitute[]; diagnostics: RankDiagnostics }> {
+  const normalized = await normalizeIngredient(rawName);
+  const { substitutes, diagnostics } = await rankSubstitutes(normalized, opts);
+  return { normalized, substitutes, diagnostics };
 }
 
 function zeroNutrition() {
