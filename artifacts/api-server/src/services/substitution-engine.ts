@@ -1,3 +1,4 @@
+import { logger } from "../lib/logger";
 import {
   db,
   ingredientsTable,
@@ -359,6 +360,14 @@ export interface RankOptions {
   useFeedback?: boolean;      // false = skip the feedback lookup (rating treated as unknown)
   useFlavor?: boolean;        // false = flavor similarity treated as 0
   allowLlmFallback?: boolean; // false = never call the paid LLM; use the placeholder instead
+  timings?: StageTimings;     // if given, milliseconds per pipeline stage are added here
+}
+
+/** Milliseconds per pipeline stage (normalize, candidates, score, explain, fallback). */
+export type StageTimings = Record<string, number>;
+
+function addStage(timings: StageTimings | undefined, stage: string, ms: number) {
+  if (timings) timings[stage] = (timings[stage] ?? 0) + ms;
 }
 
 /** Extra facts about one ranking run, used only by the eval harness. */
@@ -383,6 +392,8 @@ async function rankSubstitutes(
   const useFeedback = opts.useFeedback ?? true;
   const useFlavor = opts.useFlavor ?? true;
   const allowLlmFallback = opts.allowLlmFallback ?? true;
+  const timings = opts.timings;
+  const candidatesStart = performance.now();
 
   const database = getDbOrThrow();
   const original = await resolveIngredient(origName);
@@ -437,6 +448,10 @@ async function rankSubstitutes(
   }
 
   const feedbackRatings = useFeedback ? await getFeedbackRatings(origName) : new Map<string, number>();
+  addStage(timings, "candidates", performance.now() - candidatesStart);
+
+  const scoreStart = performance.now();
+  let explainMs = 0;
   const scoredByName = new Map<string, ScoredSubstitute>();
   for (const [term, meta] of candidateTerms.entries()) {
     if (!isLikelySingleIngredientLabel(term)) continue;
@@ -487,6 +502,7 @@ async function rankSubstitutes(
     });
     const score = adjustRoleScore(baseScore, origRole, subRole, resolved.name, origNut, subNut);
 
+    const explainStart = performance.now();
     const explanation = generateExplanation(
       origName,
       resolved.name,
@@ -497,6 +513,7 @@ async function rankSubstitutes(
       flavorSim,
     );
     const comparison = generateNutritionalComparison(origName, resolved.name, origNut, subNut);
+    explainMs += performance.now() - explainStart;
 
     const candidate: ScoredSubstitute = {
       name: resolved.name,
@@ -517,6 +534,8 @@ async function rankSubstitutes(
 
   const scored = Array.from(scoredByName.values());
   scored.sort((a, b) => b.score - a.score);
+  addStage(timings, "score", performance.now() - scoreStart - explainMs);
+  addStage(timings, "explain", explainMs);
 
   const diagnostics: RankDiagnostics = {
     originalName: original?.name ?? null,
@@ -528,7 +547,9 @@ async function rankSubstitutes(
   };
 
   if (scored.length === 0) {
+    const fallbackStart = performance.now();
     const geminiResult = allowLlmFallback ? await generateFallbackSubstitute(origName) : null;
+    addStage(timings, "fallback", performance.now() - fallbackStart);
     if (geminiResult && (geminiResult as any).nonFood) {
       scored.push({
         name: `__invalid__`,
@@ -590,13 +611,19 @@ async function rankSubstitutes(
   return { substitutes: scored.slice(0, 6), diagnostics };
 }
 
-export async function analyzeRecipe(recipeText: string): Promise<RecipeAnalysisResult> {
+/**
+ * @param timings optional; if given, milliseconds per pipeline stage (summed over all
+ *   ingredients) are added to it, so the route can log them. The response is unchanged.
+ */
+export async function analyzeRecipe(recipeText: string, timings?: StageTimings): Promise<RecipeAnalysisResult> {
   const rawIngredients = parseIngredients(recipeText);
   if (rawIngredients.length === 0) {
     throw new Error("Could not parse any ingredients from the recipe text.");
   }
 
+  const normalizeStart = performance.now();
   const normalizedIngredients = await Promise.all(rawIngredients.map((raw) => normalizeIngredient(raw)));
+  addStage(timings, "normalize", performance.now() - normalizeStart);
   let originalTotal = zeroNutrition();
   let substitutedTotal = zeroNutrition();
   const results: IngredientAnalysis[] = [];
@@ -609,7 +636,7 @@ export async function analyzeRecipe(recipeText: string): Promise<RecipeAnalysisR
       const original = await resolveIngredient(normalized);
       const origNut = toNutrition(original);
 
-      const substitutes = await findSubstitutes(normalized);
+      const { substitutes } = await rankSubstitutes(normalized, { timings });
       const isInvalid = substitutes.length > 0 && substitutes[0].name === "__invalid__";
       const hasSubstitutes = substitutes.length > 0 && !substitutes[0].name.startsWith("Any ") && !isInvalid;
 
@@ -634,7 +661,7 @@ export async function analyzeRecipe(recipeText: string): Promise<RecipeAnalysisR
         ...(isInvalid ? { isInvalid: true } : {}),
       });
     } catch (err) {
-      console.error("analyzeRecipe ingredient failure", { raw, normalized, err });
+      logger.error({ err, ingredient: raw, normalized }, "analyzeRecipe ingredient failure");
       results.push({
         name: raw,
         normalizedName: normalized !== raw ? normalized : undefined,
