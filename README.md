@@ -196,9 +196,6 @@ end we removed OTP and use direct name/email/password signup, which removed an e
 point from the most important flow. Lesson: check the hosting platform's network policy before
 picking a protocol.
 
-## Team
-
-Built by Team 12 for a Software Engineering course: **Moneesh**, **Pranav Parimi**, **Nitesh N**.
 
 ## Disclaimer
 
