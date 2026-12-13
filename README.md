@@ -110,7 +110,8 @@ docs/                   progress checklist, eval results (from Phase 1)
 
 | Method & path | Auth | Purpose |
 |---|---|---|
-| `GET /api/healthz` | – | Health check |
+| `GET /api/healthz` | – | Health check; also reports whether the database answers (503 if not) |
+| `GET /metrics` | Bearer `METRICS_TOKEN` (off in production without one) | Prometheus metrics: request latency, pipeline stages, LLM fallbacks/errors, brand-cache hits |
 | `POST /api/analyze-recipe` | – | Parse a recipe and return ranked substitutes + nutrition totals |
 | `GET /api/ingredients` | – | List ingredients |
 | `GET /api/ingredients/:name/substitutes` | – | Substitutes for one ingredient |
@@ -160,7 +161,16 @@ Other commands:
 ```bash
 pnpm run typecheck   # typecheck every package
 pnpm run build       # typecheck + build everything
+pnpm eval            # score ranking quality on the labelled set (see docs/EVAL.md)
+pnpm eval:compare <before.json> <after.json>   # diff two saved eval runs item by item
 ```
+
+**Observability.** The API writes one JSON log line per request (request id, route, status,
+duration; secrets redacted), plus one line per `/analyze-recipe` call with the time spent in each
+pipeline stage. Send an `X-Request-Id` header to trace a request; the response echoes it.
+`GET /metrics` serves Prometheus metrics; in production it is off unless `METRICS_TOKEN` is set, and then needs that Bearer token.
+Calls to OpenFoodFacts and the LLM have timeouts and one retry, and fail soft: no brand picks or no
+AI suggestion, never a failed request.
 
 ## Roadmap
 

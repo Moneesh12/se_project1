@@ -1,3 +1,4 @@
+import { logger } from "../lib/logger";
 import {
   db,
   ingredientsTable,
@@ -68,13 +69,65 @@ interface JoinedIngredient {
 
 const resolvedIngredientCache = new Map<string, JoinedIngredient | null>();
 
+/**
+ * The whole ingredients table joined with nutrition, loaded in ONE query and kept
+ * in memory. It is small (~1k rows), and looking candidates up here instead of one
+ * SQL query per candidate removed hundreds of DB round trips per ingredient.
+ * Rows keep the order the DB returned them in, because ties in ranking are broken
+ * by that order and results must stay identical to the per-query version.
+ */
+let catalogPromise: Promise<JoinedIngredient[]> | null = null;
+
 function getDbOrThrow() {
   if (!db) throw new Error("Database unavailable");
   return db;
 }
 
+function loadCatalog(): Promise<JoinedIngredient[]> {
+  if (!catalogPromise) {
+    const database = getDbOrThrow();
+    catalogPromise = database
+      .select({
+        name: ingredientsTable.name,
+        canonicalName: ingredientsTable.canonicalName,
+        category: ingredientsTable.category,
+        functionalRole: ingredientsTable.functionalRole,
+        ingredientId: ingredientsTable.id,
+        calories: nutritionTable.calories,
+        protein: nutritionTable.protein,
+        carbs: nutritionTable.carbs,
+        fat: nutritionTable.fat,
+        sugar: nutritionTable.sugar,
+        sodium: nutritionTable.sodium,
+      })
+      .from(ingredientsTable)
+      .leftJoin(nutritionTable, eq(nutritionTable.ingredientId, ingredientsTable.id))
+      .then((rows) => rows as JoinedIngredient[])
+      .catch((err) => {
+        catalogPromise = null; // let the next request retry
+        throw err;
+      });
+  }
+  return catalogPromise;
+}
+
+/** Load the catalog at startup so the first request doesn't pay for it. */
+export async function warmSubstitutionCaches(): Promise<number> {
+  return (await loadCatalog()).length;
+}
+
 export function invalidateSubstitutionCaches() {
   resolvedIngredientCache.clear();
+  catalogPromise = null;
+}
+
+/** SQL `LIKE '%key%'` in JS: `%` matches any run of characters and `_` any one character. */
+function likeContains(text: string, key: string): boolean {
+  const pattern = key
+    .split("")
+    .map((ch) => (ch === "%" ? ".*" : ch === "_" ? "." : ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")))
+    .join("");
+  return new RegExp(pattern, "s").test(text);
 }
 
 export function parseIngredients(recipeText: string): string[] {
@@ -174,35 +227,22 @@ function toNutrition(row: JoinedIngredient | null | undefined): NutritionRow {
 }
 
 async function resolveIngredient(term: string): Promise<JoinedIngredient | null> {
-  const database = getDbOrThrow();
   const key = normalizeSearchTerm(term);
   if (!key) return null;
   if (resolvedIngredientCache.has(key)) return resolvedIngredientCache.get(key) ?? null;
 
-  const likeKey = `%${key}%`;
-  const rows = await database
-    .select({
-      name: ingredientsTable.name,
-      canonicalName: ingredientsTable.canonicalName,
-      category: ingredientsTable.category,
-      functionalRole: ingredientsTable.functionalRole,
-      ingredientId: ingredientsTable.id,
-      calories: nutritionTable.calories,
-      protein: nutritionTable.protein,
-      carbs: nutritionTable.carbs,
-      fat: nutritionTable.fat,
-      sugar: nutritionTable.sugar,
-      sodium: nutritionTable.sodium,
-    })
-    .from(ingredientsTable)
-    .leftJoin(nutritionTable, eq(nutritionTable.ingredientId, ingredientsTable.id))
-    .where(
-      sql`lower(${ingredientsTable.name}) = ${key}
-          OR lower(coalesce(${ingredientsTable.canonicalName}, '')) = ${key}
-          OR lower(${ingredientsTable.name}) LIKE ${likeKey}
-          OR lower(coalesce(${ingredientsTable.canonicalName}, '')) LIKE ${likeKey}`
-    )
-    .limit(250);
+  // Same rule the old per-term SQL query used: exact or substring match on the name
+  // or canonical name, first 250 matches, then the best lexical score wins.
+  const catalog = await loadCatalog();
+  const rows: JoinedIngredient[] = [];
+  for (const row of catalog) {
+    const name = row.name.toLowerCase();
+    const canonical = (row.canonicalName ?? "").toLowerCase();
+    if (name === key || canonical === key || likeContains(name, key) || likeContains(canonical, key)) {
+      rows.push(row);
+      if (rows.length === 250) break;
+    }
+  }
 
   if (rows.length === 0) {
     resolvedIngredientCache.set(key, null);
@@ -217,21 +257,30 @@ async function resolveIngredient(term: string): Promise<JoinedIngredient | null>
   return best;
 }
 
-async function getFeedbackRating(ingredient: string, substitute: string): Promise<number | null> {
-  if (!db) return null;
+/**
+ * Average rating per substitute for one ingredient, in ONE grouped query
+ * (it used to be one query per candidate). Keys are lowercased substitute names.
+ * On any error the ranking carries on without feedback, as before.
+ */
+async function getFeedbackRatings(ingredient: string): Promise<Map<string, number>> {
+  const ratings = new Map<string, number>();
+  if (!db) return ratings;
   try {
     const rows = await db
-      .select({ avgRating: sql<number>`AVG(${feedbackTable.rating})` })
+      .select({
+        substitute: sql<string>`lower(${feedbackTable.substitute})`,
+        avgRating: sql<number>`AVG(${feedbackTable.rating})`,
+      })
       .from(feedbackTable)
-      .where(
-        sql`lower(${feedbackTable.ingredient}) = lower(${ingredient})
-            AND lower(${feedbackTable.substitute}) = lower(${substitute})`
-      );
-    const value = rows[0]?.avgRating;
-    return value !== null && value !== undefined ? Number(value) : null;
+      .where(sql`lower(${feedbackTable.ingredient}) = lower(${ingredient})`)
+      .groupBy(sql`lower(${feedbackTable.substitute})`);
+    for (const row of rows) {
+      if (row.avgRating !== null && row.avgRating !== undefined) ratings.set(row.substitute, Number(row.avgRating));
+    }
   } catch {
-    return null;
+    // feedback is optional
   }
+  return ratings;
 }
 
 function roleCompatible(origRole: string, subRole: string): boolean {
@@ -311,6 +360,14 @@ export interface RankOptions {
   useFeedback?: boolean;      // false = skip the feedback lookup (rating treated as unknown)
   useFlavor?: boolean;        // false = flavor similarity treated as 0
   allowLlmFallback?: boolean; // false = never call the paid LLM; use the placeholder instead
+  timings?: StageTimings;     // if given, milliseconds per pipeline stage are added here
+}
+
+/** Milliseconds per pipeline stage (normalize, candidates, score, explain, fallback). */
+export type StageTimings = Record<string, number>;
+
+function addStage(timings: StageTimings | undefined, stage: string, ms: number) {
+  if (timings) timings[stage] = (timings[stage] ?? 0) + ms;
 }
 
 /** Extra facts about one ranking run, used only by the eval harness. */
@@ -335,6 +392,8 @@ async function rankSubstitutes(
   const useFeedback = opts.useFeedback ?? true;
   const useFlavor = opts.useFlavor ?? true;
   const allowLlmFallback = opts.allowLlmFallback ?? true;
+  const timings = opts.timings;
+  const candidatesStart = performance.now();
 
   const database = getDbOrThrow();
   const original = await resolveIngredient(origName);
@@ -365,16 +424,17 @@ async function rankSubstitutes(
   }
 
   if (original) {
-    const neighborRows = await database
-      .select({
-        name: ingredientsTable.name,
-      })
-      .from(ingredientsTable)
-      .where(
-        sql`${ingredientsTable.category} = ${original.category}
-            OR ${ingredientsTable.functionalRole} = ${original.functionalRole}`
-      )
-      .limit(250);
+    // Same rule as the old SQL: same category, or same (non-null) functional role; first 250.
+    const catalog = await loadCatalog();
+    const neighborRows: JoinedIngredient[] = [];
+    for (const row of catalog) {
+      const sameCategory = row.category === original.category;
+      const sameRole = row.functionalRole !== null && row.functionalRole === original.functionalRole;
+      if (sameCategory || sameRole) {
+        neighborRows.push(row);
+        if (neighborRows.length === 250) break;
+      }
+    }
     for (const row of neighborRows) {
       const t = normalizeSearchTerm(row.name);
       if (!t || t === normalizeSearchTerm(origName)) continue;
@@ -387,6 +447,11 @@ async function rankSubstitutes(
     }
   }
 
+  const feedbackRatings = useFeedback ? await getFeedbackRatings(origName) : new Map<string, number>();
+  addStage(timings, "candidates", performance.now() - candidatesStart);
+
+  const scoreStart = performance.now();
+  let explainMs = 0;
   const scoredByName = new Map<string, ScoredSubstitute>();
   for (const [term, meta] of candidateTerms.entries()) {
     if (!isLikelySingleIngredientLabel(term)) continue;
@@ -420,7 +485,7 @@ async function rankSubstitutes(
     const healthScore = healthImprovementScore(origNut, subNut);
     if (healthScore < 0.35 && meta.isDirect && origRole !== subRole) continue;
 
-    const fbRating = useFeedback ? await getFeedbackRating(origName, resolved.name) : null;
+    const fbRating = feedbackRatings.get(resolved.name.toLowerCase()) ?? null;
     const flavorSim = useFlavor ? await flavorSimilarity(origName, resolved.name) : 0;
     const baseScore = scoreSubstitute({
       weights,
@@ -437,6 +502,7 @@ async function rankSubstitutes(
     });
     const score = adjustRoleScore(baseScore, origRole, subRole, resolved.name, origNut, subNut);
 
+    const explainStart = performance.now();
     const explanation = generateExplanation(
       origName,
       resolved.name,
@@ -447,6 +513,7 @@ async function rankSubstitutes(
       flavorSim,
     );
     const comparison = generateNutritionalComparison(origName, resolved.name, origNut, subNut);
+    explainMs += performance.now() - explainStart;
 
     const candidate: ScoredSubstitute = {
       name: resolved.name,
@@ -467,6 +534,8 @@ async function rankSubstitutes(
 
   const scored = Array.from(scoredByName.values());
   scored.sort((a, b) => b.score - a.score);
+  addStage(timings, "score", performance.now() - scoreStart - explainMs);
+  addStage(timings, "explain", explainMs);
 
   const diagnostics: RankDiagnostics = {
     originalName: original?.name ?? null,
@@ -478,7 +547,9 @@ async function rankSubstitutes(
   };
 
   if (scored.length === 0) {
+    const fallbackStart = performance.now();
     const geminiResult = allowLlmFallback ? await generateFallbackSubstitute(origName) : null;
+    addStage(timings, "fallback", performance.now() - fallbackStart);
     if (geminiResult && (geminiResult as any).nonFood) {
       scored.push({
         name: `__invalid__`,
@@ -540,13 +611,19 @@ async function rankSubstitutes(
   return { substitutes: scored.slice(0, 6), diagnostics };
 }
 
-export async function analyzeRecipe(recipeText: string): Promise<RecipeAnalysisResult> {
+/**
+ * @param timings optional; if given, milliseconds per pipeline stage (summed over all
+ *   ingredients) are added to it, so the route can log them. The response is unchanged.
+ */
+export async function analyzeRecipe(recipeText: string, timings?: StageTimings): Promise<RecipeAnalysisResult> {
   const rawIngredients = parseIngredients(recipeText);
   if (rawIngredients.length === 0) {
     throw new Error("Could not parse any ingredients from the recipe text.");
   }
 
+  const normalizeStart = performance.now();
   const normalizedIngredients = await Promise.all(rawIngredients.map((raw) => normalizeIngredient(raw)));
+  addStage(timings, "normalize", performance.now() - normalizeStart);
   let originalTotal = zeroNutrition();
   let substitutedTotal = zeroNutrition();
   const results: IngredientAnalysis[] = [];
@@ -559,7 +636,7 @@ export async function analyzeRecipe(recipeText: string): Promise<RecipeAnalysisR
       const original = await resolveIngredient(normalized);
       const origNut = toNutrition(original);
 
-      const substitutes = await findSubstitutes(normalized);
+      const { substitutes } = await rankSubstitutes(normalized, { timings });
       const isInvalid = substitutes.length > 0 && substitutes[0].name === "__invalid__";
       const hasSubstitutes = substitutes.length > 0 && !substitutes[0].name.startsWith("Any ") && !isInvalid;
 
@@ -584,7 +661,7 @@ export async function analyzeRecipe(recipeText: string): Promise<RecipeAnalysisR
         ...(isInvalid ? { isInvalid: true } : {}),
       });
     } catch (err) {
-      console.error("analyzeRecipe ingredient failure", { raw, normalized, err });
+      logger.error({ err, ingredient: raw, normalized }, "analyzeRecipe ingredient failure");
       results.push({
         name: raw,
         normalizedName: normalized !== raw ? normalized : undefined,

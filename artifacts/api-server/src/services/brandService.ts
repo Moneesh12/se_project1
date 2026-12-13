@@ -1,3 +1,6 @@
+import { logger } from "../lib/logger";
+import { brandCacheLookups, externalCallDuration } from "../lib/metrics";
+import { HttpStatusError, isTransientError, withTimeoutAndRetry } from "../lib/retry";
 import { db, brandCacheTable } from "@workspace/db";
 import { eq, sql } from "drizzle-orm";
 import { isBrandedCategory } from "../utils/isBrandedCategory";
@@ -6,6 +9,9 @@ import { rankBrands, type RankedProduct, type OpenFoodFactsProduct } from "../ut
 const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const CACHE_VERSION = "v2";
 const FETCH_TIMEOUT_MS = 5000;
+// Total time for one brand lookup (both country searches, retries included). Same
+// worst case as before retries were added, so a down OpenFoodFacts can't slow us more.
+const LOOKUP_BUDGET_MS = 10_000;
 const MIN_RESULTS = 3;
 
 export interface BrandResult {
@@ -60,7 +66,8 @@ function productMatchesQuery(product: OpenFoodFactsProduct, query: string): bool
 
 async function fetchOpenFoodFacts(
   query: string,
-  country: "in" | "world"
+  country: "in" | "world",
+  deadlineAt: number,
 ): Promise<OpenFoodFactsProduct[]> {
   const baseUrl =
     country === "in"
@@ -69,18 +76,25 @@ async function fetchOpenFoodFacts(
 
   const url = `${baseUrl}/cgi/search.pl?search_terms=${encodeURIComponent(query)}&json=1&page_size=20&sort_by=popularity`;
 
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
-
+  // Timeout per attempt, one retry on timeouts / network errors / 5xx. On failure we
+  // return no products, so the user still gets substitutes, just without brand picks.
+  const end = externalCallDuration.startTimer({ service: "openfoodfacts" });
   try {
-    const response = await fetch(url, { signal: controller.signal });
-    if (!response.ok) return [];
-    const data = await response.json() as { products?: OpenFoodFactsProduct[] };
-    return (data.products ?? []).filter((p) => productMatchesQuery(p, query));
-  } catch {
+    const products = await withTimeoutAndRetry(
+      async (signal) => {
+        const response = await fetch(url, { signal });
+        if (!response.ok) throw new HttpStatusError(response.status);
+        const data = (await response.json()) as { products?: OpenFoodFactsProduct[] };
+        return data.products ?? [];
+      },
+      { timeoutMs: FETCH_TIMEOUT_MS, retries: 1, isRetryable: isTransientError, deadlineAt },
+    );
+    end({ outcome: "success" });
+    return products.filter((p) => productMatchesQuery(p, query));
+  } catch (err) {
+    end({ outcome: "error" });
+    logger.warn({ err: err instanceof Error ? err.message : String(err), query, country }, "OpenFoodFacts lookup failed");
     return [];
-  } finally {
-    clearTimeout(timeoutId);
   }
 }
 
@@ -165,15 +179,17 @@ export async function getBrandRecommendations(
   const searchKey = substituteName.toLowerCase().trim();
 
   const cached = await getCached(searchKey);
+  brandCacheLookups.inc({ result: cached ? "hit" : "miss" });
   if (cached) {
     return { ...result, brandable: true, ...cached };
   }
 
-  let products = await fetchOpenFoodFacts(searchKey, "in");
+  const deadlineAt = Date.now() + LOOKUP_BUDGET_MS;
+  let products = await fetchOpenFoodFacts(searchKey, "in", deadlineAt);
 
   let source = "india";
   if (products.length < MIN_RESULTS) {
-    const globalProducts = await fetchOpenFoodFacts(searchKey, "world");
+    const globalProducts = await fetchOpenFoodFacts(searchKey, "world", deadlineAt);
     const existingIds = new Set(products.map((p) => p.product_name));
     const deduped = globalProducts.filter((p) => !existingIds.has(p.product_name));
     products = [...products, ...deduped];

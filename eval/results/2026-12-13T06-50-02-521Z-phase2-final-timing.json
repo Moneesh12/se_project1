@@ -1,0 +1,959 @@
+{
+  "label": "phase2-final-timing",
+  "mode": "baseline",
+  "ranAt": "2026-12-13T06:50:02.522Z",
+  "neonBranch": "br-icy-meadow-aqivcqxc",
+  "weights": {
+    "health": 0.35,
+    "nutrition": 0.35,
+    "flavor": 0.1,
+    "feedback": 0.2,
+    "directBonus": 0.05,
+    "roleBonus": 0.03,
+    "flavorBonus": 0.03
+  },
+  "summary": {
+    "items": 12,
+    "hitAt3": 0.25,
+    "mrr": 0.17361111111111113,
+    "ndcgAt5": 0.10839876501242916,
+    "badSwapRate": 0.5357142857142857,
+    "badSwapReasons": {
+      "unacceptable": 14,
+      "role_change": 1
+    },
+    "nutritionWinRate": 0.39285714285714285,
+    "nutritionUnknown": 12,
+    "healthyAndSensibleRate": 0.21428571428571427,
+    "itemsWithNutritionWin": 0.4166666666666667,
+    "coverage": 0.8333333333333334,
+    "llmFallbackRate": 0.16666666666666666,
+    "resolvedRate": 0.5,
+    "timed": true,
+    "latencyP50Ms": 1124,
+    "latencyP95Ms": 1675,
+    "dbQueriesP50": 3,
+    "dbQueriesP95": 3,
+    "dbQueriesTotal": 36,
+    "hitAt3ByRole": {
+      "sweetener": {
+        "items": 2,
+        "hitAt3": 0.5
+      },
+      "dairy": {
+        "items": 2,
+        "hitAt3": 0.5
+      },
+      "fat": {
+        "items": 2,
+        "hitAt3": 0
+      },
+      "thickener": {
+        "items": 2,
+        "hitAt3": 0
+      },
+      "seasoning": {
+        "items": 2,
+        "hitAt3": 0.5
+      },
+      "other": {
+        "items": 2,
+        "hitAt3": 0
+      }
+    }
+  },
+  "perItem": [
+    {
+      "ingredient": "sugar",
+      "role": "sweetener",
+      "normalized": "sugar",
+      "resolvedTo": "sugar",
+      "engineRole": "sweetener",
+      "candidates": 388,
+      "usedFallback": false,
+      "latencyMs": 1675,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "stevia",
+          "score": 100,
+          "relevant": true
+        }
+      ],
+      "top3": [
+        {
+          "name": "stevia",
+          "score": 100,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.3391602052736161
+    },
+    {
+      "ingredient": "maple syrup",
+      "role": "sweetener",
+      "normalized": "apple syrup",
+      "resolvedTo": null,
+      "engineRole": "sweetener",
+      "candidates": 0,
+      "usedFallback": true,
+      "latencyMs": 700,
+      "dbQueries": 3,
+      "top": [],
+      "top3": [],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "whole milk",
+      "role": "dairy",
+      "normalized": "milk",
+      "resolvedTo": "milk",
+      "engineRole": "dairy",
+      "candidates": 187,
+      "usedFallback": false,
+      "latencyMs": 1204,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "milk substitute",
+          "score": 100,
+          "relevant": false
+        },
+        {
+          "name": "rice milk",
+          "score": 84,
+          "relevant": true
+        },
+        {
+          "name": "almond milk",
+          "score": 84,
+          "relevant": true
+        },
+        {
+          "name": "coconut milk",
+          "score": 84,
+          "relevant": false
+        },
+        {
+          "name": "soymilk",
+          "score": 84,
+          "relevant": true
+        },
+        {
+          "name": "kefir",
+          "score": 83,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "milk substitute",
+          "score": 100,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "rice milk",
+          "score": 84,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "almond milk",
+          "score": 84,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 0.5,
+      "ndcg5": 0.5147714448836774
+    },
+    {
+      "ingredient": "cheddar cheese",
+      "role": "dairy",
+      "normalized": "cheddar cheese",
+      "resolvedTo": null,
+      "engineRole": "other",
+      "candidates": 64,
+      "usedFallback": false,
+      "latencyMs": 885,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "meat extender",
+          "score": 32,
+          "relevant": false
+        },
+        {
+          "name": "garlic",
+          "score": 32,
+          "relevant": false
+        },
+        {
+          "name": "beef",
+          "score": 31,
+          "relevant": false
+        },
+        {
+          "name": "cheese sauce",
+          "score": 29,
+          "relevant": false
+        },
+        {
+          "name": "bacon",
+          "score": 28,
+          "relevant": false
+        },
+        {
+          "name": "fat",
+          "score": 28,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "meat extender",
+          "score": 32,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
+        },
+        {
+          "name": "garlic",
+          "score": 32,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
+        },
+        {
+          "name": "beef",
+          "score": 31,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "butter",
+      "role": "fat",
+      "normalized": "butter",
+      "resolvedTo": "butter",
+      "engineRole": "fat",
+      "candidates": 193,
+      "usedFallback": false,
+      "latencyMs": 1220,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "oil",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "lard",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "vegetable oil",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "sour cream",
+          "score": 66,
+          "relevant": false
+        },
+        {
+          "name": "cream",
+          "score": 65,
+          "relevant": false
+        },
+        {
+          "name": "shortening",
+          "score": 63,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "oil",
+          "score": 75,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": [
+              "calories",
+              "fat"
+            ]
+          }
+        },
+        {
+          "name": "lard",
+          "score": 75,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": [
+              "calories",
+              "fat"
+            ]
+          }
+        },
+        {
+          "name": "vegetable oil",
+          "score": 75,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": [
+              "calories",
+              "fat"
+            ]
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "vegetable oil",
+      "role": "fat",
+      "normalized": "olive oil",
+      "resolvedTo": null,
+      "engineRole": "fat",
+      "candidates": 142,
+      "usedFallback": false,
+      "latencyMs": 1124,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "vegetable oil",
+          "score": 40,
+          "relevant": false
+        },
+        {
+          "name": "fish oil",
+          "score": 40,
+          "relevant": false
+        },
+        {
+          "name": "lard",
+          "score": 40,
+          "relevant": false
+        },
+        {
+          "name": "butter",
+          "score": 30,
+          "relevant": false
+        },
+        {
+          "name": "shortening",
+          "score": 18,
+          "relevant": false
+        },
+        {
+          "name": "margarine-like",
+          "score": 16,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "vegetable oil",
+          "score": 40,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
+        },
+        {
+          "name": "fish oil",
+          "score": 40,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
+        },
+        {
+          "name": "lard",
+          "score": 40,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "all-purpose flour",
+      "role": "thickener",
+      "normalized": "all purpose flour",
+      "resolvedTo": null,
+      "engineRole": "thickener",
+      "candidates": 137,
+      "usedFallback": false,
+      "latencyMs": 1100,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "arrowroot",
+          "score": 33,
+          "relevant": false
+        },
+        {
+          "name": "triticale flour",
+          "score": 32,
+          "relevant": false
+        },
+        {
+          "name": "rice flour",
+          "score": 32,
+          "relevant": false
+        },
+        {
+          "name": "buckwheat flour",
+          "score": 31,
+          "relevant": true
+        },
+        {
+          "name": "oat flour",
+          "score": 31,
+          "relevant": true
+        },
+        {
+          "name": "corn flour",
+          "score": 31,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "arrowroot",
+          "score": 33,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
+        },
+        {
+          "name": "triticale flour",
+          "score": 32,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
+        },
+        {
+          "name": "rice flour",
+          "score": 32,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0.25,
+      "ndcg5": 0.27727342735504823
+    },
+    {
+      "ingredient": "white rice",
+      "role": "thickener",
+      "normalized": "rice white",
+      "resolvedTo": null,
+      "engineRole": "thickener",
+      "candidates": 4,
+      "usedFallback": true,
+      "latencyMs": 938,
+      "dbQueries": 3,
+      "top": [],
+      "top3": [],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "salt",
+      "role": "seasoning",
+      "normalized": "salt",
+      "resolvedTo": "salt",
+      "engineRole": "seasoning",
+      "candidates": 159,
+      "usedFallback": false,
+      "latencyMs": 1176,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "caper",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "seasoning mix",
+          "score": 44,
+          "relevant": false
+        },
+        {
+          "name": "soy sauce",
+          "score": 43,
+          "relevant": false
+        },
+        {
+          "name": "mustard",
+          "score": 38,
+          "relevant": false
+        },
+        {
+          "name": "basil",
+          "score": 37,
+          "relevant": false
+        },
+        {
+          "name": "rosemary",
+          "score": 34,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "caper",
+          "score": 70,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "seasoning mix",
+          "score": 44,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": [
+              "calories",
+              "sugar",
+              "fat"
+            ]
+          }
+        },
+        {
+          "name": "soy sauce",
+          "score": 43,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": [
+              "calories",
+              "sugar"
+            ]
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "ketchup",
+      "role": "seasoning",
+      "normalized": "ketchup",
+      "resolvedTo": null,
+      "engineRole": "other",
+      "candidates": 79,
+      "usedFallback": false,
+      "latencyMs": 954,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "water",
+          "score": 34,
+          "relevant": false
+        },
+        {
+          "name": "turtle",
+          "score": 33,
+          "relevant": false
+        },
+        {
+          "name": "tomato sauce",
+          "score": 32,
+          "relevant": true
+        },
+        {
+          "name": "meat extender",
+          "score": 32,
+          "relevant": false
+        },
+        {
+          "name": "tomato and vegetable juice",
+          "score": 31,
+          "relevant": false
+        },
+        {
+          "name": "turkey",
+          "score": 31,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "water",
+          "score": 34,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
+        },
+        {
+          "name": "turtle",
+          "score": 33,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
+        },
+        {
+          "name": "tomato sauce",
+          "score": 32,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": true,
+            "reduced": [],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 0.3333333333333333,
+      "ndcg5": 0.16958010263680806
+    },
+    {
+      "ingredient": "eggs",
+      "role": "other",
+      "normalized": "egg",
+      "resolvedTo": "egg custard",
+      "engineRole": "other",
+      "candidates": 390,
+      "usedFallback": false,
+      "latencyMs": 1660,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "turtle",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "vitasoy usa nasoya",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "cockle",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "garlic",
+          "score": 74,
+          "relevant": false
+        },
+        {
+          "name": "oopah",
+          "score": 74,
+          "relevant": false
+        },
+        {
+          "name": "sea cucumber",
+          "score": 74,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "turtle",
+          "score": 76,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "vitasoy usa nasoya",
+          "score": 75,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "cockle",
+          "score": 75,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "potato chips",
+      "role": "other",
+      "normalized": "potato chip",
+      "resolvedTo": "potato chip",
+      "engineRole": "other",
+      "candidates": 261,
+      "usedFallback": false,
+      "latencyMs": 1572,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "owl",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "squirrel",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "walrus",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "deer",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "chiton",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "wheat bran",
+          "score": 73,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "owl",
+          "score": 73,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "squirrel",
+          "score": 73,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "walrus",
+          "score": 73,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    }
+  ]
+}

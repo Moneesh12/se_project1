@@ -10,6 +10,8 @@
  * is unavailable.
  */
 
+import { logger } from "../lib/logger";
+import { externalCallDuration, llmErrors, llmFallbackRequests } from "../lib/metrics";
 import OpenAI from "openai";
 
 // ─── TYPES ───────────────────────────────────────────────────────────────────
@@ -44,7 +46,9 @@ export interface AiSubstituteResult {
 const NVIDIA_API_KEY = process.env["NVIDIA_API_KEY"];
 const NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1";
 const NVIDIA_MODEL = "google/gemma-3n-e2b-it";
-const TIMEOUT_MS = 30_000;
+// 15 s per attempt and one retry keeps the worst case (~30 s) the same as the old
+// single 30 s attempt, while a one-off slow or failed call now gets a second chance.
+const TIMEOUT_MS = 15_000;
 
 // ─── FUNCTIONAL CATEGORY MAPPING ─────────────────────────────────────────────
 
@@ -181,19 +185,23 @@ export async function generateFallbackSubstitute(
   ingredient: string,
 ): Promise<AiSubstituteResult | null> {
   if (!NVIDIA_API_KEY) {
-    console.log("[AI Engine] NVIDIA_API_KEY not configured — skipping AI fallback");
+    llmFallbackRequests.inc({ outcome: "skipped_no_key" });
+    logger.info("NVIDIA_API_KEY not configured; skipping AI fallback");
     return null;
   }
 
   const category = inferFunctionalCategory(ingredient);
   const prompt = buildPrompt(ingredient, category);
 
+  const end = externalCallDuration.startTimer({ service: "llm" });
   try {
     const client = new OpenAI({
       apiKey: NVIDIA_API_KEY,
       baseURL: NVIDIA_BASE_URL,
       timeout: TIMEOUT_MS,
-      maxRetries: 0,
+      // One retry. The client only retries what may be temporary: timeouts,
+      // connection errors, 408/409/429 and 5xx (never 400/401/403).
+      maxRetries: 1,
     });
 
     const result = await client.chat.completions.create({
@@ -205,31 +213,35 @@ export async function generateFallbackSubstitute(
       max_tokens: 512,
     });
 
+    end({ outcome: "success" });
+
     const content = result.choices?.[0]?.message?.content;
     if (!content) {
-      console.warn("[AI Engine] Empty response from NVIDIA API for:", ingredient);
+      llmFallbackRequests.inc({ outcome: "empty" });
+      logger.warn({ ingredient }, "Empty response from NVIDIA API");
       return null;
     }
 
     const parsed = parseAiResponse(content);
 
     if (!parsed) {
-      console.warn("[AI Engine] Failed to parse NVIDIA API response for:", ingredient);
+      llmFallbackRequests.inc({ outcome: "invalid" });
+      logger.warn({ ingredient }, "Could not parse NVIDIA API response");
       return null;
     }
 
-    console.log("[AI Engine] NVIDIA fallback generated for:", ingredient, "→", parsed.name);
+    llmFallbackRequests.inc({ outcome: parsed.nonFood ? "non_food" : "success" });
+    logger.info({ ingredient, substitute: parsed.name }, "NVIDIA fallback generated");
     return parsed;
   } catch (err: any) {
-    if (err.message?.includes("timed out") || err.message?.includes("timeout")) {
-      console.warn("[AI Engine] NVIDIA API request timed out for:", ingredient);
-    } else if (err.status === 401 || err.status === 403) {
-      console.warn("[AI Engine] Invalid NVIDIA_API_KEY");
-    } else if (err.status === 429) {
-      console.warn("[AI Engine] NVIDIA API rate limit exceeded for:", ingredient);
-    } else {
-      console.warn("[AI Engine] NVIDIA API request failed for:", ingredient, err?.message ?? err);
-    }
+    end({ outcome: "error" });
+    llmFallbackRequests.inc({ outcome: "error" });
+    let reason = "other";
+    if (err instanceof OpenAI.APIConnectionTimeoutError || /timed? ?out/i.test(err?.message ?? "")) reason = "timeout";
+    else if (err?.status === 401 || err?.status === 403) reason = "auth";
+    else if (err?.status === 429) reason = "rate_limit";
+    llmErrors.inc({ reason });
+    logger.warn({ ingredient, reason, status: err?.status }, "NVIDIA API request failed");
     return null;
   }
 }

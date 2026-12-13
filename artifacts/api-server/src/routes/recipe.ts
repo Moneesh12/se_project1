@@ -28,6 +28,8 @@ import {
   getSubstitutesForIngredient,
   normalizeIngredient,
 } from "../services";
+import type { StageTimings } from "../services/substitution-engine";
+import { pipelineStageDuration } from "../lib/metrics";
 
 const router: IRouter = Router();
 
@@ -55,7 +57,17 @@ router.post("/analyze-recipe", async (req, res): Promise<void> => {
       return;
     }
 
-    const result = await analyzeRecipe(parsed.data.recipe);
+    // Per-stage timings go to the request log and the stage histogram, not the response.
+    const timings: StageTimings = {};
+    const result = await analyzeRecipe(parsed.data.recipe, timings);
+    for (const [stage, ms] of Object.entries(timings)) pipelineStageDuration.observe({ stage }, ms / 1000);
+    req.log.info(
+      {
+        ingredients: result.parsedIngredients.length,
+        stagesMs: Object.fromEntries(Object.entries(timings).map(([k, v]) => [k, Math.round(v)])),
+      },
+      "analyze-recipe pipeline",
+    );
 
     res.json(AnalyzeRecipeResponse.parse(result));
   } catch (err: any) {
@@ -63,7 +75,7 @@ router.post("/analyze-recipe", async (req, res): Promise<void> => {
       res.status(400).json({ error: err.message });
       return;
     }
-    console.error("ANALYSIS ERROR:", err?.stack ?? err);
+    req.log.error({ err }, "analyze-recipe failed");
     const detail = typeof err?.message === "string" ? err.message : undefined;
     res.status(500).json({
       error: "Internal Server Error",

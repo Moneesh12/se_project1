@@ -22,10 +22,16 @@ paths:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
+      description: Returns server health status, including whether the database answers
       responses:
         "200":
           description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+        "503":
+          description: Database unreachable
           content:
             application/json:
               schema:
@@ -155,6 +161,12 @@ components:
       properties:
         status:
           type: string
+          description: '"ok" when every dependency is up, "degraded" otherwise'
+        db:
+          type: string
+          enum: [ok, down]
+        dbLatencyMs:
+          type: number
       required: [status]
 
     ErrorResponse:
