@@ -118,9 +118,20 @@ One branch per sub-step; typecheck + tests and a go-ahead after each.
 - [ ] Fats (18% Hit@3) and starches: cross-family swaps (applesauce for oil, cauliflower rice) need recipe context
 - [ ] `/ingredients/:name/nutrition` still uses the old matcher; unknown foods show 0 kcal
 
+### 3a.7 — Error analysis and fixes  (branch `phase-3a7-error-analysis`)
+- [x] Read every failing eval item and sorted the 35 failures by root cause (`docs/ERROR_ANALYSIS.md`)
+- [x] Biggest cause (14 items): the healthier gate couldn't see saturated fat or fiber. Imported both from USDA and switched to saturated fat (ADR 0005)
+- [x] Same-group bonus (brown rice for white rice), not for meat or shelf-heading groups; the eval caught the first, broader version
+- [x] Unknown nutrients shown as unknown everywhere (API, explanations, recipe totals, eval metric), never as 0
+- [x] Recipe view compares the USDA-matched original with the USDA substitutes (it used the legacy catalog for the original)
+- [x] Reasons cite only meaningful changes and lead with the deciding fact, quoting USDA numbers
+- [x] Eval: Hit@3 45.2% → 56.5%, bad swaps 19.2% → 14.0%, fats and grains 18%/27% → 55%/55%; p95 latency ~0.8 s
+- [ ] Production: re-run the `usda-foods` import (adds the two columns) before deploying
+- [ ] Remaining failure types: B (similar numbers, different use), C (swap not in USDA), D (per 100 g vs per use)
+
 ### Carried over from the earlier Phase 3 plan
 - [x] Fix ingredient lookup: prefer simple/raw USDA foods over branded or prepared rows (honey ≠ "honey roll sausage"), done in 3a.5
-- [ ] Import saturated fat and fiber from USDA (real values only) and add them to the nutrition table
+- [x] Import saturated fat and fiber from USDA (real values only), done in 3a.7 (`usda_foods`)
 - [x] Role/compatibility from USDA food groups + nutrient shape instead of name regexes, done in 3a.6
 - [x] Candidates = compatible food group + similar nutrient profile (no per-ingredient lists), done in 3a.6
 - [x] Hard "healthier" bar before ranking (FDA 25% rule, nothing meaningfully worse); say "no good swap" when none qualify, done in 3a.6

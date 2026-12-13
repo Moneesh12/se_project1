@@ -57,6 +57,8 @@ export const NUTRIENT_IDS = {
   fat: ["1004"],
   sugar: ["2000", "1063"],
   sodium: ["1093"],
+  fiber: ["1079"],
+  saturatedFat: ["1258"],
 } as const;
 export type NutrientKey = keyof typeof NUTRIENT_IDS;
 const WANTED_IDS = new Set<string>(Object.values(NUTRIENT_IDS).flat());
@@ -94,6 +96,8 @@ export interface FoodRow {
   fat: number | null;
   sugar: number | null;
   sodium: number | null;
+  fiber: number | null;
+  saturatedFat: number | null;
 }
 
 async function readSet(base: string, dataType: "foundation" | "sr_legacy"): Promise<FoodRow[]> {
@@ -149,18 +153,22 @@ CREATE TABLE IF NOT EXISTS usda_foods (
   category text NOT NULL,
   group_name text NOT NULL,
   generic boolean NOT NULL,
-  calories real, protein real, carbs real, fat real, sugar real, sodium real
+  calories real, protein real, carbs real, fat real, sugar real, sodium real,
+  fiber real, saturated_fat real
 );
+-- Added in 3a.7; additive, so re-running the import upgrades an existing table in place.
+ALTER TABLE usda_foods ADD COLUMN IF NOT EXISTS fiber real;
+ALTER TABLE usda_foods ADD COLUMN IF NOT EXISTS saturated_fat real;
 CREATE INDEX IF NOT EXISTS usda_foods_group_name_idx ON usda_foods (group_name);`;
 
 const COLUMNS = [
   "fdc_id", "data_type", "description", "food_category", "category", "group_name", "generic",
-  "calories", "protein", "carbs", "fat", "sugar", "sodium",
+  "calories", "protein", "carbs", "fat", "sugar", "sodium", "fiber", "saturated_fat",
 ] as const;
 
 function rowValues(r: FoodRow): unknown[] {
   return [r.fdcId, r.dataType, r.description, r.foodCategory, r.category, r.groupName, r.generic,
-    r.calories, r.protein, r.carbs, r.fat, r.sugar, r.sodium];
+    r.calories, r.protein, r.carbs, r.fat, r.sugar, r.sodium, r.fiber, r.saturatedFat];
 }
 
 async function run() {

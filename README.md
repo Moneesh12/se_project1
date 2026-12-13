@@ -19,6 +19,25 @@ _Screenshots coming soon._
 
 ---
 
+## Results
+
+Measured on a 62-ingredient labelled set (`eval/gold.jsonl`) with `pnpm eval`. Every number
+comes from a saved run in `eval/results/`; method and caveats in [`docs/EVAL.md`](docs/EVAL.md).
+
+| | Baseline (Phase 1) | Now |
+|---|---|---|
+| Hit@3 (an acceptable swap in the top 3) | 22.6% | **56.5%** |
+| MRR | 0.188 | **0.485** |
+| Bad-swap rate (top-3 items that are wrong or change the food's role) | 37.4% | **14.0%** |
+| Ingredients with ranked results | 87.1% | **100%** |
+| DB queries per ingredient (p95) | 620 | **3–4** |
+| Latency per ingredient, p95 (12 common ingredients, warm) | 139.7 s | **0.8 s** |
+
+How it got there: [`docs/EVAL.md`](docs/EVAL.md) has a row per change, and
+[`docs/ERROR_ANALYSIS.md`](docs/ERROR_ANALYSIS.md) shows how the failures were found, sorted by
+cause and fixed. The labels are drafts still awaiting human review, and 62 items is a small
+set (one item = 1.6 points).
+
 ## Architecture
 
 ```mermaid
@@ -46,37 +65,33 @@ flowchart LR
 
 ## How ranking works
 
-For each ingredient in the recipe (`substitution-engine.ts → findSubstitutes`):
+For each ingredient (`substitution-engine.ts`, `services/matching/`, `services/ranking/`):
 
-1. **Normalize.** Strip quantities and units (`2 cups`, `1 tbsp`), apply an alias map plus
-   aliases stored in the DB, and resolve the name to the best-matching row in the `ingredients`
-   table using a small lexical score (exact match > prefix > substring, with penalties for long
-   or "prepared/commercial" names).
-2. **Generate candidates.** Two sources, merged:
-   - *direct pairs* from the `substitutions` table (with a dataset confidence), and
-   - *neighbours*: other ingredients in the same USDA category or functional role.
-3. **Filter.** Drop candidates that:
-   - play a different culinary role (sweetener, dairy, fat, thickener, seasoning, other — inferred from the name and category),
-   - are the same root ingredient (`garlic` → `garlic powder`), or a nut/seed butter offered for a cooking fat,
-   - are clearly *less* healthy (e.g. a sweetener swap with more sugar).
-4. **Score (0–100).** A weighted blend in `ml-engine.ts → scoreSubstitute`:
+1. **Match to one real food.** Strip quantities and units, then match the name to one generic
+   USDA food (8,262 SR Legacy + Foundation foods; brands, restaurant food and mixed dishes
+   excluded). A reviewed table covers the ~220 most common ingredients; the rest use a lexical
+   matcher that prefers the plainest, rawest entry (honey → "Honey", not "honey roll sausage").
+   See [ADR 0003](docs/decisions/0003-ingredient-matching.md).
+2. **Generate candidates** from three sources:
+   - *variants*: lighter versions of the same food ("Milk, nonfat" for whole milk);
+   - *neighbors*: the plainest food of each kind in a compatible **food family**, built from
+     USDA's own food categories (dairy, oil, grain, sweetener, …) with a few bridges cooks use
+     (butter ↔ yogurt, ground beef → lentils); and
+   - *direct pairs* from a substitution dataset, kept only if the family is compatible.
+3. **Hard filters before ranking.** The swap must be **healthier by a public standard**: FDA's
+   25% "reduced" rule on calories, sugar, sodium or saturated fat, or meaningfully more fiber,
+   with nothing meaningfully worse. It must not be a waterier form (syrup for sugar, cooked
+   for dry), a rare or processing-only food. If nothing passes, the app says there is no good
+   swap instead of guessing. See [ADR 0004](docs/decisions/0004-ranking-from-usda-groups.md)
+   and [ADR 0005](docs/decisions/0005-saturated-fat-and-fiber.md).
+4. **Score (0–100).** A weighted blend in `ml-engine.ts → scoreSubstitute`: health improvement
+   (35%), nutrition similarity (35%), user feedback (20%), flavor similarity from FlavorDB
+   (10%), plus a small bonus for the same kind of food (brown rice for white rice).
+5. **Explain with real numbers.** Each reason cites only meaningful changes, read from USDA
+   ("Olive oil has 65% less saturated fat than lard (13.8g vs 39.2g per 100g)"). A nutrient
+   USDA didn't measure is shown as unknown, never as 0.
 
-   | Signal | Weight | What it measures |
-   |---|---|---|
-   | Health improvement | 35% | Lower calories, sugar, sodium and fat, more protein (tanh-smoothed deltas) |
-   | Nutrition similarity | 35% | Cosine similarity of the 6-number nutrition vectors |
-   | User feedback | 20% | Average star rating for this (ingredient, substitute) pair; neutral if none |
-   | Flavor similarity | 10% | Same FlavorDB flavor profile |
-   | Bonuses | +3 to +5 | Verified direct pair, same functional role, shared flavor profile |
-
-   The score is then scaled by the dataset confidence for direct pairs and nudged by
-   role-specific rules (e.g. zero-calorie sweeteners up, high-sugar syrups down).
-5. **Explain.** `explanation-engine.ts` turns the nutrition deltas into a short reason and a
-   list of improvements ("35% less sugar"). The top 6 are returned.
-6. **Fallback.** Only if nothing survives the filters, the LLM is asked for one substitute.
-
-These weights are hand-tuned today. The roadmap below adds an evaluation harness so every
-change to ranking is measured instead of guessed.
+Every change to these steps is measured with the eval harness before it is kept.
 
 ## Tech stack
 

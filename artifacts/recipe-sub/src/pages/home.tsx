@@ -281,6 +281,9 @@ export default function Home() {
                 className="mt-16"
               >
                 <NutritionComparison
+                  unknownIngredients={(results.parsedIngredients ?? [])
+                    .filter((ing: any) => !ing.isInvalid && typeof ing.originalNutrition?.calories !== "number")
+                    .map((ing: any) => ing.name)}
                   original={results.originalNutritionTotal}
                   substituted={results.substitutedNutritionTotal}
                 />

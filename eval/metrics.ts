@@ -144,8 +144,11 @@ export function nutritionVerdict(orig: Nutrients, sub: Nutrients): NutritionVerd
   const reduced: string[] = [];
   const worse: string[] = [];
   for (const k of KEY_NUTRIENTS) {
-    const o = orig[k] ?? 0;
-    const s = sub[k] ?? 0;
+    // A nutrient USDA didn't measure on either side is skipped, not read as 0: "sugar
+    // unknown" → 4 g is not "sugar went up". (Before 3a.7 this read null as 0.)
+    const o = orig[k];
+    const s = sub[k];
+    if (typeof o !== "number" || typeof s !== "number") continue;
     if (o - s >= Math.max(FDA_REDUCED_FRACTION * o, NUTRIENT_FLOORS[k])) reduced.push(k);
     if (s - o > Math.max(WORSE_FRACTION * o, NUTRIENT_FLOORS[k])) worse.push(k);
   }

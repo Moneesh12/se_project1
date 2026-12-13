@@ -24,7 +24,8 @@ import { flavorSimilarity } from "./flavor-engine";
 import { loadFoodIndex, loadReviewedMatches } from "./matching/load";
 import { matchFood, representativeFood, type FoodIndex, type FoodMatch, type FoodRecord } from "./matching/match";
 import { generateCandidates, representatives } from "./ranking/candidates";
-import { familyOf, roleOf } from "./ranking/families";
+import { familyOf, groupIsOneKind, roleOf } from "./ranking/families";
+import { gateFacts, gateReason } from "./ranking/healthier";
 
 export interface ScoredSubstitute {
   name: string;
@@ -323,7 +324,7 @@ function lexicalScore(term: string, candidate: JoinedIngredient): number {
 }
 
 function toNutrition(row: JoinedIngredient | null | undefined): NutritionRow {
-  if (!row) return zeroNutrition();
+  if (!row) return unknownNutrition();
   return {
     calories: row.calories,
     protein: row.protein,
@@ -533,6 +534,8 @@ export interface RankDiagnostics {
   candidateCount: number;      // candidates considered before filtering
   usedFallback: boolean;       // no candidate survived ranking, so the fallback path ran
   subRoles: Record<string, string>; // substitute name (lowercase) -> inferred role
+  /** "usda" when the original was matched to a USDA food and ranked from USDA data. */
+  source?: "usda" | "legacy";
 }
 
 async function rankSubstitutes(
@@ -815,6 +818,12 @@ async function rankFromUsda(
   const scored: ScoredSubstitute[] = [];
   for (const c of candidates) {
     const subNut = nutritionOf(c.food);
+    // The same kind of food: a lighter version ("Milk, nonfat"), or another food in the
+    // original's USDA group when that group is one kind of food (brown rice for white rice,
+    // whole-wheat bread for white bread; not "Sauce, …" or "Beef, …").
+    const sameKind =
+      c.source === "variant" ||
+      (c.food.groupName === originalFood.groupName && groupIsOneKind(originalFood.groupName, origFamily));
     const subRole = roleOf(c.family);
     const flavorSim = useFlavor ? await flavorSimilarity(origName, c.name) : 0;
     const score = scoreSubstitute({
@@ -829,24 +838,31 @@ async function rankFromUsda(
       isDirect: c.source === "direct",
       confidence: c.directConfidence,
       flavorSimilarity: flavorSim,
-      isSameFood: c.source === "variant",
+      isSameFood: sameKind,
     });
     const reason =
       c.source === "variant" ? `A lighter version of the same food (USDA: ${c.food.description})`
+      : sameKind ? `A healthier kind of the same food (USDA: ${c.food.description})`
       : c.source === "direct" ? `Verified direct substitution from dataset (USDA: ${c.food.description})`
       : `Similar ${subRole} from USDA data (USDA: ${c.food.description})`;
 
     const explainStart = performance.now();
     const explanation = generateExplanation(origName, c.name, origNut, subNut, origRole, reason, flavorSim);
     const comparison = generateNutritionalComparison(origName, c.name, origNut, subNut);
+    // Saturated fat and fiber decide some swaps (olive oil for lard, brown rice for white
+    // rice) but the general explanation doesn't cover them, so say them here.
+    const facts = gateFacts(originalFood, c.food, c.verdict);
+    // Lead with saturated fat or fiber only when calories/sugar/sodium gave no real reason.
+    const generalReasonIsWeak = !/lower sugar|fewer calories|lower sodium/.test(explanation.reason);
+    const factReason = generalReasonIsWeak ? gateReason(c.name, origName, originalFood, c.food, c.verdict) : null;
     explainMs += performance.now() - explainStart;
 
     scored.push({
       name: c.name,
       score,
-      reason: explanation.reason,
-      explanation: explanation.explanation,
-      improvements: explanation.improvements,
+      reason: factReason ?? explanation.reason,
+      explanation: facts.length ? `${explanation.explanation} Also: ${facts.join("; ")}.` : explanation.explanation,
+      improvements: [...explanation.improvements, ...facts],
       nutrition: subNut,
       comparisonHighlights: comparison,
     });
@@ -863,13 +879,14 @@ async function rankFromUsda(
     candidateCount: candidates.length,
     usedFallback: scored.length === 0,
     subRoles,
+    source: "usda",
   };
   if (scored.length === 0) {
     scored.push({
       name: `Any ${origRole} alternative`,
       score: 50,
       reason: `No healthier swap for "${origName}" in USDA data.`,
-      explanation: `Nothing in USDA data that cooks like "${origName}" is at least 25% lower in calories, sugar, sodium or fat without raising another of them. Using less of it is the simplest change.`,
+      explanation: `Nothing in USDA data that cooks like "${origName}" is at least 25% lower in calories, sugar, sodium or saturated fat, or meaningfully higher in fiber, without making another of them worse. Using less of it is the simplest change.`,
       improvements: [],
       nutrition: {},
     });
@@ -900,9 +917,10 @@ export async function analyzeRecipe(recipeText: string, timings?: StageTimings):
 
     try {
       const original = await resolveIngredient(normalized, raw);
-      const origNut = toNutrition(original);
-
-      const { substitutes } = await rankSubstitutes(normalized, { timings, rawName: raw });
+      const { substitutes, diagnostics } = await rankSubstitutes(normalized, { timings, rawName: raw });
+      // Same source as the substitutes: when the USDA matcher found the food, compare
+      // against that food, not the legacy catalog row (which could be a different food).
+      const origNut = diagnostics.source === "usda" ? diagnostics.origNutrition : toNutrition(original);
       const isInvalid = substitutes.length > 0 && substitutes[0].name === "__invalid__";
       const hasSubstitutes = substitutes.length > 0 && !substitutes[0].name.startsWith("Any ") && !isInvalid;
 
@@ -910,13 +928,8 @@ export async function analyzeRecipe(recipeText: string, timings?: StageTimings):
         ? substitutes[0].estimatedOriginalNutrition
         : origNut;
 
-      originalTotal = addNutrition(originalTotal, effectiveOrigNut);
-
-      if (hasSubstitutes) {
-        substitutedTotal = addNutrition(substitutedTotal, substitutes[0].nutrition);
-      } else {
-        substitutedTotal = addNutrition(substitutedTotal, effectiveOrigNut);
-      }
+      const subNut = hasSubstitutes ? substitutes[0].nutrition : effectiveOrigNut;
+      [originalTotal, substitutedTotal] = addComparable(originalTotal, substitutedTotal, effectiveOrigNut, subNut);
 
       results.push({
         name: raw,
@@ -933,7 +946,7 @@ export async function analyzeRecipe(recipeText: string, timings?: StageTimings):
         normalizedName: normalized !== raw ? normalized : undefined,
         hasSubstitutes: false,
         substitutes: [],
-        originalNutrition: zeroNutrition(),
+        originalNutrition: unknownNutrition(),
         isInvalid: true,
       });
     }
@@ -1017,16 +1030,33 @@ function zeroNutrition() {
   return { calories: 0, protein: 0, carbs: 0, fat: 0, sugar: 0, sodium: 0 };
 }
 
-function addNutrition(
-  a: { calories: number; protein: number; carbs: number; fat: number; sugar: number; sodium: number },
-  b: NutritionRow
-) {
-  return {
-    calories: a.calories + (b.calories ?? 0),
-    protein: a.protein + (b.protein ?? 0),
-    carbs: a.carbs + (b.carbs ?? 0),
-    fat: a.fat + (b.fat ?? 0),
-    sugar: a.sugar + (b.sugar ?? 0),
-    sodium: a.sodium + (b.sodium ?? 0),
-  };
+/** No data: every value null, so the UI says "unknown" instead of showing 0. */
+function unknownNutrition(): NutritionRow {
+  return { calories: null, protein: null, carbs: null, fat: null, sugar: null, sodium: null };
+}
+
+type NutritionTotal = ReturnType<typeof zeroNutrition>;
+const TOTAL_KEYS = ["calories", "protein", "carbs", "fat", "sugar", "sodium"] as const;
+
+/**
+ * Adds one ingredient to the before and after totals, nutrient by nutrient, only when
+ * both sides know that nutrient. Adding a known value on one side and "unknown = 0" on
+ * the other would make the swap look better (or worse) than it is.
+ */
+export function addComparable(
+  origTotal: NutritionTotal,
+  subTotal: NutritionTotal,
+  orig: NutritionRow,
+  sub: NutritionRow,
+): [NutritionTotal, NutritionTotal] {
+  const o = { ...origTotal };
+  const s = { ...subTotal };
+  for (const k of TOTAL_KEYS) {
+    const ov = orig[k];
+    const sv = sub[k];
+    if (typeof ov !== "number" || typeof sv !== "number") continue;
+    o[k] += ov;
+    s[k] += sv;
+  }
+  return [o, s];
 }

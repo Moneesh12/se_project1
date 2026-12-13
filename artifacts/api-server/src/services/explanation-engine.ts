@@ -26,6 +26,14 @@ export interface ExplanationResult {
 
 // ─── HELPERS ─────────────────────────────────────────────────────────────────
 
+const isKnown = (v: number | null | undefined): v is number => typeof v === "number" && Number.isFinite(v);
+
+/** 2% of the FDA Daily Value per nutrient: smaller changes aren't worth a sentence. */
+const MEANINGFUL_AMOUNT = { calories: 40, sugar: 1, sodium: 46, protein: 1, fat: 1.56, carbs: 5.5 } as const;
+
+/** "a dairy", "an oil". */
+const withArticle = (word: string) => `${/^[aeiou]/i.test(word) ? "an" : "a"} ${word.toLowerCase()}`;
+
 function pctChange(orig: number, sub: number): number {
   if (orig === 0) return sub === 0 ? 0 : 100;
   return Math.round(((sub - orig) / orig) * 100);
@@ -68,8 +76,11 @@ export function generateExplanation(
   const improvements: string[] = [];
 
   for (const key of nutrients) {
-    const origVal = (origNut[key] as number) ?? 0;
-    const subVal = (subNut[key] as number) ?? 0;
+    // A nutrient USDA didn't measure on either side is left out. Reading it as 0 turned
+    // "sugar unknown" into "100% less sugar (0.0g vs 4.1g)", a false claim.
+    const origVal = origNut[key];
+    const subVal = subNut[key];
+    if (!isKnown(origVal) || !isKnown(subVal)) continue;
     const change = pctChange(origVal, subVal);
     const direction: "reduced" | "increased" | "unchanged" =
       change < -5 ? "reduced" : change > 5 ? "increased" : "unchanged";
@@ -81,7 +92,10 @@ export function generateExplanation(
       direction,
     };
 
-    // Track meaningful improvements
+    // Only changes worth saying out loud: more than 10% AND at least 2% of the FDA Daily
+    // Value, the same bar the healthier gate uses. "20% less sodium (4mg vs 5mg)" or
+    // "100% more protein (0.9g vs 0g)" are true but make a weak reason.
+    if (Math.abs(subVal - origVal) < MEANINGFUL_AMOUNT[key]) continue;
     if (key === "protein" && change > 10) {
       improvements.push(`${Math.abs(change)}% more protein (${subVal.toFixed(1)}${unitFor(key)} vs ${origVal.toFixed(1)}${unitFor(key)})`);
     } else if (key !== "protein" && change < -10) {
@@ -113,13 +127,18 @@ function buildReason(
   const parts: string[] = [];
 
   // Lead with the functional role context
-  const roleStr = role ? ` as a ${role.toLowerCase()}` : "";
+  const roleStr = role ? ` as ${withArticle(role)}` : "";
 
-  // Find the most significant improvement
-  const sugarRed = reductions.sugar;
-  const calRed = reductions.calories;
-  const sodRed = reductions.sodium;
-  const protGain = reductions.protein;
+  // Find the most significant improvement. Only meaningful amounts count: 2 mg → 0 mg
+  // sodium is "100% lower" but not a reason to pick a food.
+  const big = (k: keyof typeof MEANINGFUL_AMOUNT) => {
+    const r = reductions[k];
+    return r && Math.abs(r.substitute - r.original) >= MEANINGFUL_AMOUNT[k] ? r : undefined;
+  };
+  const sugarRed = big("sugar");
+  const calRed = big("calories");
+  const sodRed = big("sodium");
+  const protGain = big("protein");
 
   if (sugarRed && sugarRed.direction === "reduced" && Math.abs(sugarRed.changePercent) > 30) {
     parts.push(`significantly lower sugar content`);
@@ -164,7 +183,7 @@ function buildDetailedExplanation(
   const sentences: string[] = [];
 
   // Opening
-  const roleStr = role ? `, which also functions as a ${role.toLowerCase()},` : "";
+  const roleStr = role ? `, which also functions as ${withArticle(role)},` : "";
   sentences.push(`${capitalize(subName)}${roleStr} is a healthier alternative to ${origName}.`);
 
   // Key improvements
@@ -215,8 +234,17 @@ export function generateNutritionalComparison(
 
   const keys = ["calories", "sugar", "sodium", "protein", "fat", "carbs"] as const;
   for (const key of keys) {
-    const origVal = (origNut[key] as number) ?? 0;
-    const subVal = (subNut[key] as number) ?? 0;
+    // Unknown is said as unknown, never as "zero sugar".
+    if (!isKnown(origNut[key]) || !isKnown(subNut[key])) {
+      if (key !== "fat" && key !== "carbs") {
+        const label = `${formatNutrient(key).replace(/^./, (c) => c.toUpperCase())} not measured`;
+        if (!isKnown(origNut[key])) origHighlights.push(label);
+        if (!isKnown(subNut[key])) subHighlights.push(label);
+      }
+      continue;
+    }
+    const origVal = origNut[key] as number;
+    const subVal = subNut[key] as number;
 
     if (key === "calories") {
       origHighlights.push(origVal > 300 ? "High calories" : origVal > 100 ? "Moderate calories" : "Low calories");
@@ -235,8 +263,9 @@ export function generateNutritionalComparison(
 
   // Summary
   const betterCount = keys.filter((k) => {
-    const o = (origNut[k] as number) ?? 0;
-    const s = (subNut[k] as number) ?? 0;
+    const o = origNut[k];
+    const s = subNut[k];
+    if (!isKnown(o) || !isKnown(s)) return false;
     return k === "protein" ? s > o : s < o;
   }).length;
 

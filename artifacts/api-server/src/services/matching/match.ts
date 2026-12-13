@@ -26,6 +26,9 @@ export interface FoodRecord {
   fat: number | null;
   sugar: number | null;
   sodium: number | null;
+  /** Optional so older rows and test fixtures without them still type-check. */
+  fiber?: number | null;
+  saturatedFat?: number | null;
 }
 
 export interface FoodIndex {

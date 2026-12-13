@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { buildFoodIndex, type FoodRecord } from "../matching/match";
 import { dominantKeyNutrient, generateCandidates, shapeSimilarity, stateOf, waterier } from "./candidates";
 import { displayName } from "./display-name";
-import { familiesCompatible, familyOf } from "./families";
-import { healthierVerdict } from "./healthier";
+import { familiesCompatible, familyOf, groupIsOneKind } from "./families";
+import { gateFacts, gateReason, healthierVerdict } from "./healthier";
 
 describe("displayName", () => {
   it.each([
@@ -107,5 +107,43 @@ describe("generateCandidates", () => {
     expect(flat).not.toContain("chocolate milk"); // more sugar and calories
     expect(flat.some((n) => n.includes("dry"))).toBe(false); // dry milk: a different state
     expect(flat).not.toContain("soybean oil"); // oil isn't a milk swap
+  });
+});
+
+describe("saturated fat and fiber (3a.7)", () => {
+  // USDA SR Legacy per 100 g: lard 171401, olive oil 171413, white rice 168877, brown rice 169703.
+  const LARD = { calories: 902, fat: 100, saturatedFat: 39.2, sugar: 0, sodium: 0, fiber: 0 };
+  const OLIVE = { calories: 884, fat: 100, saturatedFat: 13.808, sugar: 0, sodium: 2, fiber: 0 };
+  const WHITE_RICE = { calories: 365, fat: 0.66, saturatedFat: 0.18, sugar: 0.12, sodium: 5, fiber: 1.3 };
+  const BROWN_RICE = { calories: 367, fat: 3.2, saturatedFat: 0.591, sugar: 0.85, sodium: 7, fiber: 3.6 };
+
+  it("olive oil beats lard on saturated fat, though both are 100% fat", () => {
+    expect(healthierVerdict(LARD, OLIVE)).toMatchObject({ healthier: true, reduced: ["saturatedFat"] });
+  });
+  it("brown rice beats white rice on fiber; its small saturated-fat rise stays 'low'", () => {
+    expect(healthierVerdict(WHITE_RICE, BROWN_RICE)).toMatchObject({ healthier: true, reduced: ["fiber"], worse: [] });
+  });
+  it("white rice for brown rice loses fiber, so it is not healthier", () => {
+    expect(healthierVerdict(BROWN_RICE, WHITE_RICE)).toMatchObject({ healthier: false, worse: ["fiber"] });
+  });
+  it("falls back to total fat when saturated fat is unknown", () => {
+    expect(healthierVerdict({ fat: 30 }, { fat: 10, saturatedFat: 2 }).reduced).toEqual(["fat"]);
+  });
+  it("states the facts with USDA numbers", () => {
+    const v = healthierVerdict(LARD, OLIVE);
+    expect(gateFacts(LARD, OLIVE, v)).toEqual(["65% less saturated fat (13.8g vs 39.2g per 100g)"]);
+    expect(gateFacts(WHITE_RICE, BROWN_RICE, healthierVerdict(WHITE_RICE, BROWN_RICE))).toEqual([
+      "2.3g more fiber (3.6g vs 1.3g per 100g)",
+    ]);
+  });
+  it("leads the reason with the nutrient that decided the swap", () => {
+    expect(gateReason("olive oil", "lard", LARD, OLIVE, healthierVerdict(LARD, OLIVE))).toBe(
+      "Olive oil has 65% less saturated fat than lard (13.8g vs 39.2g per 100g).",
+    );
+  });
+  it("treats rice and bread groups as one kind of food, but not sauces or beef cuts", () => {
+    expect(groupIsOneKind("rice", "grain")).toBe(true);
+    expect(groupIsOneKind("sauce", "seasoning")).toBe(false);
+    expect(groupIsOneKind("beef", "meat")).toBe(false);
   });
 });
