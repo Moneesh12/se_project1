@@ -7,6 +7,8 @@ import * as zod from "zod";
 // ─── Health ───────────────────────────────────────────────────────────────────
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
+  db: zod.enum(["ok", "down"]).optional(),
+  dbLatencyMs: zod.number().optional(),
 });
 
 // ─── Analyze Recipe ───────────────────────────────────────────────────────────
