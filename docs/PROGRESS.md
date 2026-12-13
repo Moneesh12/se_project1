@@ -94,8 +94,21 @@ One branch per sub-step; typecheck + tests and a go-ahead after each.
 - [x] Dev CLI: `pnpm --filter @workspace/api-server grams "<recipe>"`
 - [ ] Human review of `piece-weights.json` (egg = 50 g, `needs_review: true`)
 
+### 3a.5 — Fix ingredient matching  (branch `phase-3a5-ingredient-matching`)
+- [x] Per-food `usda_foods` table from SR Legacy + Foundation (8,262 foods); lookups only use the 6,661 generic ones (no brands, restaurants, meals, baby food)
+- [x] Matcher: reviewed table → plainest food named after the ingredient → no match (`services/matching/`)
+- [x] Reviewed mapping for 223 common ingredients (`reviewed-matches.json`, all `needs_review: true`)
+- [x] Candidates use their plainest food's nutrition instead of a group average; brand-only groups dropped
+- [x] Alias fixes: oils no longer become olive oil; DB aliases that add or swap words are skipped ("maple syrup" ≠ "apple syrup")
+- [x] Match eval (`pnpm eval:match`, `eval/match-gold.jsonl`): right group 41.9% → 100% (75.8% right food without the reviewed table)
+- [x] Ranking eval: healthy + sensible 35.4% → 40.0%, bad swaps 37.4% → 32.4%, coverage 87% → 100%; Hit@3 unchanged at 22.6% (see EVAL.md for why)
+- [x] ADR 0003; legacy matcher kept as fallback (`INGREDIENT_MATCHER=legacy`, `pnpm eval --legacy-matching`)
+- [ ] Human review of `reviewed-matches.json` and `eval/match-gold.jsonl`
+- [ ] Run `usda-foods` import on production (until then production keeps the old matcher)
+- [ ] Embedding (pgvector) fallback for names the table and rules miss: waiting for approval (model download + pgvector)
+
 ### Carried over from the earlier Phase 3 plan
-- [ ] Fix ingredient lookup: prefer simple/raw USDA foods over branded or prepared rows (honey ≠ "honey roll sausage")
+- [x] Fix ingredient lookup: prefer simple/raw USDA foods over branded or prepared rows (honey ≠ "honey roll sausage"), done in 3a.5
 - [ ] Import saturated fat and fiber from USDA (real values only) and add them to the nutrition table
 - [ ] Role/compatibility from USDA food groups + nutrient shape instead of name regexes
 - [ ] Candidates = compatible food group + similar nutrient profile (no per-ingredient lists)

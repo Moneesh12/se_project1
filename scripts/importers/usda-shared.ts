@@ -82,3 +82,18 @@ export function deriveCanonicalName(description: string): string {
 
   return first;
 }
+
+/** The app's coarse category for a USDA food category ("Dairy and Egg Products" → "dairy"). */
+export function categoryFromText(categoryText: string): string {
+  const t = sanitize(categoryText);
+  if (!t) return "pantry";
+  if (t.includes("dairy")) return "dairy";
+  if (t.includes("beverages")) return "beverage";
+  if (t.includes("fats") || t.includes("oils")) return "fat";
+  if (t.includes("baked")) return "baking";
+  if (t.includes("spices") || t.includes("herbs")) return "seasoning";
+  if (t.includes("vegetables")) return "produce";
+  if (t.includes("fruits")) return "produce";
+  if (t.includes("legumes") || t.includes("beans")) return "protein";
+  return "pantry";
+}

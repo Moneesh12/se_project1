@@ -6,6 +6,9 @@
  * Both choices are deterministic and explained back to the caller as notes.
  */
 import portionsFile from "../../data/usda-portions.json";
+import { extraScore, isNeutral, tokens } from "../matching/food-text";
+
+export { tokens };
 
 export interface UsdaPortion {
   unit: string;
@@ -25,53 +28,6 @@ export type PortionIndex = Record<string, UsdaFood[]>;
 
 export const USDA_PORTIONS: PortionIndex = (portionsFile as { groups: PortionIndex }).groups;
 
-/**
- * Words that describe the default form of a food. "Egg, whole, raw, fresh" is just
- * "egg", while "egg, yolk, raw" is something more specific.
- */
-const NEUTRAL = new Set([
-  "raw", "fresh", "whole", "regular", "plain", "enriched", "unenriched", "granulated", "fluid",
-  "commercial", "with", "without", "added", "vitamin", "a", "d", "and", "or", "of", "in", "includes",
-  "the", "usda", "usda's", "nfs", "type", "types", "all", "for", "food", "distribution", "program", "foods",
-  // USDA's wording for the everyday version: "Milk, whole, 3.25% milkfat", "Oil, olive, salad or cooking".
-  "milkfat", "salad", "cooking", "ripe", "year", "round", "average", "beverage", "beverages", "carbonated",
-]);
-
-/**
- * Words for a processed or stand-in form of a food. "Tomatoes, sun-dried" is not what "1 cup
- * tomatoes" means, so these count 3x as much as other extra words, unless the line
- * itself says them ("1 cup sun-dried tomatoes").
- */
-const PROCESSED = new Set([
-  "dried", "sun-dried", "dehydrated", "dry", "canned", "frozen", "cooked", "boiled", "baked", "fried",
-  "roasted", "toasted", "powder", "mix", "juice", "sauce", "paste", "flake", "concentrate", "prepared",
-  "instant", "pickled", "smoked", "cured", "condensed", "evaporated",
-  // Not the food itself at all.
-  "substitute", "imitation",
-]);
-const PROCESSED_WEIGHT = 3;
-
-function stripPlural(word: string): string {
-  if (word.length <= 3) return word;
-  if (word.endsWith("ies")) return `${word.slice(0, -3)}y`;
-  if (word.endsWith("oes")) return word.slice(0, -2); // tomatoes → tomato
-  if (word.endsWith("ves")) return `${word.slice(0, -3)}f`;
-  if (word.endsWith("s") && !word.endsWith("ss") && !word.endsWith("us")) return word.slice(0, -1);
-  return word;
-}
-
-/** Lower-case singular words. Bracketed words count: USDA puts "(fat free or skim)" there. */
-export function tokens(text: string): string[] {
-  return text
-    .toLowerCase()
-    .split(/[^a-z0-9%'-]+/)
-    .filter(Boolean)
-    .map(stripPlural);
-}
-
-function isNeutral(token: string): boolean {
-  return NEUTRAL.has(token) || /^[\d.%-]+$/.test(token);
-}
 
 export interface FoodMatch {
   /** Best match first. Only foods that match as many name words as the best one. */
@@ -90,16 +46,6 @@ interface Ranked {
   foods: UsdaFood[];
   matched: number;
   extra: number;
-}
-
-/** How much a USDA description says beyond the line's name (lower is closer). */
-function extraScore(desc: string[], wanted: Set<string>): number {
-  let score = 0;
-  for (const t of desc) {
-    if (wanted.has(t) || isNeutral(t)) continue;
-    score += PROCESSED.has(t) ? PROCESSED_WEIGHT : 1;
-  }
-  return score;
 }
 
 const descTokenCache = new WeakMap<UsdaFood, string[]>();

@@ -1,0 +1,62 @@
+{"ingredient": "sugar", "acceptable": "^Sugars?, granulated", "needs_review": true}
+{"ingredient": "brown sugar", "acceptable": "^Sugars?, brown$", "needs_review": true}
+{"ingredient": "honey", "acceptable": "^Honey$", "needs_review": true}
+{"ingredient": "maple syrup", "acceptable": "^Syrups?, maple", "needs_review": true}
+{"ingredient": "corn syrup", "acceptable": "^Syrups, corn, (light|dark)$", "needs_review": true}
+{"ingredient": "powdered sugar", "acceptable": "^Sugars?, powdered$", "needs_review": true}
+{"ingredient": "molasses", "acceptable": "^Molasses$", "needs_review": true}
+{"ingredient": "chocolate chips", "acceptable": "^Candies, (semisweet|sweet|dark) chocolate|chocolate chips?, (semisweet|baking)", "needs_review": true, "notes": "USDA has no chips entry; semisweet/dark chocolate is what they are."}
+{"ingredient": "jam", "acceptable": "^Jams(,| and) preserves", "needs_review": true}
+{"ingredient": "cola", "acceptable": "^Beverages, carbonated, cola, (regular|without caffeine)$", "needs_review": true}
+{"ingredient": "whole milk", "acceptable": "^Milk, whole, 3\\.25% milkfat", "needs_review": true}
+{"ingredient": "heavy cream", "acceptable": "^Cream, (heavy$|fluid, heavy whipping$)", "needs_review": true}
+{"ingredient": "sour cream", "acceptable": "^Cream, sour, (cultured|full fat)$", "needs_review": true}
+{"ingredient": "cream cheese", "acceptable": "^Cheese, cream$|^Cream cheese, full fat", "needs_review": true}
+{"ingredient": "cheddar cheese", "acceptable": "^Cheese, cheddar(?!.*(reduced|nonfat|fat free|low|imitation))", "needs_review": true}
+{"ingredient": "mozzarella cheese", "acceptable": "^Cheese, mozzarella, (whole milk|part skim milk$|low moisture, part-skim$)", "needs_review": true}
+{"ingredient": "half and half", "acceptable": "^Cream, fluid, half and half$", "needs_review": true}
+{"ingredient": "ice cream", "acceptable": "^Ice creams, (vanilla|chocolate|strawberry)$", "needs_review": true}
+{"ingredient": "evaporated milk", "acceptable": "^Milk, canned, evaporated, with added vitamin", "needs_review": true}
+{"ingredient": "whipped cream", "acceptable": "^Cream, whipped, cream topping", "needs_review": true}
+{"ingredient": "coffee creamer", "acceptable": "^Cream substitute, (liquid|powdered)", "needs_review": true, "notes": "Non-dairy creamer (cream substitute), liquid or powdered."}
+{"ingredient": "butter", "acceptable": "^Butter, (salted|without salt|stick, (salted|unsalted))$", "needs_review": true}
+{"ingredient": "margarine", "acceptable": "^Margarine, regular, 80% fat", "needs_review": true}
+{"ingredient": "vegetable oil", "acceptable": "^Oil, (soybean, salad or cooking$|vegetable, soybean, refined$|canola$|corn, peanut, and olive$|corn and canola$)|^Vegetable oil, NFS", "needs_review": true, "notes": "US 'vegetable oil' is usually soybean or a blend; olive oil is NOT accepted."}
+{"ingredient": "olive oil", "acceptable": "^Oil, olive, (salad or cooking|extra virgin|extra light)$", "needs_review": true}
+{"ingredient": "coconut oil", "acceptable": "^Oil, coconut$", "needs_review": true}
+{"ingredient": "mayonnaise", "acceptable": "^Mayonnaise, regular$|^Salad dressing, mayonnaise, regular$", "needs_review": true}
+{"ingredient": "shortening", "acceptable": "^Shortening, (vegetable, )?household", "needs_review": true}
+{"ingredient": "lard", "acceptable": "^Lard$", "needs_review": true}
+{"ingredient": "ghee", "acceptable": "\\(ghee\\)|^Butter oil, anhydrous$", "needs_review": true}
+{"ingredient": "bacon grease", "acceptable": "bacon grease", "needs_review": true}
+{"ingredient": "ranch dressing", "acceptable": "^Salad dressing, ranch dressing, regular$|^Dressing, ranch$", "needs_review": true}
+{"ingredient": "all-purpose flour", "acceptable": "^(Wheat flour, white|Flour, wheat), all-purpose(?!.*self-rising)", "needs_review": true}
+{"ingredient": "white rice", "acceptable": "^Rice, white, (long|medium|short)-grain, (regular, )?raw", "needs_review": true}
+{"ingredient": "white bread", "acceptable": "^Bread, white, commercial", "needs_review": true}
+{"ingredient": "pasta", "acceptable": "^Pasta, dry, (enriched|unenriched)$", "needs_review": true}
+{"ingredient": "cornstarch", "acceptable": "^Cornstarch$", "needs_review": true}
+{"ingredient": "breadcrumbs", "acceptable": "^Bread, crumbs, dry, grated, plain$", "needs_review": true}
+{"ingredient": "flour tortilla", "acceptable": "^Tortillas?, (wheat flour|ready-to-bake or -fry, flour)", "needs_review": true}
+{"ingredient": "crackers", "acceptable": "^Crackers, (standard snack-type, regular|saltines)", "needs_review": true}
+{"ingredient": "egg noodles", "acceptable": "^Noodles, egg, dry", "needs_review": true}
+{"ingredient": "couscous", "acceptable": "^Couscous, (dry|cooked)$", "needs_review": true}
+{"ingredient": "croutons", "acceptable": "^Croutons, plain$", "needs_review": true}
+{"ingredient": "salt", "acceptable": "^Salt, table", "needs_review": true}
+{"ingredient": "soy sauce", "acceptable": "^Soy sauce made from soy and wheat \\(shoyu\\)$|^Soy sauce made from soy \\(tamari\\)$", "needs_review": true}
+{"ingredient": "ketchup", "acceptable": "^Catsup$|^Ketchup", "needs_review": true}
+{"ingredient": "garlic salt", "acceptable": "", "needs_review": true, "notes": "USDA has no garlic salt; the right answer is no match."}
+{"ingredient": "bouillon cube", "acceptable": "^Soup, (chicken broth or bouillon|beef broth or bouillon|bouillon cubes and granules).*dry", "needs_review": true}
+{"ingredient": "barbecue sauce", "acceptable": "^Sauce, barbecue$", "needs_review": true}
+{"ingredient": "teriyaki sauce", "acceptable": "^Sauce, teriyaki, ready-to-serve$", "needs_review": true}
+{"ingredient": "eggs", "acceptable": "^Egg, whole, raw, fresh$", "needs_review": true}
+{"ingredient": "ground beef", "acceptable": "^Beef, ground, \\d+% lean meat / \\d+% fat, raw$", "needs_review": true}
+{"ingredient": "bacon", "acceptable": "^Pork, cured, bacon, unprepared$|^Bacon, pre-sliced, unprepared", "needs_review": true}
+{"ingredient": "pork sausage", "acceptable": "^Pork sausage, link/patty, unprepared$", "needs_review": true}
+{"ingredient": "potato chips", "acceptable": "^Snacks, potato chips, plain", "needs_review": true}
+{"ingredient": "french fries", "acceptable": "^Potatoes, french fried, (all types|shoestring|steak fries)", "needs_review": true}
+{"ingredient": "pepperoni", "acceptable": "^Pepperoni, beef and pork", "needs_review": true}
+{"ingredient": "hot dog", "acceptable": "^Frankfurter, (beef|meat|pork|beef and pork)", "needs_review": true}
+{"ingredient": "deli ham", "acceptable": "^Ham, sliced, (pre-packaged|regular)", "needs_review": true}
+{"ingredient": "peanut butter", "acceptable": "^Peanut butter, (creamy|smooth|chunky|chunk style)", "needs_review": true}
+{"ingredient": "white potato", "acceptable": "^Potatoes, (white, )?flesh and skin, raw$", "needs_review": true}
+{"ingredient": "granola", "acceptable": "^Cereals ready-to-eat, granola", "needs_review": true}

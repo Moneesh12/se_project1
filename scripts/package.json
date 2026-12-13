@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "usda-portions": "tsx importers/usda-portions.ts"
+    "usda-portions": "tsx importers/usda-portions.ts",
+    "usda-foods": "tsx importers/usda-foods.ts"
   },
   "devDependencies": {
     "@types/node": "catalog:",

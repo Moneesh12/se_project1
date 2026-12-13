@@ -21,6 +21,8 @@ import {
 } from "./explanation-engine";
 import { generateFallbackSubstitute } from "./ai-engine";
 import { flavorSimilarity } from "./flavor-engine";
+import { loadFoodIndex, loadReviewedMatches } from "./matching/load";
+import { matchFood, representativeFood, type FoodIndex, type FoodMatch, type FoodRecord } from "./matching/match";
 
 export interface ScoredSubstitute {
   name: string;
@@ -70,6 +72,50 @@ interface JoinedIngredient {
 const resolvedIngredientCache = new Map<string, JoinedIngredient | null>();
 
 /**
+ * How an ingredient name becomes nutrition (docs/decisions/0003-ingredient-matching.md):
+ *   "usda"   — match ONE generic USDA food (reviewed table, then plainest lexical match),
+ *              and give each candidate group its plainest food's nutrition;
+ *   "usda-lexical" — the same without the reviewed table (eval only: shows how well
+ *              the matcher does on names nobody has reviewed);
+ *   "legacy" — the old substring search over name groups with averaged nutrition.
+ * "usda" falls back to "legacy" when the usda_foods table is missing or empty, so a
+ * deploy before the import has run behaves exactly as before.
+ */
+export type MatcherMode = "usda" | "usda-lexical" | "legacy";
+let matcherMode: MatcherMode = process.env.INGREDIENT_MATCHER === "legacy" ? "legacy" : "usda";
+
+/** For the eval harness: compare the two matchers in one process. */
+export function setMatcherMode(mode: MatcherMode) {
+  matcherMode = mode;
+  invalidateSubstitutionCaches();
+}
+
+interface Matching {
+  index: FoodIndex;
+  reviewed: Map<string, number>;
+}
+let matchingPromise: Promise<Matching | null> | null = null;
+
+function loadMatching(): Promise<Matching | null> {
+  if (!matchingPromise) {
+    matchingPromise = loadFoodIndex()
+      .then((index) => (index ? { index, reviewed: loadReviewedMatches(index) } : null))
+      .catch((err) => {
+        matchingPromise = null;
+        throw err;
+      });
+  }
+  return matchingPromise;
+}
+
+async function activeMatching(): Promise<Matching | null> {
+  if (matcherMode === "legacy") return null;
+  const matching = await loadMatching();
+  if (matching && matcherMode === "usda-lexical") return { index: matching.index, reviewed: new Map() };
+  return matching;
+}
+
+/**
  * The whole ingredients table joined with nutrition, loaded in ONE query and kept
  * in memory. It is small (~1k rows), and looking candidates up here instead of one
  * SQL query per candidate removed hundreds of DB round trips per ingredient.
@@ -111,14 +157,55 @@ function loadCatalog(): Promise<JoinedIngredient[]> {
   return catalogPromise;
 }
 
+/**
+ * The catalog used for candidates and lookups. With the USDA matcher, each name group
+ * carries the nutrition of its plainest generic food ("milk" = whole milk, not the
+ * average of fluid, dry and condensed milk), and groups with no generic food at all
+ * (chain restaurants, brands, ready meals) are dropped.
+ */
+let activeCatalogPromise: Promise<JoinedIngredient[]> | null = null;
+
+function loadActiveCatalog(): Promise<JoinedIngredient[]> {
+  if (!activeCatalogPromise) {
+    activeCatalogPromise = Promise.all([loadCatalog(), activeMatching()])
+      .then(([rows, matching]) => {
+        if (!matching) return rows;
+        const out: JoinedIngredient[] = [];
+        for (const row of rows) {
+          const food = representativeFood(row.name, matching.index);
+          if (food) out.push({ ...row, canonicalName: food.description, ...nutritionOf(food) });
+        }
+        return out;
+      })
+      .catch((err) => {
+        activeCatalogPromise = null;
+        throw err;
+      });
+  }
+  return activeCatalogPromise;
+}
+
+function nutritionOf(food: FoodRecord) {
+  return {
+    calories: food.calories,
+    protein: food.protein,
+    carbs: food.carbs,
+    fat: food.fat,
+    sugar: food.sugar,
+    sodium: food.sodium,
+  };
+}
+
 /** Load the catalog at startup so the first request doesn't pay for it. */
 export async function warmSubstitutionCaches(): Promise<number> {
-  return (await loadCatalog()).length;
+  return (await loadActiveCatalog()).length;
 }
 
 export function invalidateSubstitutionCaches() {
   resolvedIngredientCache.clear();
+  lastMatches.clear();
   catalogPromise = null;
+  activeCatalogPromise = null;
 }
 
 /** SQL `LIKE '%key%'` in JS: `%` matches any run of characters and `_` any one character. */
@@ -226,7 +313,49 @@ function toNutrition(row: JoinedIngredient | null | undefined): NutritionRow {
   };
 }
 
-async function resolveIngredient(term: string): Promise<JoinedIngredient | null> {
+/** The last USDA match per resolver key, for the eval harness's match report. */
+const lastMatches = new Map<string, FoodMatch>();
+
+/**
+ * @param term the normalized name (normalizer.ts output)
+ * @param rawText what the user typed, when known. The USDA matcher tries it first,
+ *   because normalizing drops words that pick the food ("skim milk" → "milk").
+ */
+async function resolveIngredient(term: string, rawText?: string): Promise<JoinedIngredient | null> {
+  const matching = await activeMatching();
+  if (matching) return resolveWithUsda(term, rawText, matching);
+  return resolveLegacy(term);
+}
+
+async function resolveWithUsda(term: string, rawText: string | undefined, matching: Matching): Promise<JoinedIngredient | null> {
+  const key = `usda:${rawText ?? ""}|${term}`;
+  if (resolvedIngredientCache.has(key)) return resolvedIngredientCache.get(key) ?? null;
+
+  let match: FoodMatch = { food: null, method: "none", reason: "empty name" };
+  for (const text of [...new Set([rawText, term].filter((t): t is string => Boolean(t?.trim())))]) {
+    match = matchFood(text, matching.index, matching.reviewed);
+    if (match.food) break;
+  }
+  lastMatches.set(key, match);
+
+  let resolved: JoinedIngredient | null = null;
+  if (match.food) {
+    const food = match.food;
+    const group = (await loadCatalog()).find((r) => r.name === food.groupName);
+    resolved = {
+      name: food.groupName,
+      canonicalName: food.description,
+      category: group?.category ?? food.category,
+      functionalRole: group?.functionalRole ?? null,
+      ingredientId: group?.ingredientId ?? 0,
+      ...nutritionOf(food),
+    };
+  }
+  resolvedIngredientCache.set(key, resolved);
+  return resolved;
+}
+
+async function resolveLegacy(term: string): Promise<JoinedIngredient | null> {
   const key = normalizeSearchTerm(term);
   if (!key) return null;
   if (resolvedIngredientCache.has(key)) return resolvedIngredientCache.get(key) ?? null;
@@ -361,6 +490,7 @@ export interface RankOptions {
   useFlavor?: boolean;        // false = flavor similarity treated as 0
   allowLlmFallback?: boolean; // false = never call the paid LLM; use the placeholder instead
   timings?: StageTimings;     // if given, milliseconds per pipeline stage are added here
+  rawName?: string;           // what the user typed; the USDA matcher tries it before the normalized name
 }
 
 /** Milliseconds per pipeline stage (normalize, candidates, score, explain, fallback). */
@@ -380,10 +510,6 @@ export interface RankDiagnostics {
   subRoles: Record<string, string>; // substitute name (lowercase) -> inferred role
 }
 
-async function findSubstitutes(origName: string): Promise<ScoredSubstitute[]> {
-  return (await rankSubstitutes(origName)).substitutes;
-}
-
 async function rankSubstitutes(
   origName: string,
   opts: RankOptions = {},
@@ -396,7 +522,7 @@ async function rankSubstitutes(
   const candidatesStart = performance.now();
 
   const database = getDbOrThrow();
-  const original = await resolveIngredient(origName);
+  const original = await resolveIngredient(origName, opts.rawName);
   const origNut = toNutrition(original);
   const origRole = inferRole(origName, original?.category);
   const subRoles: Record<string, string> = {};
@@ -425,7 +551,7 @@ async function rankSubstitutes(
 
   if (original) {
     // Same rule as the old SQL: same category, or same (non-null) functional role; first 250.
-    const catalog = await loadCatalog();
+    const catalog = await loadActiveCatalog();
     const neighborRows: JoinedIngredient[] = [];
     for (const row of catalog) {
       const sameCategory = row.category === original.category;
@@ -633,10 +759,10 @@ export async function analyzeRecipe(recipeText: string, timings?: StageTimings):
     const raw = rawIngredients[i];
 
     try {
-      const original = await resolveIngredient(normalized);
+      const original = await resolveIngredient(normalized, raw);
       const origNut = toNutrition(original);
 
-      const { substitutes } = await rankSubstitutes(normalized, { timings });
+      const { substitutes } = await rankSubstitutes(normalized, { timings, rawName: raw });
       const isInvalid = substitutes.length > 0 && substitutes[0].name === "__invalid__";
       const hasSubstitutes = substitutes.length > 0 && !substitutes[0].name.startsWith("Any ") && !isInvalid;
 
@@ -683,7 +809,7 @@ export async function analyzeRecipe(recipeText: string, timings?: StageTimings):
 
 export async function getSubstitutesForIngredient(rawName: string): Promise<ScoredSubstitute[]> {
   const normalized = await normalizeIngredient(rawName);
-  return findSubstitutes(normalized);
+  return (await rankSubstitutes(normalized, { rawName })).substitutes;
 }
 
 /**
@@ -693,8 +819,35 @@ export async function getSubstitutesForIngredient(rawName: string): Promise<Scor
  */
 export async function resolveIngredientGroup(rawName: string): Promise<string | null> {
   const normalized = await normalizeIngredient(rawName);
-  const row = await resolveIngredient(normalized);
+  const row = await resolveIngredient(normalized, rawName);
   return row?.name ?? null;
+}
+
+/**
+ * For the match eval: the food (or group) an ingredient name resolves to, by the
+ * same path /analyze-recipe uses, plus how the USDA matcher chose it.
+ */
+export async function explainIngredientMatch(rawName: string): Promise<{
+  normalized: string;
+  group: string | null;
+  description: string | null;
+  fdcId: number | null;
+  method: string;
+  reason: string;
+  nutrition: NutritionRow;
+}> {
+  const normalized = await normalizeIngredient(rawName);
+  const row = await resolveIngredient(normalized, rawName);
+  const match = lastMatches.get(`usda:${rawName}|${normalized}`);
+  return {
+    normalized,
+    group: row?.name ?? null,
+    description: row?.canonicalName ?? null,
+    fdcId: match?.food?.fdcId ?? null,
+    method: match ? match.method : row ? "legacy" : "none",
+    reason: match?.reason ?? (row ? "legacy substring search over name groups (averaged nutrition)" : "not found"),
+    nutrition: toNutrition(row),
+  };
 }
 
 /** For the eval harness: is this DB session read-only, and which Neon branch is it on? */
@@ -716,7 +869,7 @@ export async function rankIngredientForEval(
   opts: RankOptions = {},
 ): Promise<{ normalized: string; substitutes: ScoredSubstitute[]; diagnostics: RankDiagnostics }> {
   const normalized = await normalizeIngredient(rawName);
-  const { substitutes, diagnostics } = await rankSubstitutes(normalized, opts);
+  const { substitutes, diagnostics } = await rankSubstitutes(normalized, { rawName, ...opts });
   return { normalized, substitutes, diagnostics };
 }
 

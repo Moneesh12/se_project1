@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, real, uniqueIndex } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, real, boolean, index, uniqueIndex } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod/v4";
 
@@ -25,6 +25,36 @@ export const nutritionTable = pgTable("nutrition", {
   sugar: real("sugar"),
   sodium: real("sodium"),
 });
+
+// ─── USDA FOODS (one row per USDA food, per 100 g) ───────────────────────────
+// Every generic food from USDA FoodData Central Foundation Foods and SR Legacy, with
+// its own nutrition. Ingredient matching picks ONE of these foods ("Honey", fdc 169640)
+// instead of averaging a whole name group. Filled by scripts/importers/usda-foods.ts.
+
+export const usdaFoodsTable = pgTable(
+  "usda_foods",
+  {
+    fdcId: integer("fdc_id").primaryKey(),
+    /** "foundation" or "sr_legacy" */
+    dataType: text("data_type").notNull(),
+    description: text("description").notNull(),
+    /** USDA's food category, e.g. "Dairy and Egg Products" */
+    foodCategory: text("food_category").notNull(),
+    /** The app's coarse category (same rule as the ingredients table) */
+    category: text("category").notNull(),
+    /** The ingredients.name this food belongs under (first part of the description) */
+    groupName: text("group_name").notNull(),
+    /** False for brands, restaurant and fast food, baby food and mixed dishes */
+    generic: boolean("generic").notNull(),
+    calories: real("calories"),
+    protein: real("protein"),
+    carbs: real("carbs"),
+    fat: real("fat"),
+    sugar: real("sugar"),
+    sodium: real("sodium"),
+  },
+  (t) => [index("usda_foods_group_name_idx").on(t.groupName)],
+);
 
 // ─── SUBSTITUTIONS ────────────────────────────────────────────────────────────
 
@@ -72,6 +102,8 @@ export type Ingredient = typeof ingredientsTable.$inferSelect;
 export const insertNutritionSchema = createInsertSchema(nutritionTable).omit({ id: true });
 export type InsertNutrition = z.infer<typeof insertNutritionSchema>;
 export type Nutrition = typeof nutritionTable.$inferSelect;
+
+export type UsdaFood = typeof usdaFoodsTable.$inferSelect;
 
 export const insertSubstitutionSchema = createInsertSchema(substitutionsTable).omit({ id: true });
 export type InsertSubstitution = z.infer<typeof insertSubstitutionSchema>;

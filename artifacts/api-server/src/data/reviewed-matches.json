@@ -1,0 +1,1396 @@
+{
+  "about": "Hand-checked matches from common ingredient names to one USDA FoodData Central food (fdc id). Keys are compared after lower-casing and singularizing. Every entry stays needs_review: true until a person has checked it. See docs/decisions/0003-ingredient-matching.md.",
+  "entries": [
+    {
+      "ingredient": "sugar",
+      "fdcId": 169655,
+      "description": "Sugars, granulated",
+      "needs_review": true
+    },
+    {
+      "ingredient": "brown sugar",
+      "fdcId": 168833,
+      "description": "Sugars, brown",
+      "needs_review": true
+    },
+    {
+      "ingredient": "powdered sugar",
+      "fdcId": 169656,
+      "description": "Sugars, powdered",
+      "needs_review": true
+    },
+    {
+      "ingredient": "honey",
+      "fdcId": 169640,
+      "description": "Honey",
+      "needs_review": true
+    },
+    {
+      "ingredient": "maple syrup",
+      "fdcId": 169661,
+      "description": "Syrups, maple",
+      "needs_review": true
+    },
+    {
+      "ingredient": "corn syrup",
+      "fdcId": 168837,
+      "description": "Syrups, corn, light",
+      "needs_review": true,
+      "note": "Light corn syrup, the usual baking kind."
+    },
+    {
+      "ingredient": "molasses",
+      "fdcId": 168820,
+      "description": "Molasses",
+      "needs_review": true
+    },
+    {
+      "ingredient": "agave syrup",
+      "fdcId": 170277,
+      "description": "Sweetener, syrup, agave",
+      "needs_review": true
+    },
+    {
+      "ingredient": "stevia",
+      "fdcId": 170679,
+      "description": "Sweetener, herbal extract powder from Stevia leaf",
+      "needs_review": true,
+      "note": "USDA's only stevia entry is the leaf-extract powder."
+    },
+    {
+      "ingredient": "chocolate chips",
+      "fdcId": 167976,
+      "description": "Candies, semisweet chocolate",
+      "needs_review": true,
+      "note": "USDA has no \"chips\" entry; semisweet chocolate is what chocolate chips are."
+    },
+    {
+      "ingredient": "cocoa powder",
+      "fdcId": 169593,
+      "description": "Cocoa, dry powder, unsweetened",
+      "needs_review": true
+    },
+    {
+      "ingredient": "dark chocolate",
+      "fdcId": 170273,
+      "description": "Chocolate, dark, 70-85% cacao solids",
+      "needs_review": true,
+      "note": "70-85% cacao; USDA also has 45-59% (fdc 170271)."
+    },
+    {
+      "ingredient": "jam",
+      "fdcId": 169641,
+      "description": "Jams and preserves",
+      "needs_review": true
+    },
+    {
+      "ingredient": "milk",
+      "fdcId": 171265,
+      "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+      "needs_review": true,
+      "note": "Plain \"milk\" taken as whole milk (US default)."
+    },
+    {
+      "ingredient": "whole milk",
+      "fdcId": 171265,
+      "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+      "needs_review": true
+    },
+    {
+      "ingredient": "skim milk",
+      "fdcId": 171269,
+      "description": "Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",
+      "needs_review": true
+    },
+    {
+      "ingredient": "2% milk",
+      "fdcId": 171267,
+      "description": "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D",
+      "needs_review": true
+    },
+    {
+      "ingredient": "low-fat milk",
+      "fdcId": 170872,
+      "description": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D",
+      "needs_review": true,
+      "note": "1% milkfat; \"low-fat\" in the US means 1%."
+    },
+    {
+      "ingredient": "buttermilk",
+      "fdcId": 170874,
+      "description": "Milk, buttermilk, fluid, cultured, lowfat",
+      "needs_review": true
+    },
+    {
+      "ingredient": "heavy cream",
+      "fdcId": 2346386,
+      "description": "Cream, heavy",
+      "needs_review": true
+    },
+    {
+      "ingredient": "half and half",
+      "fdcId": 171255,
+      "description": "Cream, fluid, half and half",
+      "needs_review": true
+    },
+    {
+      "ingredient": "sour cream",
+      "fdcId": 171257,
+      "description": "Cream, sour, cultured",
+      "needs_review": true
+    },
+    {
+      "ingredient": "cream cheese",
+      "fdcId": 173418,
+      "description": "Cheese, cream",
+      "needs_review": true
+    },
+    {
+      "ingredient": "butter",
+      "fdcId": 173410,
+      "description": "Butter, salted",
+      "needs_review": true,
+      "note": "Plain \"butter\" taken as salted (US default)."
+    },
+    {
+      "ingredient": "unsalted butter",
+      "fdcId": 173430,
+      "description": "Butter, without salt",
+      "needs_review": true
+    },
+    {
+      "ingredient": "ghee",
+      "fdcId": 171314,
+      "description": "Butter, Clarified butter (ghee)",
+      "needs_review": true
+    },
+    {
+      "ingredient": "yogurt",
+      "fdcId": 171284,
+      "description": "Yogurt, plain, whole milk",
+      "needs_review": true
+    },
+    {
+      "ingredient": "plain yogurt",
+      "fdcId": 171284,
+      "description": "Yogurt, plain, whole milk",
+      "needs_review": true
+    },
+    {
+      "ingredient": "greek yogurt",
+      "fdcId": 171304,
+      "description": "Yogurt, Greek, plain, whole milk",
+      "needs_review": true
+    },
+    {
+      "ingredient": "cheddar cheese",
+      "fdcId": 328637,
+      "description": "Cheese, cheddar",
+      "needs_review": true
+    },
+    {
+      "ingredient": "mozzarella cheese",
+      "fdcId": 170845,
+      "description": "Cheese, mozzarella, whole milk",
+      "needs_review": true
+    },
+    {
+      "ingredient": "parmesan cheese",
+      "fdcId": 170848,
+      "description": "Cheese, parmesan, hard",
+      "needs_review": true
+    },
+    {
+      "ingredient": "feta cheese",
+      "fdcId": 173420,
+      "description": "Cheese, feta",
+      "needs_review": true
+    },
+    {
+      "ingredient": "cottage cheese",
+      "fdcId": 172179,
+      "description": "Cheese, cottage, creamed, large or small curd",
+      "needs_review": true
+    },
+    {
+      "ingredient": "ricotta cheese",
+      "fdcId": 170851,
+      "description": "Cheese, ricotta, whole milk",
+      "needs_review": true
+    },
+    {
+      "ingredient": "swiss cheese",
+      "fdcId": 171251,
+      "description": "Cheese, swiss",
+      "needs_review": true
+    },
+    {
+      "ingredient": "american cheese",
+      "fdcId": 171290,
+      "description": "Cheese, pasteurized process, American, without added vitamin D",
+      "needs_review": true
+    },
+    {
+      "ingredient": "condensed milk",
+      "fdcId": 171275,
+      "description": "Milk, canned, condensed, sweetened",
+      "needs_review": true
+    },
+    {
+      "ingredient": "evaporated milk",
+      "fdcId": 171276,
+      "description": "Milk, canned, evaporated, with added vitamin D and without added vitamin A",
+      "needs_review": true
+    },
+    {
+      "ingredient": "ice cream",
+      "fdcId": 167575,
+      "description": "Ice creams, vanilla",
+      "needs_review": true,
+      "note": "Vanilla, the plain form."
+    },
+    {
+      "ingredient": "whipped cream",
+      "fdcId": 170860,
+      "description": "Cream, whipped, cream topping, pressurized",
+      "needs_review": true
+    },
+    {
+      "ingredient": "coffee creamer",
+      "fdcId": 171262,
+      "description": "Cream substitute, liquid, with lauric acid oil and sodium caseinate",
+      "needs_review": true,
+      "note": "Liquid non-dairy creamer."
+    },
+    {
+      "ingredient": "almond milk",
+      "fdcId": 174832,
+      "description": "Beverages, almond milk, unsweetened, shelf stable",
+      "needs_review": true,
+      "note": "Unsweetened."
+    },
+    {
+      "ingredient": "soy milk",
+      "fdcId": 1750337,
+      "description": "Soy milk, unsweetened, plain, shelf stable",
+      "needs_review": true,
+      "note": "Unsweetened."
+    },
+    {
+      "ingredient": "oat milk",
+      "fdcId": 2257046,
+      "description": "Oat milk, unsweetened, plain, refrigerated",
+      "needs_review": true
+    },
+    {
+      "ingredient": "coconut milk",
+      "fdcId": 170173,
+      "description": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)",
+      "needs_review": true,
+      "note": "Canned, the cooking kind (not the coconut-milk drink)."
+    },
+    {
+      "ingredient": "rice milk",
+      "fdcId": 171942,
+      "description": "Beverages, rice milk, unsweetened",
+      "needs_review": true
+    },
+    {
+      "ingredient": "vegetable oil",
+      "fdcId": 171411,
+      "description": "Oil, soybean, salad or cooking",
+      "needs_review": true,
+      "note": "US \"vegetable oil\" is almost always soybean oil."
+    },
+    {
+      "ingredient": "canola oil",
+      "fdcId": 172336,
+      "description": "Oil, canola",
+      "needs_review": true
+    },
+    {
+      "ingredient": "olive oil",
+      "fdcId": 171413,
+      "description": "Oil, olive, salad or cooking",
+      "needs_review": true
+    },
+    {
+      "ingredient": "extra virgin olive oil",
+      "fdcId": 748608,
+      "description": "Oil, olive, extra virgin",
+      "needs_review": true
+    },
+    {
+      "ingredient": "coconut oil",
+      "fdcId": 171412,
+      "description": "Oil, coconut",
+      "needs_review": true
+    },
+    {
+      "ingredient": "sunflower oil",
+      "fdcId": 1750349,
+      "description": "Oil, sunflower",
+      "needs_review": true
+    },
+    {
+      "ingredient": "peanut oil",
+      "fdcId": 171410,
+      "description": "Oil, peanut, salad or cooking",
+      "needs_review": true
+    },
+    {
+      "ingredient": "sesame oil",
+      "fdcId": 171016,
+      "description": "Oil, sesame, salad or cooking",
+      "needs_review": true
+    },
+    {
+      "ingredient": "corn oil",
+      "fdcId": 748323,
+      "description": "Oil, corn",
+      "needs_review": true
+    },
+    {
+      "ingredient": "avocado oil",
+      "fdcId": 173573,
+      "description": "Oil, avocado",
+      "needs_review": true
+    },
+    {
+      "ingredient": "margarine",
+      "fdcId": 172346,
+      "description": "Margarine, regular, 80% fat, composite, stick, with salt",
+      "needs_review": true,
+      "note": "80% fat stick, the baking kind."
+    },
+    {
+      "ingredient": "shortening",
+      "fdcId": 173584,
+      "description": "Shortening, vegetable, household, composite",
+      "needs_review": true
+    },
+    {
+      "ingredient": "lard",
+      "fdcId": 171401,
+      "description": "Lard",
+      "needs_review": true
+    },
+    {
+      "ingredient": "mayonnaise",
+      "fdcId": 2758986,
+      "description": "Mayonnaise, Regular",
+      "needs_review": true
+    },
+    {
+      "ingredient": "bacon grease",
+      "fdcId": 172345,
+      "description": "Animal fat, bacon grease",
+      "needs_review": true
+    },
+    {
+      "ingredient": "all-purpose flour",
+      "fdcId": 168894,
+      "description": "Wheat flour, white, all-purpose, enriched, bleached",
+      "needs_review": true,
+      "note": "Enriched, bleached: the common supermarket kind."
+    },
+    {
+      "ingredient": "whole wheat flour",
+      "fdcId": 790085,
+      "description": "Flour, whole wheat, unenriched",
+      "needs_review": true
+    },
+    {
+      "ingredient": "bread flour",
+      "fdcId": 790146,
+      "description": "Flour, bread, white, enriched, unbleached",
+      "needs_review": true
+    },
+    {
+      "ingredient": "cake flour",
+      "fdcId": 169723,
+      "description": "Wheat flour, white, cake, enriched",
+      "needs_review": true
+    },
+    {
+      "ingredient": "almond flour",
+      "fdcId": 2261420,
+      "description": "Flour, almond",
+      "needs_review": true
+    },
+    {
+      "ingredient": "rice flour",
+      "fdcId": 169714,
+      "description": "Rice flour, white, unenriched",
+      "needs_review": true,
+      "note": "White rice flour."
+    },
+    {
+      "ingredient": "chickpea flour",
+      "fdcId": 174288,
+      "description": "Chickpea flour (besan)",
+      "needs_review": true
+    },
+    {
+      "ingredient": "cornmeal",
+      "fdcId": 168867,
+      "description": "Cornmeal, degermed, enriched, yellow",
+      "needs_review": true
+    },
+    {
+      "ingredient": "cornstarch",
+      "fdcId": 169698,
+      "description": "Cornstarch",
+      "needs_review": true
+    },
+    {
+      "ingredient": "baking powder",
+      "fdcId": 172803,
+      "description": "Leavening agents, baking powder, double-acting, sodium aluminum sulfate",
+      "needs_review": true
+    },
+    {
+      "ingredient": "baking soda",
+      "fdcId": 175040,
+      "description": "Leavening agents, baking soda",
+      "needs_review": true
+    },
+    {
+      "ingredient": "yeast",
+      "fdcId": 175043,
+      "description": "Leavening agents, yeast, baker's, active dry",
+      "needs_review": true,
+      "note": "Active dry, the common home-baking kind."
+    },
+    {
+      "ingredient": "oats",
+      "fdcId": 169705,
+      "description": "Oats (Includes foods for USDA's Food Distribution Program)",
+      "needs_review": true
+    },
+    {
+      "ingredient": "rolled oats",
+      "fdcId": 169705,
+      "description": "Oats (Includes foods for USDA's Food Distribution Program)",
+      "needs_review": true,
+      "note": "USDA's plain oats entry covers rolled oats."
+    },
+    {
+      "ingredient": "white rice",
+      "fdcId": 168877,
+      "description": "Rice, white, long-grain, regular, raw, enriched",
+      "needs_review": true
+    },
+    {
+      "ingredient": "brown rice",
+      "fdcId": 169703,
+      "description": "Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)",
+      "needs_review": true
+    },
+    {
+      "ingredient": "basmati rice",
+      "fdcId": 168877,
+      "description": "Rice, white, long-grain, regular, raw, enriched",
+      "needs_review": true,
+      "note": "USDA has no basmati entry; it is a white long-grain rice."
+    },
+    {
+      "ingredient": "jasmine rice",
+      "fdcId": 168877,
+      "description": "Rice, white, long-grain, regular, raw, enriched",
+      "needs_review": true,
+      "note": "USDA has no jasmine entry; it is a white long-grain rice."
+    },
+    {
+      "ingredient": "quinoa",
+      "fdcId": 168874,
+      "description": "Quinoa, uncooked",
+      "needs_review": true
+    },
+    {
+      "ingredient": "couscous",
+      "fdcId": 169699,
+      "description": "Couscous, dry",
+      "needs_review": true,
+      "note": "Dry, as recipes measure it."
+    },
+    {
+      "ingredient": "pasta",
+      "fdcId": 169736,
+      "description": "Pasta, dry, enriched",
+      "needs_review": true,
+      "note": "Dry, enriched, as sold in the US."
+    },
+    {
+      "ingredient": "spaghetti",
+      "fdcId": 2758998,
+      "description": "Pasta, dry, enriched, spaghetti",
+      "needs_review": true
+    },
+    {
+      "ingredient": "egg noodles",
+      "fdcId": 169731,
+      "description": "Noodles, egg, dry, enriched",
+      "needs_review": true
+    },
+    {
+      "ingredient": "white bread",
+      "fdcId": 2758993,
+      "description": "Bread, white, commercial",
+      "needs_review": true
+    },
+    {
+      "ingredient": "whole wheat bread",
+      "fdcId": 2758994,
+      "description": "Bread, 100% whole wheat, commercial",
+      "needs_review": true
+    },
+    {
+      "ingredient": "breadcrumbs",
+      "fdcId": 174928,
+      "description": "Bread, crumbs, dry, grated, plain",
+      "needs_review": true
+    },
+    {
+      "ingredient": "flour tortilla",
+      "fdcId": 2758996,
+      "description": "Tortilla, wheat flour, shelf stable",
+      "needs_review": true
+    },
+    {
+      "ingredient": "corn tortilla",
+      "fdcId": 2758997,
+      "description": "Tortilla, corn, shelf stable",
+      "needs_review": true
+    },
+    {
+      "ingredient": "crackers",
+      "fdcId": 174982,
+      "description": "Crackers, standard snack-type, regular",
+      "needs_review": true
+    },
+    {
+      "ingredient": "croutons",
+      "fdcId": 172751,
+      "description": "Croutons, plain",
+      "needs_review": true
+    },
+    {
+      "ingredient": "granola",
+      "fdcId": 171646,
+      "description": "Cereals ready-to-eat, granola, homemade",
+      "needs_review": true,
+      "note": "USDA's only loose granola (not a bar)."
+    },
+    {
+      "ingredient": "onion",
+      "fdcId": 170000,
+      "description": "Onions, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "red onion",
+      "fdcId": 790577,
+      "description": "Onions, red, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "garlic",
+      "fdcId": 169230,
+      "description": "Garlic, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "ginger",
+      "fdcId": 169231,
+      "description": "Ginger root, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "tomato",
+      "fdcId": 170457,
+      "description": "Tomatoes, red, ripe, raw, year round average",
+      "needs_review": true
+    },
+    {
+      "ingredient": "potato",
+      "fdcId": 170026,
+      "description": "Potatoes, flesh and skin, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "white potato",
+      "fdcId": 170028,
+      "description": "Potatoes, white, flesh and skin, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "sweet potato",
+      "fdcId": 168482,
+      "description": "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",
+      "needs_review": true
+    },
+    {
+      "ingredient": "carrot",
+      "fdcId": 170393,
+      "description": "Carrots, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "celery",
+      "fdcId": 169988,
+      "description": "Celery, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "bell pepper",
+      "fdcId": 2258588,
+      "description": "Peppers, bell, green, raw",
+      "needs_review": true,
+      "note": "Green, the most common."
+    },
+    {
+      "ingredient": "green pepper",
+      "fdcId": 2258588,
+      "description": "Peppers, bell, green, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "red bell pepper",
+      "fdcId": 2258590,
+      "description": "Peppers, bell, red, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "jalapeno",
+      "fdcId": 168576,
+      "description": "Peppers, jalapeno, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "cucumber",
+      "fdcId": 168409,
+      "description": "Cucumber, with peel, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "zucchini",
+      "fdcId": 169291,
+      "description": "Squash, summer, zucchini, includes skin, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "eggplant",
+      "fdcId": 169228,
+      "description": "Eggplant, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "spinach",
+      "fdcId": 168462,
+      "description": "Spinach, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "kale",
+      "fdcId": 168421,
+      "description": "Kale, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "lettuce",
+      "fdcId": 2346388,
+      "description": "Lettuce, iceberg, raw",
+      "needs_review": true,
+      "note": "Iceberg; romaine is fdc 169247."
+    },
+    {
+      "ingredient": "cabbage",
+      "fdcId": 169975,
+      "description": "Cabbage, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "broccoli",
+      "fdcId": 170379,
+      "description": "Broccoli, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "cauliflower",
+      "fdcId": 169986,
+      "description": "Cauliflower, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "mushrooms",
+      "fdcId": 169251,
+      "description": "Mushrooms, white, raw",
+      "needs_review": true,
+      "note": "White button mushrooms."
+    },
+    {
+      "ingredient": "green peas",
+      "fdcId": 170419,
+      "description": "Peas, green, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "corn",
+      "fdcId": 169998,
+      "description": "Corn, sweet, yellow, raw",
+      "needs_review": true,
+      "note": "Sweet corn, the vegetable."
+    },
+    {
+      "ingredient": "green beans",
+      "fdcId": 169961,
+      "description": "Beans, snap, green, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "avocado",
+      "fdcId": 171705,
+      "description": "Avocados, raw, all commercial varieties",
+      "needs_review": true
+    },
+    {
+      "ingredient": "lemon",
+      "fdcId": 167746,
+      "description": "Lemons, raw, without peel",
+      "needs_review": true
+    },
+    {
+      "ingredient": "lemon juice",
+      "fdcId": 167747,
+      "description": "Lemon juice, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "lime",
+      "fdcId": 168155,
+      "description": "Limes, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "lime juice",
+      "fdcId": 168156,
+      "description": "Lime juice, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "apple",
+      "fdcId": 171688,
+      "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+      "needs_review": true,
+      "note": "With skin, as usually eaten."
+    },
+    {
+      "ingredient": "banana",
+      "fdcId": 173944,
+      "description": "Bananas, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "orange",
+      "fdcId": 169097,
+      "description": "Oranges, raw, all commercial varieties",
+      "needs_review": true
+    },
+    {
+      "ingredient": "orange juice",
+      "fdcId": 169098,
+      "description": "Orange juice, raw (Includes foods for USDA's Food Distribution Program)",
+      "needs_review": true
+    },
+    {
+      "ingredient": "strawberries",
+      "fdcId": 167762,
+      "description": "Strawberries, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "blueberries",
+      "fdcId": 171711,
+      "description": "Blueberries, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "raisins",
+      "fdcId": 168165,
+      "description": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",
+      "needs_review": true
+    },
+    {
+      "ingredient": "dates",
+      "fdcId": 171726,
+      "description": "Dates, deglet noor",
+      "needs_review": true
+    },
+    {
+      "ingredient": "coconut",
+      "fdcId": 170169,
+      "description": "Nuts, coconut meat, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "cilantro",
+      "fdcId": 169997,
+      "description": "Coriander (cilantro) leaves, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "parsley",
+      "fdcId": 170416,
+      "description": "Parsley, fresh",
+      "needs_review": true
+    },
+    {
+      "ingredient": "basil",
+      "fdcId": 172232,
+      "description": "Basil, fresh",
+      "needs_review": true
+    },
+    {
+      "ingredient": "mint",
+      "fdcId": 173475,
+      "description": "Spearmint, fresh",
+      "needs_review": true,
+      "note": "Spearmint, the usual culinary mint."
+    },
+    {
+      "ingredient": "green onion",
+      "fdcId": 170005,
+      "description": "Onions, spring or scallions (includes tops and bulb), raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "egg",
+      "fdcId": 171287,
+      "description": "Egg, whole, raw, fresh",
+      "needs_review": true
+    },
+    {
+      "ingredient": "egg whites",
+      "fdcId": 172183,
+      "description": "Egg, white, raw, fresh",
+      "needs_review": true
+    },
+    {
+      "ingredient": "chicken breast",
+      "fdcId": 171077,
+      "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+      "needs_review": true,
+      "note": "Skinless, boneless, raw."
+    },
+    {
+      "ingredient": "chicken thigh",
+      "fdcId": 173627,
+      "description": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw",
+      "needs_review": true,
+      "note": "Meat only, raw."
+    },
+    {
+      "ingredient": "chicken",
+      "fdcId": 171052,
+      "description": "Chicken, broilers or fryers, meat only, raw",
+      "needs_review": true,
+      "note": "Meat only, raw."
+    },
+    {
+      "ingredient": "ground beef",
+      "fdcId": 174036,
+      "description": "Beef, ground, 80% lean meat / 20% fat, raw",
+      "needs_review": true,
+      "note": "80% lean / 20% fat, the most common."
+    },
+    {
+      "ingredient": "beef",
+      "fdcId": 174036,
+      "description": "Beef, ground, 80% lean meat / 20% fat, raw",
+      "needs_review": true,
+      "note": "Plain \"beef\" is ambiguous; taken as ground beef 80/20."
+    },
+    {
+      "ingredient": "steak",
+      "fdcId": 168726,
+      "description": "Beef, top sirloin, steak, separable lean and fat, trimmed to 1/8\" fat, all grades, raw",
+      "needs_review": true,
+      "note": "Top sirloin, lean and fat, all grades."
+    },
+    {
+      "ingredient": "pork chop",
+      "fdcId": 2727575,
+      "description": "Pork, chop, center cut, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "ground pork",
+      "fdcId": 167902,
+      "description": "Pork, fresh, ground, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "bacon",
+      "fdcId": 168277,
+      "description": "Pork, cured, bacon, unprepared",
+      "needs_review": true
+    },
+    {
+      "ingredient": "ham",
+      "fdcId": 173864,
+      "description": "Ham, sliced, regular (approximately 11% fat)",
+      "needs_review": true
+    },
+    {
+      "ingredient": "deli ham",
+      "fdcId": 173863,
+      "description": "Ham, sliced, pre-packaged, deli meat (96%fat free, water added)",
+      "needs_review": true
+    },
+    {
+      "ingredient": "pork sausage",
+      "fdcId": 172934,
+      "description": "Pork sausage, link/patty, unprepared",
+      "needs_review": true
+    },
+    {
+      "ingredient": "hot dog",
+      "fdcId": 173862,
+      "description": "Frankfurter, beef, unheated",
+      "needs_review": true,
+      "note": "Beef frankfurter."
+    },
+    {
+      "ingredient": "pepperoni",
+      "fdcId": 174575,
+      "description": "Pepperoni, beef and pork, sliced",
+      "needs_review": true
+    },
+    {
+      "ingredient": "turkey",
+      "fdcId": 171480,
+      "description": "Turkey, whole, meat only, raw",
+      "needs_review": true,
+      "note": "Meat only, raw."
+    },
+    {
+      "ingredient": "ground turkey",
+      "fdcId": 171505,
+      "description": "Turkey, Ground, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "salmon",
+      "fdcId": 175167,
+      "description": "Fish, salmon, Atlantic, farmed, raw",
+      "needs_review": true,
+      "note": "Atlantic, farmed, raw: the common supermarket salmon."
+    },
+    {
+      "ingredient": "tuna",
+      "fdcId": 334194,
+      "description": "Fish, tuna, light, canned in water, drained solids",
+      "needs_review": true,
+      "note": "Canned light tuna in water, the usual recipe tuna."
+    },
+    {
+      "ingredient": "canned tuna",
+      "fdcId": 334194,
+      "description": "Fish, tuna, light, canned in water, drained solids",
+      "needs_review": true
+    },
+    {
+      "ingredient": "shrimp",
+      "fdcId": 175179,
+      "description": "Crustaceans, shrimp, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "cod",
+      "fdcId": 171955,
+      "description": "Fish, cod, Atlantic, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "tilapia",
+      "fdcId": 175176,
+      "description": "Fish, tilapia, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "tofu",
+      "fdcId": 172475,
+      "description": "Tofu, raw, firm, prepared with calcium sulfate",
+      "needs_review": true,
+      "note": "Firm, raw."
+    },
+    {
+      "ingredient": "tempeh",
+      "fdcId": 174272,
+      "description": "Tempeh",
+      "needs_review": true
+    },
+    {
+      "ingredient": "chickpeas",
+      "fdcId": 173756,
+      "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",
+      "needs_review": true,
+      "note": "Dry (mature seeds), raw."
+    },
+    {
+      "ingredient": "black beans",
+      "fdcId": 173734,
+      "description": "Beans, black, mature seeds, raw",
+      "needs_review": true,
+      "note": "Dry, raw."
+    },
+    {
+      "ingredient": "kidney beans",
+      "fdcId": 175193,
+      "description": "Beans, kidney, all types, mature seeds, raw",
+      "needs_review": true,
+      "note": "Dry, raw."
+    },
+    {
+      "ingredient": "lentils",
+      "fdcId": 172420,
+      "description": "Lentils, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "red lentils",
+      "fdcId": 174284,
+      "description": "Lentils, pink or red, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "pinto beans",
+      "fdcId": 175199,
+      "description": "Beans, pinto, mature seeds, raw (Includes foods for USDA's Food Distribution Program)",
+      "needs_review": true,
+      "note": "Dry, raw."
+    },
+    {
+      "ingredient": "peanuts",
+      "fdcId": 172430,
+      "description": "Peanuts, all types, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "almonds",
+      "fdcId": 170567,
+      "description": "Nuts, almonds",
+      "needs_review": true
+    },
+    {
+      "ingredient": "walnuts",
+      "fdcId": 170187,
+      "description": "Nuts, walnuts, english",
+      "needs_review": true
+    },
+    {
+      "ingredient": "cashews",
+      "fdcId": 170162,
+      "description": "Nuts, cashew nuts, raw",
+      "needs_review": true
+    },
+    {
+      "ingredient": "peanut butter",
+      "fdcId": 2262072,
+      "description": "Peanut butter, creamy",
+      "needs_review": true
+    },
+    {
+      "ingredient": "almond butter",
+      "fdcId": 2262074,
+      "description": "Almond butter, creamy",
+      "needs_review": true
+    },
+    {
+      "ingredient": "chia seeds",
+      "fdcId": 170554,
+      "description": "Seeds, chia seeds, dried",
+      "needs_review": true
+    },
+    {
+      "ingredient": "flaxseed",
+      "fdcId": 169414,
+      "description": "Seeds, flaxseed",
+      "needs_review": true
+    },
+    {
+      "ingredient": "sesame seeds",
+      "fdcId": 170150,
+      "description": "Seeds, sesame seeds, whole, dried",
+      "needs_review": true
+    },
+    {
+      "ingredient": "salt",
+      "fdcId": 173468,
+      "description": "Salt, table",
+      "needs_review": true
+    },
+    {
+      "ingredient": "black pepper",
+      "fdcId": 170931,
+      "description": "Spices, pepper, black",
+      "needs_review": true
+    },
+    {
+      "ingredient": "cumin",
+      "fdcId": 170923,
+      "description": "Spices, cumin seed",
+      "needs_review": true
+    },
+    {
+      "ingredient": "ground cumin",
+      "fdcId": 170923,
+      "description": "Spices, cumin seed",
+      "needs_review": true,
+      "note": "USDA only has cumin seed; ground cumin is the same seed."
+    },
+    {
+      "ingredient": "turmeric",
+      "fdcId": 172231,
+      "description": "Spices, turmeric, ground",
+      "needs_review": true
+    },
+    {
+      "ingredient": "coriander",
+      "fdcId": 170922,
+      "description": "Spices, coriander seed",
+      "needs_review": true,
+      "note": "Coriander seed (the spice). The leaves are cilantro."
+    },
+    {
+      "ingredient": "paprika",
+      "fdcId": 171329,
+      "description": "Spices, paprika",
+      "needs_review": true
+    },
+    {
+      "ingredient": "chili powder",
+      "fdcId": 171319,
+      "description": "Spices, chili powder",
+      "needs_review": true
+    },
+    {
+      "ingredient": "cinnamon",
+      "fdcId": 171320,
+      "description": "Spices, cinnamon, ground",
+      "needs_review": true
+    },
+    {
+      "ingredient": "garlic powder",
+      "fdcId": 171325,
+      "description": "Spices, garlic powder",
+      "needs_review": true
+    },
+    {
+      "ingredient": "onion powder",
+      "fdcId": 171327,
+      "description": "Spices, onion powder",
+      "needs_review": true
+    },
+    {
+      "ingredient": "oregano",
+      "fdcId": 171328,
+      "description": "Spices, oregano, dried",
+      "needs_review": true
+    },
+    {
+      "ingredient": "thyme",
+      "fdcId": 170938,
+      "description": "Spices, thyme, dried",
+      "needs_review": true,
+      "note": "Dried, as most recipes mean it."
+    },
+    {
+      "ingredient": "cardamom",
+      "fdcId": 170919,
+      "description": "Spices, cardamom",
+      "needs_review": true
+    },
+    {
+      "ingredient": "cloves",
+      "fdcId": 171321,
+      "description": "Spices, cloves, ground",
+      "needs_review": true
+    },
+    {
+      "ingredient": "nutmeg",
+      "fdcId": 171326,
+      "description": "Spices, nutmeg, ground",
+      "needs_review": true
+    },
+    {
+      "ingredient": "vanilla extract",
+      "fdcId": 173471,
+      "description": "Vanilla extract",
+      "needs_review": true
+    },
+    {
+      "ingredient": "soy sauce",
+      "fdcId": 174277,
+      "description": "Soy sauce made from soy and wheat (shoyu)",
+      "needs_review": true,
+      "note": "Regular (shoyu)."
+    },
+    {
+      "ingredient": "ketchup",
+      "fdcId": 168556,
+      "description": "Catsup",
+      "needs_review": true,
+      "note": "USDA calls it catsup."
+    },
+    {
+      "ingredient": "mustard",
+      "fdcId": 172234,
+      "description": "Mustard, prepared, yellow",
+      "needs_review": true,
+      "note": "Prepared yellow mustard."
+    },
+    {
+      "ingredient": "barbecue sauce",
+      "fdcId": 174523,
+      "description": "Sauce, barbecue",
+      "needs_review": true
+    },
+    {
+      "ingredient": "teriyaki sauce",
+      "fdcId": 171167,
+      "description": "Sauce, teriyaki, ready-to-serve",
+      "needs_review": true
+    },
+    {
+      "ingredient": "hot sauce",
+      "fdcId": 174527,
+      "description": "Sauce, ready-to-serve, pepper or hot",
+      "needs_review": true
+    },
+    {
+      "ingredient": "worcestershire sauce",
+      "fdcId": 171610,
+      "description": "Sauce, worcestershire",
+      "needs_review": true
+    },
+    {
+      "ingredient": "vinegar",
+      "fdcId": 172237,
+      "description": "Vinegar, distilled",
+      "needs_review": true
+    },
+    {
+      "ingredient": "apple cider vinegar",
+      "fdcId": 173469,
+      "description": "Vinegar, cider",
+      "needs_review": true
+    },
+    {
+      "ingredient": "balsamic vinegar",
+      "fdcId": 172241,
+      "description": "Vinegar, balsamic",
+      "needs_review": true
+    },
+    {
+      "ingredient": "salsa",
+      "fdcId": 174524,
+      "description": "Sauce, salsa, ready-to-serve",
+      "needs_review": true
+    },
+    {
+      "ingredient": "tomato sauce",
+      "fdcId": 170054,
+      "description": "Tomato products, canned, sauce",
+      "needs_review": true
+    },
+    {
+      "ingredient": "tomato paste",
+      "fdcId": 2685580,
+      "description": "Tomato, paste, canned, without salt added",
+      "needs_review": true
+    },
+    {
+      "ingredient": "chicken broth",
+      "fdcId": 174536,
+      "description": "Soup, chicken broth, ready-to-serve",
+      "needs_review": true
+    },
+    {
+      "ingredient": "vegetable broth",
+      "fdcId": 171583,
+      "description": "Soup, vegetable broth, ready to serve",
+      "needs_review": true
+    },
+    {
+      "ingredient": "bouillon cube",
+      "fdcId": 171562,
+      "description": "Soup, chicken broth or bouillon, dry",
+      "needs_review": true,
+      "note": "USDA's generic bouillon is chicken broth or bouillon, dry."
+    },
+    {
+      "ingredient": "ranch dressing",
+      "fdcId": 173592,
+      "description": "Salad dressing, ranch dressing, regular",
+      "needs_review": true
+    },
+    {
+      "ingredient": "italian dressing",
+      "fdcId": 171019,
+      "description": "Salad dressing, italian dressing, commercial, regular",
+      "needs_review": true
+    },
+    {
+      "ingredient": "french fries",
+      "fdcId": 168442,
+      "description": "Potatoes, french fried, all types, salt added in processing, frozen, unprepared",
+      "needs_review": true,
+      "note": "Frozen, unprepared; USDA has no generic restaurant fries."
+    },
+    {
+      "ingredient": "potato chips",
+      "fdcId": 169677,
+      "description": "Snacks, potato chips, plain, salted",
+      "needs_review": true
+    },
+    {
+      "ingredient": "white wine",
+      "fdcId": 174837,
+      "description": "Alcoholic beverage, wine, table, white",
+      "needs_review": true
+    },
+    {
+      "ingredient": "red wine",
+      "fdcId": 173190,
+      "description": "Alcoholic beverage, wine, table, red",
+      "needs_review": true
+    },
+    {
+      "ingredient": "beer",
+      "fdcId": 168746,
+      "description": "Alcoholic beverage, beer, regular, all",
+      "needs_review": true
+    },
+    {
+      "ingredient": "coffee",
+      "fdcId": 171890,
+      "description": "Beverages, coffee, brewed, prepared with tap water",
+      "needs_review": true
+    },
+    {
+      "ingredient": "tea",
+      "fdcId": 173227,
+      "description": "Beverages, tea, black, brewed, prepared with tap water",
+      "needs_review": true,
+      "note": "Black tea, brewed."
+    },
+    {
+      "ingredient": "cola",
+      "fdcId": 174852,
+      "description": "Beverages, carbonated, cola, regular",
+      "needs_review": true
+    }
+  ]
+}

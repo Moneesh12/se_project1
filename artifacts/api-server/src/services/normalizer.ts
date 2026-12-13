@@ -12,6 +12,7 @@
 
 import { db, ingredientAliasesTable } from "@workspace/db";
 import { sql } from "drizzle-orm";
+import { tokens } from "./matching/food-text";
 
 // ─── STATIC ALIAS MAP ────────────────────────────────────────────────────────
 // Covers the most common ingredient variants. This is the first-pass resolver.
@@ -41,10 +42,8 @@ const ALIAS_MAP: Record<string, string> = {
   "softened butter": "butter", "melted butter": "butter",
   "clarified butter": "butter", "sweet cream butter": "butter",
   "cultured butter": "butter", "european butter": "butter", "whipped butter": "butter",
-  // Oils
-  "vegetable oil": "olive oil", "canola oil": "olive oil", "sunflower oil": "olive oil",
-  "corn oil": "olive oil", "rapeseed oil": "olive oil", "peanut oil": "olive oil",
-  "grapeseed oil": "olive oil", "safflower oil": "olive oil",
+  // Oils. Each oil keeps its own name: vegetable, canola, peanut, … are not olive oil.
+  "rapeseed oil": "canola oil",
   "extra virgin olive oil": "olive oil", "light olive oil": "olive oil",
   // Salts
   "sea salt": "salt", "kosher salt": "salt", "table salt": "salt",
@@ -116,13 +115,31 @@ async function loadDbAliases(): Promise<Map<string, string>> {
   if (!db) return dbAliasCache;
   try {
     const rows = await db.select().from(ingredientAliasesTable);
+    let skipped = 0;
     for (const row of rows) {
-      dbAliasCache.set(row.alias.toLowerCase().trim(), row.canonicalName.toLowerCase().trim());
+      const alias = row.alias.toLowerCase().trim();
+      const target = row.canonicalName.toLowerCase().trim();
+      if (isSafeAlias(alias, target)) dbAliasCache.set(alias, target);
+      else skipped += 1;
     }
+    if (skipped) console.info(`normalizer: skipped ${skipped} of ${rows.length} DB aliases that rename the ingredient`);
   } catch (err) {
     console.error("Failed to load DB aliases:", err);
   }
   return dbAliasCache;
+}
+
+/**
+ * The alias table came from a dataset with fuzzy matches such as "maple syrup" →
+ * "apple syrup", "cornflour" → "acorn flour" and "chipotle powder" → "achiote powder".
+ * An alias is only used when its target keeps the alias's identity: every word of the
+ * target already appears in the alias ("medium acorn squash" → "acorn squash",
+ * "rice white" → "white rice"). It may drop words, never add or swap them.
+ */
+export function isSafeAlias(alias: string, target: string): boolean {
+  const aliasWords = new Set(tokens(alias.replace(/_/g, " ")));
+  const targetWords = tokens(target);
+  return targetWords.length > 0 && targetWords.every((w) => aliasWords.has(w));
 }
 
 /** Invalidate the alias cache (call after inserting new aliases). */

@@ -6,6 +6,8 @@ invented. Draft values are marked `needs_review: true` until a person checks the
 | Data | Source | Licence | Where it lives |
 |---|---|---|---|
 | Nutrition per 100 g (calories, protein, carbs, fat, sugar, sodium) | USDA FoodData Central: SR Legacy (April 2018) and Foundation Foods | Public domain (CC0 1.0) | `nutrition` table, imported by `scripts/importers/usda.ts` |
+| Per-food nutrition for ingredient matching (8,262 foods, 6,661 generic) | USDA FoodData Central: SR Legacy (April 2018) and Foundation Foods (April 2026) | Public domain (CC0 1.0) | `usda_foods` table, imported by `scripts/importers/usda-foods.ts` |
+| Reviewed ingredient → USDA food mapping (223 names) | Picked by hand from USDA descriptions; `needs_review: true` | n/a (USDA ids) | `artifacts/api-server/src/data/reviewed-matches.json` |
 | Household measures (grams per cup, tbsp, clove, medium onion, …) | USDA FoodData Central SR Legacy (April 2018), `food_portion.csv` | Public domain (CC0 1.0) | `artifacts/api-server/src/data/usda-portions.json`, built by `scripts/importers/usda-portions.ts` |
 | Reviewed density / piece-weight entries | Each entry cites its own source | Per entry | `artifacts/api-server/src/data/density-table.json`, `piece-weights.json` |
 | Flavor profiles | FlavorDB mapping | See `substitution_dataset/flavordb/` | `substitution_dataset/flavordb/ingredient_to_flavordb.json` |
@@ -34,3 +36,24 @@ piece, optionally per size). Include a `source` that someone else can check, and
 `needs_review: true` until a second person has checked it. Until then, the converter
 labels results from that entry as *estimates*. See
 `docs/decisions/0002-gram-conversion-sources.md`.
+
+## Importing the per-food table (`usda_foods`)
+
+The ingredient matcher needs one row per USDA food. Run it against a **dev** database first. It creates
+the table if missing and upserts by fdcId, so it is safe to re-run:
+
+```bash
+USDA_SR_DIR=/path/to/FoodData_Central_sr_legacy_food_csv_2018-04 \
+USDA_FOUNDATION_DIR=/path/to/FoodData_Central_foundation_food_csv_2026-04-30 \
+pnpm --filter @workspace/scripts usda-foods
+```
+
+Until this has run on a database, the API on that database keeps using the old matcher.
+
+## Adding a reviewed ingredient match
+
+Add `{ ingredient, fdcId, description, needs_review: true, note? }` to `reviewed-matches.json`. Copy
+`description` exactly from `usda_foods`: the server skips an entry whose description no longer matches,
+so a changed USDA id can't silently point at a different food. Use `pnpm --filter @workspace/api-server
+match --candidates "<name>"` to see the candidates. Then run `pnpm eval:match` and `pnpm eval`. See
+`docs/decisions/0003-ingredient-matching.md`.
