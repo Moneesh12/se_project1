@@ -113,7 +113,32 @@ export function functionalSimilarity(
 // ─── COMPOSITE SCORING ──────────────────────────────────────────────────────
 
 /**
- * Composite score (0–100) combining:
+ * All weights of the composite score in one place, so the eval harness can
+ * switch signals off (ablations) and later phases can tune or learn them.
+ * Changing these numbers changes production ranking: measure with `pnpm eval` first.
+ */
+export interface ScoringWeights {
+  health: number;      // nutritional improvement (health gain)
+  nutrition: number;   // nutritional similarity (cosine)
+  flavor: number;      // FlavorDB profile similarity
+  feedback: number;    // average user rating
+  directBonus: number; // candidate comes from a verified direct mapping
+  roleBonus: number;   // same functional role
+  flavorBonus: number; // flavor similarity >= 0.5
+}
+
+export const DEFAULT_SCORING_WEIGHTS: Readonly<ScoringWeights> = Object.freeze({
+  health: 0.35,
+  nutrition: 0.35,
+  flavor: 0.10,
+  feedback: 0.20,
+  directBonus: 0.05,
+  roleBonus: 0.03,
+  flavorBonus: 0.03,
+});
+
+/**
+ * Composite score (0–100) combining, with the default weights:
  *   35% nutritional improvement (health gain)
  *   35% nutritional similarity (cosine)
  *   10% flavor profile similarity
@@ -133,12 +158,14 @@ export function scoreSubstitute(params: {
   isDirect: boolean;
   confidence?: number;
   flavorSimilarity?: number;
+  weights?: Readonly<ScoringWeights>;
 }): number {
   const {
     origNut, subNut, origRole, subRole,
     origCategory, subCategory, feedbackRating,
     isDirect, confidence,
     flavorSimilarity = 0,
+    weights: w = DEFAULT_SCORING_WEIGHTS,
   } = params;
 
   const nutSim   = cosineSimilarity(toVector(origNut), toVector(subNut));
@@ -146,13 +173,13 @@ export function scoreSubstitute(params: {
   const healthSc = healthImprovementScore(origNut, subNut);
   const fbScore  = feedbackRating !== null ? feedbackRating / 5 : 0.5;
 
-  // Weighted combination (35/35/10/20)
-  let raw = 0.35 * healthSc + 0.35 * nutSim + 0.10 * flavorSimilarity + 0.20 * fbScore;
+  // Weighted combination (default 35/35/10/20)
+  let raw = w.health * healthSc + w.nutrition * nutSim + w.flavor * flavorSimilarity + w.feedback * fbScore;
 
   // Bonuses
-  if (isDirect) raw += 0.05;
-  if (funcSim >= 1.0) raw += 0.03;
-  if (flavorSimilarity >= 0.5) raw += 0.03;
+  if (isDirect) raw += w.directBonus;
+  if (funcSim >= 1.0) raw += w.roleBonus;
+  if (flavorSimilarity >= 0.5) raw += w.flavorBonus;
 
   // Confidence multiplier from dataset
   if (confidence !== undefined && confidence > 0) {
