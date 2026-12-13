@@ -6,6 +6,8 @@ import { motion } from "framer-motion";
 interface NutritionComparisonProps {
   original: NutritionData;
   substituted: NutritionData;
+  /** Ingredients with no nutrition data; they are left out of the totals, not counted as 0. */
+  unknownIngredients?: string[];
 }
 
 const NUTRIENT_CONFIG = [
@@ -22,7 +24,7 @@ function formatDelta(value: number, unit: string) {
   return `${sign}${value.toFixed(1)} ${unit}`;
 }
 
-export function NutritionComparison({ original, substituted }: NutritionComparisonProps) {
+export function NutritionComparison({ original, substituted, unknownIngredients = [] }: NutritionComparisonProps) {
   const totalOriginal = NUTRIENT_CONFIG.reduce((acc, item) => acc + (original[item.key as keyof NutritionData] || 0), 0);
   const totalSubstituted = NUTRIENT_CONFIG.reduce((acc, item) => acc + (substituted[item.key as keyof NutritionData] || 0), 0);
   const relativeShift = totalOriginal > 0 ? ((totalSubstituted - totalOriginal) / totalOriginal) * 100 : 0;
@@ -58,6 +60,12 @@ export function NutritionComparison({ original, substituted }: NutritionComparis
             <span className="font-semibold"> (original ingredient set) vs (top recommended substitute set)</span>.
             Ingredient quantities from the recipe text are not yet weighted here.
           </p>
+          {unknownIngredients.length > 0 && (
+            <p className="text-xs text-amber-700 mt-2">
+              No nutrition data for {unknownIngredients.join(", ")}, so{" "}
+              {unknownIngredients.length === 1 ? "it is" : "they are"} left out of these totals rather than counted as zero.
+            </p>
+          )}
           <p className="text-xs text-slate-500 mt-2">
             Overall relative shift: <span className={`font-semibold ${relativeShift <= 0 ? "text-primary" : "text-amber-700"}`}>{relativeShift > 0 ? "+" : ""}{relativeShift.toFixed(1)}%</span>
             {" "}across displayed nutrients.

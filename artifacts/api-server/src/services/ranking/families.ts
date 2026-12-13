@@ -78,11 +78,27 @@ export const UNUSUAL_HEADS = new Set([
 ]);
 
 /**
- * Not foods a cook swaps in: processing ingredients (baking soda, crude bran, giblets)
- * and milks no shop sells for cooking (human milk, "producer" milk straight from the farm).
+ * Not foods a cook swaps in: processing ingredients (baking soda, crude bran, giblets,
+ * lecithin, industrial fats), supplement mixes, and milks no shop sells for cooking
+ * (human milk, "producer" milk straight from the farm).
  */
 export const NOT_A_SUBSTITUTE =
-  /^leavening agents|\bcrude\b|giblets|^yeast|^gelatin|^gums?\b|^rennin|^pectin|^milk, (human|producer|sheep|indian buffalo)/i;
+  /^leavening agents|\bcrude\b|giblets|^yeast|^gelatin|^gums?\b|^rennin|^pectin|^milk, (human|producer|sheep|indian buffalo)|lecithin|\bindustrial\b|incaparina/i;
+
+/**
+ * True when a USDA group names one kind of food (rice, bread, milk), so its members are
+ * healthier kinds of the same food. False when the first word is a shelf heading
+ * ("Sauce, teriyaki", "Soup, tomato", "Snacks, …") or, for meat and fish, the animal
+ * ("Beef, chuck" vs "Beef, ground"): there the group says little about the food.
+ */
+const SHELF_GROUPS = new Set([
+  "sauce", "soup", "gravy", "salad dressing", "beverages", "snacks", "candies", "spices", "sweeteners",
+  "cereals", "cereals ready-to-eat", "nuts", "seeds", "fast foods", "restaurant", "dessert", "frozen novelties",
+]);
+export function groupIsOneKind(groupName: string, family: Family | null): boolean {
+  if (family === "meat" || family === "seafood") return false;
+  return !SHELF_GROUPS.has(groupName.toLowerCase());
+}
 
 export function headOf(description: string): string {
   return description.replace(/\([^)]*\)/g, " ").split(",")[0].replace(/\s+/g, " ").trim().toLowerCase();

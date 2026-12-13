@@ -52,6 +52,10 @@ export const usdaFoodsTable = pgTable(
     fat: real("fat"),
     sugar: real("sugar"),
     sodium: real("sodium"),
+    /** Total dietary fiber, g per 100 g (USDA nutrient 1079) */
+    fiber: real("fiber"),
+    /** Total saturated fatty acids, g per 100 g (USDA nutrient 1258) */
+    saturatedFat: real("saturated_fat"),
   },
   (t) => [index("usda_foods_group_name_idx").on(t.groupName)],
 );

@@ -1,0 +1,1054 @@
+{
+  "label": "3a7-after-timing",
+  "mode": "baseline",
+  "ranAt": "2026-12-13T11:28:26.346Z",
+  "neonBranch": "br-icy-meadow-aqivcqxc",
+  "weights": {
+    "health": 0.35,
+    "nutrition": 0.35,
+    "flavor": 0.1,
+    "feedback": 0.2,
+    "directBonus": 0.05,
+    "roleBonus": 0.03,
+    "flavorBonus": 0.03,
+    "sameFoodBonus": 0.08
+  },
+  "summary": {
+    "items": 12,
+    "hitAt3": 0.75,
+    "mrr": 0.7388888888888889,
+    "ndcgAt5": 0.3260337195494243,
+    "badSwapRate": 0.18181818181818182,
+    "badSwapReasons": {
+      "unacceptable": 2,
+      "role_change": 4
+    },
+    "nutritionWinRate": 0.696969696969697,
+    "nutritionUnknown": 0,
+    "healthyAndSensibleRate": 0.5454545454545454,
+    "itemsWithNutritionWin": 0.9166666666666666,
+    "coverage": 1,
+    "llmFallbackRate": 0,
+    "resolvedRate": 1,
+    "timed": true,
+    "latencyP50Ms": 713,
+    "latencyP95Ms": 770,
+    "dbQueriesP50": 3,
+    "dbQueriesP95": 3,
+    "dbQueriesTotal": 36,
+    "hitAt3ByRole": {
+      "sweetener": {
+        "items": 2,
+        "hitAt3": 1
+      },
+      "dairy": {
+        "items": 2,
+        "hitAt3": 1
+      },
+      "fat": {
+        "items": 2,
+        "hitAt3": 0.5
+      },
+      "thickener": {
+        "items": 2,
+        "hitAt3": 1
+      },
+      "seasoning": {
+        "items": 2,
+        "hitAt3": 0
+      },
+      "other": {
+        "items": 2,
+        "hitAt3": 1
+      }
+    }
+  },
+  "perItem": [
+    {
+      "ingredient": "sugar",
+      "role": "sweetener",
+      "normalized": "sugar",
+      "resolvedTo": "sugar",
+      "engineRole": "sweetener",
+      "candidates": 3,
+      "usedFallback": false,
+      "latencyMs": 723,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "sugar and sucralose",
+          "score": 84,
+          "relevant": true
+        },
+        {
+          "name": "molasses",
+          "score": 75,
+          "relevant": false
+        },
+        {
+          "name": "stevia leaf",
+          "score": 49,
+          "relevant": true
+        }
+      ],
+      "top3": [
+        {
+          "name": "sugar and sucralose",
+          "score": 84,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "molasses",
+          "score": 75,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "stevia leaf",
+          "score": 49,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.5087403079104241
+    },
+    {
+      "ingredient": "maple syrup",
+      "role": "sweetener",
+      "normalized": "maple syrup",
+      "resolvedTo": "syrup",
+      "engineRole": "sweetener",
+      "candidates": 2,
+      "usedFallback": false,
+      "latencyMs": 707,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "table blends syrups",
+          "score": 79,
+          "relevant": false
+        },
+        {
+          "name": "stevia leaf",
+          "score": 50,
+          "relevant": true
+        }
+      ],
+      "top3": [
+        {
+          "name": "table blends syrups",
+          "score": 79,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [
+              "sugar"
+            ],
+            "worse": [
+              "sodium"
+            ]
+          }
+        },
+        {
+          "name": "stevia leaf",
+          "score": 50,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 0.5,
+      "ndcg5": 0.21398626473452756
+    },
+    {
+      "ingredient": "whole milk",
+      "role": "dairy",
+      "normalized": "milk",
+      "resolvedTo": "milk",
+      "engineRole": "dairy",
+      "candidates": 18,
+      "usedFallback": false,
+      "latencyMs": 770,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "unsweetened soy milk",
+          "score": 90,
+          "relevant": true
+        },
+        {
+          "name": "filled milk",
+          "score": 89,
+          "relevant": false
+        },
+        {
+          "name": "unsweetened oat milk",
+          "score": 88,
+          "relevant": true
+        },
+        {
+          "name": "1% fat milk",
+          "score": 87,
+          "relevant": false
+        },
+        {
+          "name": "lowfat milk",
+          "score": 87,
+          "relevant": false
+        },
+        {
+          "name": "imitation milk",
+          "score": 86,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "unsweetened soy milk",
+          "score": 90,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "filled milk",
+          "score": 89,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
+        },
+        {
+          "name": "unsweetened oat milk",
+          "score": 88,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sugar"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.5087403079104241
+    },
+    {
+      "ingredient": "cheddar cheese",
+      "role": "dairy",
+      "normalized": "cheddar cheese",
+      "resolvedTo": "cheese",
+      "engineRole": "dairy",
+      "candidates": 20,
+      "usedFallback": false,
+      "latencyMs": 740,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "reduced fat cheddar cheese",
+          "score": 92,
+          "relevant": true
+        },
+        {
+          "name": "low cholesterol american or cheddar imitation cheese",
+          "score": 87,
+          "relevant": false
+        },
+        {
+          "name": "low fat swiss cheese",
+          "score": 82,
+          "relevant": true
+        },
+        {
+          "name": "low sodium mozzarella cheese",
+          "score": 82,
+          "relevant": false
+        },
+        {
+          "name": "part skim milk mozzarella cheese",
+          "score": 79,
+          "relevant": true
+        },
+        {
+          "name": "part skim milk ricotta cheese",
+          "score": 79,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "reduced fat cheddar cheese",
+          "score": 92,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "low cholesterol american or cheddar imitation cheese",
+          "score": 87,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
+        },
+        {
+          "name": "low fat swiss cheese",
+          "score": 82,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.639945385422766
+    },
+    {
+      "ingredient": "butter",
+      "role": "fat",
+      "normalized": "butter",
+      "resolvedTo": "butter",
+      "engineRole": "spread fat",
+      "candidates": 30,
+      "usedFallback": false,
+      "latencyMs": 727,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "light butter",
+          "score": 83,
+          "relevant": true
+        },
+        {
+          "name": "butter-margarine blend margarine-like (80% fat)",
+          "score": 81,
+          "relevant": false
+        },
+        {
+          "name": "low-sodium cheese",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "reduced fat sour cream",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "approximately 40% fat margarine-like spread with yogurt",
+          "score": 72,
+          "relevant": false
+        },
+        {
+          "name": "full fat cream cheese",
+          "score": 72,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "light butter",
+          "score": 83,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "butter-margarine blend margarine-like (80% fat)",
+          "score": 81,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "low-sodium cheese",
+          "score": 73,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.3391602052736161
+    },
+    {
+      "ingredient": "vegetable oil",
+      "role": "fat",
+      "normalized": "vegetable oil",
+      "resolvedTo": "oil",
+      "engineRole": "oil",
+      "candidates": 14,
+      "usedFallback": false,
+      "latencyMs": 708,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "vegetable oil",
+          "score": 85,
+          "relevant": false
+        },
+        {
+          "name": "vegetable oil spread margarine-like (20% fat)",
+          "score": 76,
+          "relevant": false
+        },
+        {
+          "name": "flaxseed oil",
+          "score": 74,
+          "relevant": false
+        },
+        {
+          "name": "almond oil",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "apricot kernel oil",
+          "score": 73,
+          "relevant": false
+        },
+        {
+          "name": "avocado oil",
+          "score": 73,
+          "relevant": true
+        }
+      ],
+      "top3": [
+        {
+          "name": "vegetable oil",
+          "score": 85,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
+        },
+        {
+          "name": "vegetable oil spread margarine-like (20% fat)",
+          "score": 76,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "flaxseed oil",
+          "score": 74,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0.16666666666666666,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "all-purpose flour",
+      "role": "thickener",
+      "normalized": "flour",
+      "resolvedTo": "wheat flour",
+      "engineRole": "flour",
+      "candidates": 19,
+      "usedFallback": false,
+      "latencyMs": 713,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "whole-grain wheat flour",
+          "score": 87,
+          "relevant": true
+        },
+        {
+          "name": "medium rye flour",
+          "score": 79,
+          "relevant": false
+        },
+        {
+          "name": "whole-grain triticale flour",
+          "score": 68,
+          "relevant": false
+        },
+        {
+          "name": "semolina",
+          "score": 67,
+          "relevant": false
+        },
+        {
+          "name": "semolina flour",
+          "score": 67,
+          "relevant": false
+        },
+        {
+          "name": "barley flour or meal",
+          "score": 66,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "whole-grain wheat flour",
+          "score": 87,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
+        },
+        {
+          "name": "medium rye flour",
+          "score": 79,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
+        },
+        {
+          "name": "whole-grain triticale flour",
+          "score": 68,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.3391602052736161
+    },
+    {
+      "ingredient": "white rice",
+      "role": "thickener",
+      "normalized": "rice white",
+      "resolvedTo": "rice",
+      "engineRole": "grain",
+      "candidates": 26,
+      "usedFallback": false,
+      "latencyMs": 704,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "brown rice",
+          "score": 74,
+          "relevant": true
+        },
+        {
+          "name": "sprouted wheat",
+          "score": 70,
+          "relevant": false
+        },
+        {
+          "name": "hard red spring wheat",
+          "score": 69,
+          "relevant": false
+        },
+        {
+          "name": "hard red winter wheat",
+          "score": 69,
+          "relevant": false
+        },
+        {
+          "name": "buckwheat",
+          "score": 68,
+          "relevant": false
+        },
+        {
+          "name": "dry bulgur",
+          "score": 68,
+          "relevant": true
+        }
+      ],
+      "top3": [
+        {
+          "name": "brown rice",
+          "score": 74,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": [
+              "fat"
+            ]
+          }
+        },
+        {
+          "name": "sprouted wheat",
+          "score": 70,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "hard red spring wheat",
+          "score": 69,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": false,
+            "unknown": false,
+            "reduced": [],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.3391602052736161
+    },
+    {
+      "ingredient": "salt",
+      "role": "seasoning",
+      "normalized": "salt",
+      "resolvedTo": "salt",
+      "engineRole": "seasoning",
+      "candidates": 25,
+      "usedFallback": false,
+      "latencyMs": 730,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "canned capers",
+          "score": 60,
+          "relevant": false
+        },
+        {
+          "name": "chicken broth soup",
+          "score": 54,
+          "relevant": false
+        },
+        {
+          "name": "beef broth or bouillon canned soup",
+          "score": 53,
+          "relevant": false
+        },
+        {
+          "name": "fish broth",
+          "score": 41,
+          "relevant": false
+        },
+        {
+          "name": "wonton soup",
+          "score": 40,
+          "relevant": false
+        },
+        {
+          "name": "basil",
+          "score": 37,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "canned capers",
+          "score": 60,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "chicken broth soup",
+          "score": 54,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "beef broth or bouillon canned soup",
+          "score": 53,
+          "relevant": false,
+          "bad": "unacceptable",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0,
+      "ndcg5": 0
+    },
+    {
+      "ingredient": "ketchup",
+      "role": "seasoning",
+      "normalized": "ketchup",
+      "resolvedTo": "catsup",
+      "engineRole": "seasoning",
+      "candidates": 97,
+      "usedFallback": false,
+      "latencyMs": 722,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "low sodium tomato soup",
+          "score": 78,
+          "relevant": false
+        },
+        {
+          "name": "pasta sauce",
+          "score": 77,
+          "relevant": false
+        },
+        {
+          "name": "pizza sauce",
+          "score": 77,
+          "relevant": false
+        },
+        {
+          "name": "red wine vinegar",
+          "score": 77,
+          "relevant": false
+        },
+        {
+          "name": "salsa sauce",
+          "score": 77,
+          "relevant": true
+        },
+        {
+          "name": "distilled vinegar",
+          "score": 76,
+          "relevant": false
+        }
+      ],
+      "top3": [
+        {
+          "name": "low sodium tomato soup",
+          "score": 78,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "pasta sauce",
+          "score": 77,
+          "relevant": false,
+          "bad": "role_change",
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "pizza sauce",
+          "score": 77,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sugar",
+              "sodium"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 0,
+      "rr": 0.2,
+      "ndcg5": 0.13120507751234178
+    },
+    {
+      "ingredient": "eggs",
+      "role": "other",
+      "normalized": "egg",
+      "resolvedTo": "egg",
+      "engineRole": "egg",
+      "candidates": 1,
+      "usedFallback": false,
+      "latencyMs": 707,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "egg white",
+          "score": 76,
+          "relevant": true
+        }
+      ],
+      "top3": [
+        {
+          "name": "egg white",
+          "score": 76,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.3391602052736161
+    },
+    {
+      "ingredient": "potato chips",
+      "role": "other",
+      "normalized": "potato chip",
+      "resolvedTo": "snack",
+      "engineRole": "snack",
+      "candidates": 15,
+      "usedFallback": false,
+      "latencyMs": 699,
+      "dbQueries": 3,
+      "top": [
+        {
+          "name": "air-popped popcorn",
+          "score": 83,
+          "relevant": true
+        },
+        {
+          "name": "brown rice rice cakes",
+          "score": 82,
+          "relevant": true
+        },
+        {
+          "name": "low fat tortilla chips",
+          "score": 82,
+          "relevant": false
+        },
+        {
+          "name": "very low sodium corn cakes",
+          "score": 82,
+          "relevant": false
+        },
+        {
+          "name": "whole-wheat including both salted and unsalted hard pretzels",
+          "score": 82,
+          "relevant": false
+        },
+        {
+          "name": "cakes popcorn",
+          "score": 81,
+          "relevant": true
+        }
+      ],
+      "top3": [
+        {
+          "name": "air-popped popcorn",
+          "score": 83,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "brown rice rice cakes",
+          "score": 82,
+          "relevant": true,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "calories",
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        },
+        {
+          "name": "low fat tortilla chips",
+          "score": 82,
+          "relevant": false,
+          "bad": null,
+          "nutrition": {
+            "win": true,
+            "unknown": false,
+            "reduced": [
+              "sodium",
+              "fat"
+            ],
+            "worse": []
+          }
+        }
+      ],
+      "hit3": 1,
+      "rr": 1,
+      "ndcg5": 0.5531464700081437
+    }
+  ]
+}

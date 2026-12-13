@@ -237,6 +237,65 @@ What this shows:
   - **Chocolate chips and cola** get cross-role picks such as cocoa powder and Propel.
 - Small sample: 62 items, so one item is 1.6 points. Labels are drafts awaiting review.
 
+### Phase 3a.7 — error analysis: saturated fat, fiber and unknown values (2026-12-13)
+
+Found by reading every failing item (`docs/ERROR_ANALYSIS.md`): 14 of 35 failures came from a
+healthier check that could not see saturated fat or fiber. Fix described in ADR 0005.
+
+**The eval metric was fixed first.** `eval/metrics.ts` read a missing nutrient as 0, so "heavy
+cream sugar: not measured" → "4 g" counted as *worse*. It now skips unknown values, as the app
+does. To keep the comparison fair, the "before" row was **re-run on the old code with the fixed
+metric**. Only "nutrition wins" and "healthy + sensible" changed; Hit@3, MRR, nDCG and bad
+swaps are identical to the 3a.6 row.
+
+| Run | Healthy + sensible | Nutrition wins | Hit@3 | MRR | nDCG@5 | Bad-swap rate | Coverage |
+|---|---|---|---|---|---|---|---|
+| Before 3a.7 (3a.6 code, fixed metric) | 80.1% | 98.7% | 45.2% | 0.384 | 0.214 | 19.2% (17 role, 13 unacc.) | 100% |
+| + saturated fat and fiber in the gate | 64.3% | 75.4% | 53.2% | 0.429 | 0.236 | 15.2% | 100% |
+| + same-group bonus (first try: all groups) | 63.7% | 74.9% | **45.2%** | 0.425 | 0.226 | 14.0% | 100% |
+| + same-group bonus, not for meat or shelf groups | 64.9% | 75.4% | 54.8% | 0.468 | 0.252 | 14.0% | 100% |
+| **After 3a.7** (+ no lecithin, industrial fats, supplement mixes) | **64.9%** | **75.4%** | **56.5%** | **0.485** | **0.257** | **14.0%** (15 role, 9 unacc.) | **100%** |
+
+Hit@3 by role:
+
+| Role | Before | After |
+|---|---|---|
+| sweetener (10) | 70.0% | 70.0% |
+| dairy (11) | 81.8% | 81.8% |
+| fat (11) | 18.2% | **54.5%** |
+| thickener (11) | 27.3% | **54.5%** |
+| seasoning (7) | 28.6% | 28.6% |
+| other (12) | 41.7% | 41.7% |
+
+Latency (`--timing`, 12 items, sequential, warm, two runs): before p50 730 ms / p95 1203 ms
+(one run, 3a.7 code before the last filter); after **p50 713–746 ms / p95 770–849 ms**.
+
+What this shows:
+
+- **Hit@3 rose by 7 items (28 → 35),** all in oils, fats and grains:
+  - olive oil, coconut oil, lard, bacon grease → canola, avocado or olive oil;
+  - all-purpose flour → whole-grain flour; white rice → brown rice; pasta → whole-wheat pasta.
+
+  Bad swaps fell from 30 to 24, and no item lost a hit.
+- **The third row is a regression the eval caught.** Giving every same-group food a bonus moved
+  beef stew meat above lean ground beef and other sauces above low-sodium soy sauce. USDA groups
+  meats by animal and sauces under "Sauce", so for those the group is not one kind of food.
+  Limiting the bonus fixed it.
+- **"Nutrition wins" fell from 98.7% to 75.4%, and that is expected.** This metric keeps the
+  old four-nutrient, total-fat rule as a fixed yardstick, so it cannot see the new reasons a swap
+  is healthier. Every one of the 40 top-3 items it no longer counts was checked:
+  - **29** are healthier on saturated fat or fiber only (canola oil for olive oil, whole-grain
+    flour);
+  - **6** have a small sodium rise but stay FDA "low sodium" (light sour cream);
+  - **5** trade a small total-fat rise for more fiber (brown rice).
+
+  None is a sugar or calorie increase.
+- **Explanations no longer claim what we don't know.** Unknown sugar was shown as "Zero sugar"
+  and "100% less sugar (0.0g vs 4.1g)". Trivial changes no longer become the headline reason
+  ("lower sodium" for 5 → 4 mg). Swaps decided by saturated fat or fiber now say so with the
+  USDA numbers. Recipe totals add a nutrient only when both sides know it, and name the
+  ingredients left out.
+
 ### What the baseline tells us
 
 - **The ingredient lookup is the biggest problem.** A third of the items (32%) don't resolve to any DB row, and many that do resolve to the wrong one: honey → "honey roll sausage", eggs → "egg custard", white bread → "subway", crackers → "cracker barrel", hot dog → "pickle relish". Everything after that ranks substitutes for the wrong food, which explains results like turtle, moose and owl.

@@ -68,7 +68,8 @@ export function stateOf(description: string, words: Set<string> = STATE_WORDS): 
 
 /**
  * The swap must cut what the food is mostly made of, when that is fat or sugar: butter
- * must get less fatty, sugar less sugary.
+ * must get less fatty, sugar less sugary. For a fat, cutting SATURATED fat counts:
+ * olive oil for lard is still all fat, but a much better fat.
  */
 export function dominantKeyNutrient(f: Pick<FoodRecord, "protein" | "carbs" | "fat" | "sugar" | "calories">): "fat" | "sugar" | null {
   const kcal = f.calories ?? 0;
@@ -202,7 +203,8 @@ export function generateCandidates({ original, queryText, index, direct = [] }: 
     if (name === origName) continue;
     const verdict = healthierVerdict(original, food);
     if (!verdict.healthier) continue;
-    if (mustCut && !verdict.reduced.includes(mustCut)) continue;
+    if (mustCut === "sugar" && !verdict.reduced.includes("sugar")) continue;
+    if (mustCut === "fat" && !verdict.reduced.some((k) => k === "fat" || k === "saturatedFat")) continue;
     const candidate: Candidate = {
       food,
       name,

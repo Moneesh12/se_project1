@@ -32,7 +32,9 @@ describe("isGenericFood", () => {
 describe("pickNutrients", () => {
   it("uses the first id USDA reports, in order of preference", () => {
     const sr = new Map([["1008", 304], ["2000", 82.1], ["1003", 0.3]]);
-    expect(pickNutrients(sr)).toEqual({ calories: 304, protein: 0.3, carbs: null, fat: null, sugar: 82.1, sodium: null });
+    expect(pickNutrients(sr)).toEqual({
+      calories: 304, protein: 0.3, carbs: null, fat: null, sugar: 82.1, sodium: null, fiber: null, saturatedFat: null,
+    });
     const foundation = new Map([["2047", 61], ["2048", 60], ["1063", 4.8]]);
     expect(pickNutrients(foundation)).toMatchObject({ calories: 61, sugar: 4.8 });
   });
