@@ -53,13 +53,14 @@ Legend: `[x]` done · `[ ]` to do · `[~]` waiting on a decision from the owner
 - Found while testing the live API, for Phase 1 gold set: eggs → turtle/cockle, vegetable oil → olive oil alias, butter/oil → lard, salt → soy sauce, white rice → no result, recipe totals ignore quantities (1 tsp salt counted as 100 g).
 
 ## Phase 1 — Evaluation harness
-- [ ] `eval/gold.jsonl` (~60 ingredients, all roles, labels independent of `substitutionsTable`, `needs_review: true`)
+- [x] `eval/gold.jsonl` (62 ingredients, all roles, labels independent of `substitutionsTable`, `needs_review: true`)
 - [ ] Owner reviews gold labels
-- [ ] Scoring weights moved into one config object in `ml-engine.ts`
-- [ ] `eval/run-eval.ts` + `pnpm eval` (Hit@3, MRR, nDCG@5, bad-swap rate, coverage, LLM-fallback rate, p50/p95 latency)
-- [ ] Ablation flags `--no-flavor`, `--no-feedback`, `--nutrition-only`
-- [ ] Results saved to `eval/results/<timestamp>.json`
-- [ ] Baseline row in `docs/EVAL.md`, run against a dev DB (not production)
+- [x] Scoring weights moved into one config object in `ml-engine.ts`
+- [x] `eval/run-eval.ts` + `pnpm eval` (Hit@3, MRR, nDCG@5, bad-swap rate, coverage, LLM-fallback rate, p50/p95 latency)
+- [x] Ablation flags `--no-flavor`, `--no-feedback`, `--nutrition-only`
+- [x] Results saved to `eval/results/<timestamp>-<label>.json`
+- [x] Baseline row in `docs/EVAL.md`, run against the Neon `dev` branch (read-only session)
+- [x] Extras: `--concurrency` (fast quality runs), `--timing` (fixed 12-item latency set), DB-query counts per ingredient
 
 ## Phase 2 — Speed + observability
 - [ ] Batch candidate resolution (one `IN (...)` query)

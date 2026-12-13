@@ -1,0 +1,96 @@
+# Ranking evaluation
+
+How we measure whether VitalSub's substitutes are any good, and how fast the pipeline is.
+Every change to ranking adds a row to the tables below. No improvement is claimed without a number here.
+
+## How to run
+
+```bash
+pnpm eval                       # baseline, one ingredient at a time (slow from far away; see Latency)
+pnpm eval --concurrency 8       # same quality numbers, 8 ingredients at a time, no latency
+pnpm eval --timing              # 12-item timing set, one at a time: latency + DB queries
+pnpm eval --no-flavor           # ablations (combine with --concurrency 8)
+pnpm eval --no-feedback
+pnpm eval --nutrition-only
+```
+
+Needs `DATABASE_URL` in the repo-root `.env`, pointing at a **dev** database (we use the Neon `dev` branch).
+Results are saved to `eval/results/<timestamp>-<label>.json`, with every item's top results.
+
+**Safety:** the eval forces its DB session to read-only (and refuses to run otherwise), prints which
+Neon branch it is connected to, and never calls the paid LLM fallback.
+
+## The labelled set (`eval/gold.jsonl`)
+
+62 common ingredients covering every role: sweetener 10, dairy 11, fat 11, thickener/starch 11,
+seasoning 7, other 12. Each line has:
+
+- `acceptable`: substitutes a cook would accept as a healthier swap that still works in the recipe
+- `unacceptable`: substitutes that are wrong or not healthier (e.g. lard for butter)
+- `role`, `notes`, and `needs_review: true`
+
+The labels were drafted from general cooking and nutrition knowledge **without looking at the database
+or the engine's output**, so the eval doesn't grade the seed data (`substitutionsTable`) against itself.
+Two exceptions are marked in `notes`: absurd results seen in a live test (e.g. "turtle" for eggs) were
+added to `unacceptable`. **All labels still need a human review** (`needs_review: true`).
+
+## Metrics
+
+A substitute **matches** a label when every word of the label appears in its name, ignoring case and
+plurals: "almond milk" matches "almond milk, unsweetened", but "turkey bacon" does not match "turkey".
+A substitute is **relevant** if it matches `acceptable` and not `unacceptable` (unacceptable wins).
+
+| Metric | Meaning |
+|---|---|
+| **Hit@3** | Share of ingredients with at least one relevant substitute in the top 3. |
+| **MRR** | Mean of 1 / (rank of the first relevant substitute); 0 if none. |
+| **nDCG@5** | Ranking quality of the top 5 with binary relevance; the ideal puts min(5, number of acceptable labels) relevant items first. |
+| **Bad-swap rate** | Share of all top-3 items that are bad: in `unacceptable`, or a different role from the ingredient (fat ↔ dairy allowed; not checked for role "other"), or more sugar than the original for a sweetener. A labelled-acceptable item is never bad. The role check uses the eval's own keyword roles (`eval/metrics.ts`), not the engine's, so the engine isn't graded by its own logic. |
+| **Coverage** | Share of ingredients with at least one real ranked result (the "Any X alternative" placeholder doesn't count). |
+| **LLM-fallback rate** | Share of ingredients where no candidate survived ranking, so production would call the LLM. The eval does not call it. |
+| **Resolved in DB** | Share of ingredients found in the ingredients table at all. |
+| **Latency p50/p95** | Wall-clock time per ingredient, one at a time, on the fixed timing set. |
+| **DB queries p50/p95** | Database round trips per ingredient, on the fixed timing set. Unlike latency, this doesn't depend on how far the machine running the eval is from the database. |
+
+### Ablations
+
+Each ablation sets one signal's weight to 0 **without re-scaling the others**, so a row answers
+"what does the score lose without this term?". Filters, role adjustments and the dataset confidence
+multiplier always stay on.
+
+- `--no-flavor`: FlavorDB similarity and its +3 bonus removed.
+- `--no-feedback`: user-feedback rating removed (and its DB lookups skipped).
+- `--nutrition-only`: only health improvement (35%) and nutrition similarity (35%); flavor, feedback and all bonuses removed.
+
+## Results
+
+### Baseline (2026-12-13, commit before Phase 2, Neon `dev` branch)
+
+Quality, all 62 items (`--concurrency 8`):
+
+| Run | Hit@3 | MRR | nDCG@5 | Bad-swap rate | Coverage | LLM-fallback | Resolved in DB |
+|---|---|---|---|---|---|---|---|
+| **Baseline** | **22.6%** | **0.188** | **0.089** | **37.4%** | 87.1% | 12.9% | 67.7% |
+| no-flavor | 21.0% | 0.168 | 0.083 | 38.8% | 87.1% | 12.9% | 67.7% |
+| no-feedback | 21.0% | 0.183 | 0.084 | 37.4% | 87.1% | 12.9% | 67.7% |
+| nutrition-only | 19.4% | 0.151 | 0.075 | 36.7% | 87.1% | 12.9% | 67.7% |
+
+Baseline Hit@3 by role: sweetener 40.0%, dairy 45.5%, fat 18.2%, thickener 0.0%, seasoning 14.3%, other 16.7%.
+Bad swaps in the baseline top 3: 33 unacceptable, 22 role changes.
+
+Speed, 12-item timing set (`--timing`, one at a time, from a laptop ~223 ms round trip from Neon us-east-1):
+
+| Run | Latency p50 | Latency p95 | DB queries p50 | DB queries p95 | DB queries total |
+|---|---|---|---|---|---|
+| **Baseline** | 37.1 s | 139.7 s | 152 | 620 | 2,478 |
+
+Latency here is roughly *queries × network round trip*, so it depends on where the eval runs.
+The query count does not, which is why Phase 2 should be judged on it first.
+
+### What the baseline tells us
+
+- **The ingredient lookup is the biggest problem.** A third of the items (32%) don't resolve to any DB row, and many that do resolve to the wrong one: honey → "honey roll sausage", eggs → "egg custard", white bread → "subway", crackers → "cracker barrel", hot dog → "pickle relish". Everything after that ranks substitutes for the wrong food, which explains results like turtle, moose and owl.
+- **The scoring signals barely matter yet.** Removing flavor or feedback costs about 1.6 points of Hit@3; keeping only nutrition costs 3.2. With the wrong candidates going in, weighting them differently can't help much.
+- **Thickeners and fats are the weakest roles** (0% and 18% Hit@3), and the oil alias bug shows up directly (vegetable oil and olive oil both rank fish oil and lard).
+- **The query count is the speed problem**: up to 620 sequential queries for one ingredient (eggs).
+- Small sample caveat: 62 items, so one item is 1.6 points. Labels are drafts awaiting review.
