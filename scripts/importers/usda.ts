@@ -1,5 +1,5 @@
 import path from "path";
-import { FOUNDATION_BASE, SR_BASE, parseCsv, sanitize, deriveCanonicalName } from "./usda-shared";
+import { FOUNDATION_BASE, SR_BASE, parseCsv, sanitize, deriveCanonicalName, categoryFromText } from "./usda-shared";
 import { db, pool, ingredientsTable } from "../../lib/db/src/index";
 
 const NUTRIENT_IDS = {
@@ -14,20 +14,6 @@ const NUTRIENT_IDS = {
 type NutKey = keyof typeof NUTRIENT_IDS;
 type NutAgg = Record<NutKey, { sum: number; count: number }>;
 
-
-function categoryFromText(categoryText: string): string {
-  const t = sanitize(categoryText);
-  if (!t) return "pantry";
-  if (t.includes("dairy")) return "dairy";
-  if (t.includes("beverages")) return "beverage";
-  if (t.includes("fats") || t.includes("oils")) return "fat";
-  if (t.includes("baked")) return "baking";
-  if (t.includes("spices") || t.includes("herbs")) return "seasoning";
-  if (t.includes("vegetables")) return "produce";
-  if (t.includes("fruits")) return "produce";
-  if (t.includes("legumes") || t.includes("beans")) return "protein";
-  return "pantry";
-}
 
 function emptyNutAgg(): NutAgg {
   return {
