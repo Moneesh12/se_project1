@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useLocation } from "wouter";
+import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ChefHat, Sparkles, ArrowRight, ArrowDown,
@@ -30,25 +30,17 @@ import { cn } from "@/lib/utils";
 export default function Home() {
   const [recipeText, setRecipeText] = useState("");
   const { user, logout } = useAuth();
-  const [, setLocation] = useLocation();
 
   const { mutate: analyze, data: results, isPending, error, reset } = useAnalyzeRecipe();
 
   const handleAnalyze = (e: React.FormEvent) => {
     e.preventDefault();
     if (!recipeText.trim()) return;
-    if (!user) {
-      toast.error("Please log in to analyze a recipe", {
-        description: "Searching is for signed-in users. It's free to create an account.",
-        action: { label: "Log in", onClick: () => setLocation("/login") },
-        duration: 8000, // longer than the 4 s default, so there's time to click "Log in"
-      });
-      return;
-    }
     analyze(
       { data: { recipe: recipeText } },
       {
         onSuccess: async (data) => {
+          // Anyone can search; only signed-in users get their history saved.
           if (!user || !data?.parsedIngredients) return;
 
           const entries = data.parsedIngredients

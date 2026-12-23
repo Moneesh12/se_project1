@@ -18,12 +18,17 @@ export function FeedbackWidget({ ingredient, substitute, user }: FeedbackWidgetP
   const { mutate, isPending } = useSubmitFeedback();
 
   const handleFeedback = (rating: number) => {
+    // Ratings feed the ranking, so visitors who haven't signed in can't vote.
+    if (!user) {
+      toast.error("Sign in required", { description: "Log in to rate substitutes." });
+      return;
+    }
     mutate(
       { data: { ingredient, substitute, rating } },
       {
         onSuccess: () => {
           setSubmitted(true);
-          if (rating === 5 && user) {
+          if (rating === 5) {
             authApi.saveFavoriteSubstitute(ingredient, substitute).catch(() => {});
           }
         },
