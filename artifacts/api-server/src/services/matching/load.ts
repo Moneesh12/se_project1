@@ -1,12 +1,12 @@
 /**
- * Loads the matching data: every USDA food from the usda_foods table (once, ~8k rows)
- * and the reviewed table from src/data/reviewed-matches.json.
+ * Loads the matching data, both files bundled with the API: every USDA food
+ * (src/data/usda-foods.json, ~8k rows) and the reviewed table (reviewed-matches.json).
  */
 import { z } from "zod";
-import { db, usdaFoodsTable } from "@workspace/db";
 import { logger } from "../../lib/logger";
 import reviewedFile from "../../data/reviewed-matches.json";
-import { buildFoodIndex, matchKey, type FoodIndex } from "./match";
+import foodsFile from "../../data/usda-foods.json";
+import { buildFoodIndex, matchKey, type FoodIndex, type FoodRecord } from "./match";
 
 export const ReviewedMatchSchema = z.object({
   ingredient: z.string().min(1),
@@ -40,14 +40,32 @@ export function loadReviewedMatches(index: FoodIndex, entries: ReviewedMatch[] =
   return map;
 }
 
-/** Null when the table is missing or empty (e.g. production before the import has run). */
-export async function loadFoodIndex(): Promise<FoodIndex | null> {
-  if (!db) return null;
-  try {
-    const rows = await db.select().from(usdaFoodsTable);
-    return rows.length ? buildFoodIndex(rows) : null;
-  } catch (err) {
-    logger.warn({ err }, "usda_foods unavailable; using the legacy ingredient matcher");
-    return null;
-  }
+/** Not .nonnegative(): USDA gets carbs by subtraction, so a few foods are slightly below 0. */
+const amount = z.number().finite().nullable();
+/** One food per row, in the order scripts/importers/usda-foods.ts writes its columns. */
+const FoodRowSchema = z.tuple([
+  z.number().int().positive(), z.string(), z.string().min(1), z.string(), z.string(), z.string().min(1), z.boolean(),
+  amount, amount, amount, amount, amount, amount, amount, amount,
+]);
+const FOOD_COLUMNS = [
+  "fdc_id", "data_type", "description", "food_category", "category", "group_name", "generic",
+  "calories", "protein", "carbs", "fat", "sugar", "sodium", "fiber", "saturated_fat",
+];
+
+/**
+ * The foods ship with the code instead of living in the database: they are public data
+ * that changes about once a year, and a deploy used to run on the old matcher until
+ * someone remembered to import the table. Throws if the columns are not the expected
+ * ones, so a reordered file can never swap, say, sugar and sodium.
+ */
+export function loadFoods(): FoodRecord[] {
+  if (foodsFile.columns.join() !== FOOD_COLUMNS.join()) throw new Error("usda-foods.json: unexpected columns");
+  return z.array(FoodRowSchema).parse(foodsFile.rows).map((r) => ({
+    fdcId: r[0], dataType: r[1], description: r[2], foodCategory: r[3], category: r[4], groupName: r[5], generic: r[6],
+    calories: r[7], protein: r[8], carbs: r[9], fat: r[10], sugar: r[11], sodium: r[12], fiber: r[13], saturatedFat: r[14],
+  }));
+}
+
+export function loadFoodIndex(): FoodIndex {
+  return buildFoodIndex(loadFoods());
 }

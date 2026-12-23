@@ -81,8 +81,7 @@ const resolvedIngredientCache = new Map<string, JoinedIngredient | null>();
  *   "usda-lexical" — the same without the reviewed table (eval only: shows how well
  *              the matcher does on names nobody has reviewed);
  *   "legacy" — the old substring search over name groups with averaged nutrition.
- * "usda" falls back to "legacy" when the usda_foods table is missing or empty, so a
- * deploy before the import has run behaves exactly as before.
+ * The USDA foods are bundled with the API, so "usda" needs no database table.
  */
 export type MatcherMode = "usda" | "usda-lexical" | "legacy";
 let matcherMode: MatcherMode = process.env.INGREDIENT_MATCHER === "legacy" ? "legacy" : "usda";
@@ -112,24 +111,21 @@ interface Matching {
   index: FoodIndex;
   reviewed: Map<string, number>;
 }
-let matchingPromise: Promise<Matching | null> | null = null;
+let matchingCache: Matching | null = null;
 
-function loadMatching(): Promise<Matching | null> {
-  if (!matchingPromise) {
-    matchingPromise = loadFoodIndex()
-      .then((index) => (index ? { index, reviewed: loadReviewedMatches(index) } : null))
-      .catch((err) => {
-        matchingPromise = null;
-        throw err;
-      });
+function loadMatching(): Matching {
+  if (!matchingCache) {
+    const index = loadFoodIndex();
+    matchingCache = { index, reviewed: loadReviewedMatches(index) };
   }
-  return matchingPromise;
+  return matchingCache;
 }
 
-async function activeMatching(): Promise<Matching | null> {
+/** Null only in "legacy" mode, which the eval uses to compare against the old matcher. */
+function activeMatching(): Matching | null {
   if (matcherMode === "legacy") return null;
-  const matching = await loadMatching();
-  if (matching && matcherMode === "usda-lexical") return { index: matching.index, reviewed: new Map() };
+  const matching = loadMatching();
+  if (matcherMode === "usda-lexical") return { index: matching.index, reviewed: new Map() };
   return matching;
 }
 

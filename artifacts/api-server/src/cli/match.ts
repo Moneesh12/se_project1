@@ -16,11 +16,7 @@ const names = fileIdx >= 0
   : args.filter((a) => !a.startsWith("--"));
 const top = Number(args[args.indexOf("--top") + 1]) || 3;
 
-const index = await loadFoodIndex();
-if (!index) {
-  console.error("usda_foods is empty: run pnpm --filter @workspace/scripts usda-foods first.");
-  process.exit(1);
-}
+const index = loadFoodIndex();
 const reviewed = loadReviewedMatches(index);
 for (const name of names) {
   const m = matchFood(name, index, reviewed);
