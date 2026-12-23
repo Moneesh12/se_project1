@@ -71,3 +71,6 @@ foundations_food/
 
 # Reviewed conversion data (USDA portions, density and piece tables) ships with the API
 !artifacts/api-server/src/data/*.json
+
+# Vercel routing for the web app
+!artifacts/recipe-sub/vercel.json
