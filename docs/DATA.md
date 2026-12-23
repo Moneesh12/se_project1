@@ -37,23 +37,25 @@ piece, optionally per size). Include a `source` that someone else can check, and
 labels results from that entry as *estimates*. See
 `docs/decisions/0002-gram-conversion-sources.md`.
 
-## Importing the per-food table (`usda_foods`)
+## Updating the per-food USDA data
 
-The ingredient matcher needs one row per USDA food. Run it against a **dev** database first. It creates
-the table if missing and upserts by fdcId, so it is safe to re-run:
+The ingredient matcher reads `artifacts/api-server/src/data/usda-foods.json`, which is committed and
+ships inside the API. There is nothing to import when you deploy. To update it for a new USDA release:
 
 ```bash
 USDA_SR_DIR=/path/to/FoodData_Central_sr_legacy_food_csv_2018-04 \
 USDA_FOUNDATION_DIR=/path/to/FoodData_Central_foundation_food_csv_2026-04-30 \
-pnpm --filter @workspace/scripts usda-foods
+pnpm --filter @workspace/scripts usda-foods --file-only
 ```
 
-Until this has run on a database, the API on that database keeps using the old matcher.
+Then run `pnpm eval`, because new USDA values can change the ranking. Without `--file-only` the script
+also fills a `usda_foods` table (created if missing, upserted by fdcId). Only `pnpm eval:match` and
+hand-written SQL use that table; the API doesn't.
 
 ## Adding a reviewed ingredient match
 
 Add `{ ingredient, fdcId, description, needs_review: true, note? }` to `reviewed-matches.json`. Copy
-`description` exactly from `usda_foods`: the server skips an entry whose description no longer matches,
+`description` exactly from `usda-foods.json`: the server skips an entry whose description no longer matches,
 so a changed USDA id can't silently point at a different food. Use `pnpm --filter @workspace/api-server
 match --candidates "<name>"` to see the candidates. Then run `pnpm eval:match` and `pnpm eval`. See
 `docs/decisions/0003-ingredient-matching.md`.

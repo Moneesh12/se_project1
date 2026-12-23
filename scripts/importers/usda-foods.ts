@@ -1,6 +1,9 @@
 /**
- * Fills the usda_foods table: one row per USDA food, with that food's own nutrition per
- * 100 g, from FoodData Central Foundation Foods and SR Legacy (both public domain, CC0).
+ * Writes every USDA food, with its own nutrition per 100 g, from FoodData Central
+ * Foundation Foods and SR Legacy (both public domain, CC0), to two places:
+ *   1. artifacts/api-server/src/data/usda-foods.json, which ships inside the API. This is
+ *      what the app uses, so every environment has the same foods with no database step.
+ *   2. the usda_foods table, for exploring the data with SQL (skipped by --file-only).
  *
  * The older importer (usda.ts) averages every food that shares a first word, so "oil"
  * mixes olive oil with seal oil and "milk" mixes fluid milk with dry milk. Matching an
@@ -9,8 +12,9 @@
  * Additive and safe to re-run: creates the table if it is missing and upserts by fdc_id.
  * It never deletes rows or touches other tables.
  *
- *   pnpm --filter @workspace/scripts usda-foods
+ *   pnpm --filter @workspace/scripts usda-foods [--file-only]
  */
+import { writeFile } from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
 import { FOUNDATION_BASE, SR_BASE, parseCsv, deriveCanonicalName, categoryFromText } from "./usda-shared";
@@ -171,14 +175,32 @@ function rowValues(r: FoodRow): unknown[] {
     r.calories, r.protein, r.carbs, r.fat, r.sugar, r.sodium, r.fiber, r.saturatedFat];
 }
 
-async function run() {
-  const { pool } = await import("../../lib/db/src/index");
-  if (!pool) throw new Error("DATABASE_URL is not set.");
+const DATA_FILE = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../../artifacts/api-server/src/data/usda-foods.json",
+);
 
+/**
+ * One array per food, in COLUMNS order, one food per line: a third of the size of
+ * repeated keys, and a USDA update still gives a readable diff. Sorted by id so the same
+ * CSVs always produce the same file.
+ */
+export function toDataFile(rows: FoodRow[]): string {
+  const lines = [...rows].sort((a, b) => a.fdcId - b.fdcId).map((r) => JSON.stringify(rowValues(r)));
+  return `{"source":"USDA FoodData Central: SR Legacy (2018-04) and Foundation Foods (2026-04-30), CC0","columns":${JSON.stringify(COLUMNS)},"rows":[\n${lines.join(",\n")}\n]}\n`;
+}
+
+async function run() {
   const rows = [...(await readSet(SR_BASE, "sr_legacy")), ...(await readSet(FOUNDATION_BASE, "foundation"))];
   const generic = rows.filter((r) => r.generic).length;
   console.log(`Read ${rows.length} USDA foods (${generic} generic, ${rows.length - generic} brand/restaurant/meal/baby).`);
 
+  await writeFile(DATA_FILE, toDataFile(rows), "utf-8");
+  console.log(`Wrote ${rows.length} foods to ${path.basename(DATA_FILE)}.`);
+  if (process.argv.includes("--file-only")) return;
+
+  const { pool } = await import("../../lib/db/src/index");
+  if (!pool) throw new Error("DATABASE_URL is not set.");
   await pool.query(CREATE_TABLE);
   const update = COLUMNS.slice(1).map((c) => `${c} = excluded.${c}`).join(", ");
   for (let i = 0; i < rows.length; i += 500) {

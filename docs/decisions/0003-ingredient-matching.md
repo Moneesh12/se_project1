@@ -89,6 +89,11 @@ API response shapes are unchanged. If `usda_foods` is missing or empty (producti
 the import has run), the engine uses the old matcher. `INGREDIENT_MATCHER=legacy` forces
 the old matcher, and `pnpm eval --legacy-matching` measures it.
 
+**Update (2026-12-23):** the foods now ship with the API as `src/data/usda-foods.json`, so the
+table is no longer needed at runtime. Production had run on the old matcher for ten days because
+nobody had imported the table there. USDA data is public, small (1.3 MB) and changes about once a
+year, so shipping it with the code removes that manual step.
+
 ## Consequences
 
 - Nutrition shown for an ingredient is now one real USDA food, which can be named

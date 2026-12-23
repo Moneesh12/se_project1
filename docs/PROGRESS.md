@@ -126,7 +126,7 @@ One branch per sub-step; typecheck + tests and a go-ahead after each.
 - [x] Recipe view compares the USDA-matched original with the USDA substitutes (it used the legacy catalog for the original)
 - [x] Reasons cite only meaningful changes and lead with the deciding fact, quoting USDA numbers
 - [x] Eval: Hit@3 45.2% → 56.5%, bad swaps 19.2% → 14.0%, fats and grains 18%/27% → 55%/55%; p95 latency ~0.8 s
-- [ ] Production: re-run the `usda-foods` import (adds the two columns) before deploying
+- [x] Production: no import needed any more; the USDA foods ship with the API (`src/data/usda-foods.json`)
 - [ ] Remaining failure types: B (similar numbers, different use), C (swap not in USDA), D (per 100 g vs per use)
 
 ### Carried over from the earlier Phase 3 plan
